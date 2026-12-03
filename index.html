@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Docpede · Pedidos de receita, atestado e laudo, organizados para o médico</title>
+  <meta name="description" content="Seus pacientes pedem receita, atestado, laudo e exame pelo celular. Você vê tudo num quadro organizado e prescreve pelo Memed, com a sua marca." />
+  <meta property="og:title" content="Docpede · O balcão de pedidos do seu consultório, no celular do paciente" />
+  <meta property="og:description" content="Receita, atestado, laudo e exame pedidos pelo celular, organizados num quadro. Prescrição pelo Memed, com a sua marca." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f3d3e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230f3d3e'/%3E%3Cpath d='M20 18h12a14 14 0 0 1 0 28H20z' fill='none' stroke='%23f4efe6' stroke-width='6'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23e8a87c'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --tinta: #14181b;
+      --tinta-suave: #4a5358;
+      --linha: #e4e0d8;
+      --fundo: #f8f6f1;
+      --cartao: #ffffff;
+      --marca: #0f3d3e;
+      --marca-2: #1d6a6b;
+      --destaque: #e8a87c;
+      --destaque-suave: #fbeee4;
+      --verde-suave: #e6f0ee;
+      --raio: 32px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--tinta);
+      background: var(--fundo);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .envoltorio { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Topo */
+    header.topo {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(248, 246, 241, 0.86);
+      backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid transparent;
+    }
+    header.topo .envoltorio { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; }
+    .logo svg { width: 32px; height: 32px; }
+    nav.links { display: flex; gap: 28px; font-size: 15px; color: var(--tinta-suave); }
+    nav.links a { text-decoration: none; }
+    nav.links a:hover { color: var(--tinta); }
+
+    .botao {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 24px; border-radius: 999px; border: 0;
+      background: var(--marca); color: #fff; font-weight: 650; font-size: 16px;
+      text-decoration: none; cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .botao:hover { background: var(--marca-2); transform: translateY(-1px); }
+    .botao.pequeno { padding: 10px 18px; font-size: 14px; }
+    .botao.claro { background: #fff; color: var(--marca); border: 1px solid var(--linha); }
+    .botao.claro:hover { background: #fff; border-color: var(--marca); }
+
+    /* Abertura */
+    .abertura { padding: 72px 0 56px; }
+    .abertura .envoltorio { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .selo {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--destaque-suave); color: #8a4b22; font-size: 13px; font-weight: 600;
+    }
+    h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.04; letter-spacing: -0.035em; margin: 18px 0 20px; }
+    h1 em { font-style: normal; color: var(--marca-2); }
+    .abertura p.sub { font-size: 19px; color: var(--tinta-suave); max-width: 34em; margin: 0 0 30px; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .preco-curto { font-size: 15px; color: var(--tinta-suave); margin-left: 6px; }
+    .preco-curto strong { color: var(--tinta); }
+
+    /* Ilustração: celular + quadro */
+    .cena { position: relative; min-height: 520px; }
+    .quadro {
+      position: absolute; right: 0; top: 30px; width: 88%;
+      background: var(--cartao); border: 1px solid var(--linha); border-radius: 32px;
+      box-shadow: 0 30px 60px -30px rgba(20, 24, 27, .25);
+      padding: 18px;
+    }
+    .quadro .barra { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--tinta-suave); margin-bottom: 14px; }
+    .quadro .barra strong { color: var(--tinta); font-size: 14px; }
+    .colunas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .coluna { background: var(--fundo); border-radius: 20px; padding: 10px; min-height: 300px; }
+    .coluna h4 { margin: 2px 4px 10px; font-size: 12px; font-weight: 650; color: var(--tinta-suave); }
+    .pedido { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 10px 11px; margin-bottom: 8px; font-size: 12.5px; }
+    .pedido b { display: block; font-size: 13px; }
+    .pedido span { color: var(--tinta-suave); }
+    .etiqueta { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--destaque-suave); color: #8a4b22; }
+    .etiqueta.ok { background: var(--verde-suave); color: var(--marca); }
+
+    .celular {
+      position: absolute; left: 0; bottom: 0; width: 230px;
+      background: #111; border-radius: 40px; padding: 10px;
+      box-shadow: 0 40px 70px -30px rgba(20, 24, 27, .45);
+    }
+    .tela { background: #fbf8ff; border-radius: 32px; overflow: hidden; height: 440px; display: flex; flex-direction: column; }
+    .tela .cabeca { background: #5b3e8e; color: #fff; padding: 26px 16px 18px; }
+    .tela .cabeca .marca-medico { display: flex; align-items: center; gap: 10px; }
+    .tela .cabeca .monograma { width: 36px; height: 36px; border-radius: 12px; background: #fff; color: #5b3e8e; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+    .tela .cabeca small { opacity: .8; font-size: 11px; display: block; }
+    .tela .cabeca b { font-size: 14px; }
+    .tela .corpo { padding: 14px; display: grid; gap: 8px; }
+    .tela .corpo p { margin: 0 0 4px; font-size: 13px; font-weight: 650; }
+    .opcao { background: #fff; border: 1px solid #ebe4f5; border-radius: 18px; padding: 11px 12px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; }
+    .opcao i { font-style: normal; color: #5b3e8e; font-weight: 700; }
+
+    /* Seções */
+    section { padding: 80px 0; }
+    .titulo-secao { max-width: 720px; margin-bottom: 44px; }
+    .titulo-secao small { color: var(--marca-2); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.03em; margin: 10px 0 14px; }
+    .titulo-secao p { font-size: 18px; color: var(--tinta-suave); margin: 0; }
+
+    .grade { display: grid; gap: 18px; }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .cartao {
+      background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio);
+      padding: 30px;
+    }
+    .cartao h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.015em; }
+    .cartao p { margin: 0; color: var(--tinta-suave); }
+    .numero { width: 40px; height: 40px; border-radius: 14px; background: var(--verde-suave); color: var(--marca); display: grid; place-items: center; font-weight: 800; margin-bottom: 18px; }
+
+    .dor { background: var(--marca); color: #f4efe6; border-radius: 40px; padding: 56px; }
+    .dor h2 { color: #fff; max-width: 760px; }
+    .dor ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; }
+    .dor li { padding-left: 28px; position: relative; font-size: 17px; color: #d8e4e2; }
+    .dor li::before { content: ""; position: absolute; left: 0; top: 11px; width: 14px; height: 2px; background: var(--destaque); }
+
+    .marca-propria { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .paleta { display: grid; gap: 14px; }
+    .amostra { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--linha); border-radius: 28px; padding: 16px 18px; }
+    .amostra .bolha { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; flex: none; }
+    .amostra b { display: block; }
+    .amostra span { color: var(--tinta-suave); font-size: 14px; }
+    .lista-check { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+    .lista-check li { padding-left: 32px; position: relative; font-size: 17px; }
+    .lista-check li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 8px; background: var(--verde-suave); color: var(--marca); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+
+    .especialidades { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .especialidades span { padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); font-size: 15px; }
+
+    /* Preço */
+    .preco { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .plano { background: #fff; border: 2px solid var(--marca); border-radius: 40px; padding: 40px; }
+    .plano .valor { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; margin: 10px 0 0; }
+    .plano .valor small { font-size: 18px; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0; }
+    .plano .nota { color: var(--tinta-suave); margin: 4px 0 24px; }
+    .fundador { background: var(--destaque-suave); border-radius: 40px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .fundador h3 { font-size: 26px; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .fundador p { margin: 0; color: #6b4a33; font-size: 17px; }
+    #aviso-vagas { display: none; margin-top: 14px; font-size: 15px; color: #6b4a33; }
+
+    /* Perguntas */
+    details { background: #fff; border: 1px solid var(--linha); border-radius: 28px; padding: 22px 26px; }
+    details + details { margin-top: 12px; }
+    summary { cursor: pointer; font-weight: 650; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--marca-2); font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--tinta-suave); margin: 12px 0 0; }
+
+    footer { padding: 48px 0 60px; color: var(--tinta-suave); font-size: 14px; border-top: 1px solid var(--linha); }
+    footer .envoltorio { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      nav.links { display: none; }
+      .abertura .envoltorio, .marca-propria, .preco { grid-template-columns: 1fr; }
+      .cena { min-height: 560px; }
+      .quadro { width: 100%; top: 0; }
+      .celular { left: 50%; transform: translateX(-50%); bottom: -10px; }
+      .g3, .g2 { grid-template-columns: 1fr; }
+      .dor { padding: 36px 26px; }
+      .dor ul { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+    }
+    @media (max-width: 520px) {
+      .colunas { grid-template-columns: repeat(2, 1fr); }
+      .colunas .coluna:nth-child(3) { display: none; }
+      .plano, .fundador { padding: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .botao { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="envoltorio">
+    <a class="logo" href="#" aria-label="Docpede, início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0f3d3e"/><path d="M20 18h12a14 14 0 0 1 0 28H20z" fill="none" stroke="#f4efe6" stroke-width="6"/><circle cx="46" cy="18" r="5" fill="#e8a87c"/></svg>
+      docpede
+    </a>
+    <nav class="links" aria-label="Seções">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sua-marca">Sua marca</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#preco">Preço</a>
+    </nav>
+    <a class="botao pequeno" href="#preco" data-fundador>Quero ser fundador</a>
+  </div>
+</header>
+
+<main>
+  <section class="abertura">
+    <div class="envoltorio">
+      <div>
+        <span class="selo">Vagas de fundador abertas</span>
+        <h1>Seus pacientes pedem. <em>Você resolve em minutos.</em></h1>
+        <p class="sub">Receita, atestado, laudo e pedido de exame chegam pelo celular do paciente, organizados num quadro só seu. Você prescreve pelo Memed e o paciente recebe com segurança. Tudo com a sua marca.</p>
+        <div class="acoes">
+          <a class="botao" href="#preco" data-fundador>Quero ser fundador</a>
+          <a class="botao claro" href="#como-funciona">Ver como funciona</a>
+          <span class="preco-curto"><strong>R$ 97</strong> por mês</span>
+        </div>
+      </div>
+
+      <div class="cena" aria-hidden="true">
+        <div class="quadro">
+          <div class="barra"><strong>Pedidos de hoje</strong><span>7 novos</span></div>
+          <div class="colunas">
+            <div class="coluna">
+              <h4>Novos</h4>
+              <div class="pedido"><b>Maria S.</b><span>Receita · há 12 min</span><br><span class="etiqueta">Já atendida há 9 dias</span></div>
+              <div class="pedido"><b>João P.</b><span>Atestado · há 25 min</span></div>
+              <div class="pedido"><b>Carla M.</b><span>Receita ×2 · há 1 h</span></div>
+            </div>
+            <div class="coluna">
+              <h4>Em análise</h4>
+              <div class="pedido"><b>Ana R.</b><span>Laudo · ontem</span></div>
+              <div class="pedido"><b>Pedro L.</b><span>Exames · ontem</span><br><span class="etiqueta">Precisa de consulta</span></div>
+            </div>
+            <div class="coluna">
+              <h4>Prontos</h4>
+              <div class="pedido"><b>Lúcia F.</b><span>Receita</span><br><span class="etiqueta ok">Entregue</span></div>
+              <div class="pedido"><b>Rafael T.</b><span>Atestado</span><br><span class="etiqueta ok">Entregue</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="celular">
+          <div class="tela">
+            <div class="cabeca">
+              <div class="marca-medico">
+                <div class="monograma">AL</div>
+                <div><small>Consultório</small><b>Dra. Ana Lima</b></div>
+              </div>
+            </div>
+            <div class="corpo">
+              <p>O que você precisa?</p>
+              <div class="opcao">Renovar receita <i>›</i></div>
+              <div class="opcao">Atestado <i>›</i></div>
+              <div class="opcao">Laudo <i>›</i></div>
+              <div class="opcao">Pedido de exames <i>›</i></div>
+              <div class="opcao">Acompanhar meu pedido <i>›</i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="envoltorio">
+      <div class="dor">
+        <h2>O WhatsApp do consultório virou balcão de receitas.</h2>
+        <ul>
+          <li>Pedido perdido no meio de áudios e figurinhas</li>
+          <li>Foto da caixa do remédio às 23h</li>
+          <li>Secretária copiando pedido de um lugar para outro</li>
+          <li>Paciente perguntando "e a minha receita?"</li>
+          <li>O mesmo pedido chegando duas vezes</li>
+          <li>Documento médico mandado para o número errado</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="envoltorio">
+      <div class="titulo-secao">
+        <small>Como funciona</small>
+        <h2>Três passos, do pedido ao documento entregue.</h2>
+        <p>Sem instalar nada. O paciente usa o seu link pelo celular, e você decide cada pedido.</p>
+      </div>
+      <div class="grade g3">
+        <div class="cartao">
+          <div class="numero">1</div>
+          <h3>O paciente pede pelo seu link</h3>
+          <p>Escolhe o que precisa, conta o motivo e manda foto da receita antiga ou do exame. Confirma o celular com um código.</p>
+        </div>
+        <div class="cartao">
+          <div class="numero">2</div>
+          <h3>Você vê tudo num quadro</h3>
+          <p>Pedidos da mesma pessoa ficam juntos. Se já foi atendido há poucos dias, o quadro avisa. Precisa ver o paciente? Responda "precisa de consulta".</p>
+        </div>
+        <div class="cartao">
+          <div class="numero">3</div>
+          <h3>Prescreve e entrega</h3>
+          <p>Você prescreve pelo Memed no próprio pedido. O paciente recebe o aviso e abre o documento com um código enviado ao WhatsApp dele.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sua-marca">
+    <div class="envoltorio marca-propria">
+      <div>
+        <div class="titulo-secao" style="margin-bottom: 0">
+          <small>Sua marca</small>
+          <h2>O paciente vê o seu consultório, não o nosso.</h2>
+          <p>Você personaliza tudo sozinho, numa tela simples, sem precisar de programador.</p>
+        </div>
+        <ul class="lista-check">
+          <li>Seu logo, suas cores e o nome do consultório</li>
+          <li>Seu link próprio para divulgar no Instagram e no Google</li>
+          <li>Ícone na tela do celular do paciente, com o seu logo</li>
+          <li>Os tipos de pedido e os textos que você escolher</li>
+        </ul>
+      </div>
+      <div class="paleta" aria-hidden="true">
+        <div class="amostra"><div class="bolha" style="background:#5b3e8e">AL</div><div><b>Dra. Ana Lima</b><span>Endocrinologia</span></div></div>
+        <div class="amostra"><div class="bolha" style="background:#1f5f8b">RC</div><div><b>Dr. Rafael Costa</b><span>Cardiologia</span></div></div>
+        <div class="amostra"><div class="bolha" style="background:#9a4d2f">MV</div><div><b>Consultório Vieira</b><span>Clínica médica</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="seguranca">
+    <div class="envoltorio">
+      <div class="titulo-secao">
+        <small>Segurança e sigilo</small>
+        <h2>Feito para dado de saúde desde o primeiro dia.</h2>
+      </div>
+      <div class="grade g2">
+        <div class="cartao">
+          <h3>Cada consultório só vê o seu</h3>
+          <p>Os pedidos dos seus pacientes ficam separados dos de qualquer outro médico. Ninguém de fora lê o que o seu paciente escreveu.</p>
+        </div>
+        <div class="cartao">
+          <h3>Documento só com código</h3>
+          <p>O paciente abre a receita ou o atestado com um código enviado ao WhatsApp dele. Saber nome e data de nascimento não basta.</p>
+        </div>
+        <div class="cartao">
+          <h3>Aviso discreto no celular</h3>
+          <p>O aviso na tela bloqueada não mostra remédio, especialidade nem o nome do médico. Celular dividido não revela tratamento.</p>
+        </div>
+        <div class="cartao">
+          <h3>Você decide sempre</h3>
+          <p>O Docpede não substitui a consulta. Cada pedido passa pelo seu olhar, e você pode pedir que o paciente agende quando achar necessário.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="envoltorio">
+      <div class="titulo-secao">
+        <small>Para quem</small>
+        <h2>Para quem renova receita todo mês.</h2>
+        <p>Se os seus pacientes fazem tratamento contínuo, o Docpede tira esses pedidos do seu WhatsApp.</p>
+      </div>
+      <div class="especialidades">
+        <span>Psiquiatria</span><span>Endocrinologia</span><span>Cardiologia</span><span>Clínica médica</span>
+        <span>Neurologia</span><span>Dermatologia</span><span>Ginecologia</span><span>Geriatria</span><span>Pediatria</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="preco">
+    <div class="envoltorio">
+      <div class="titulo-secao">
+        <small>Preço</small>
+        <h2>Um preço só, sem surpresa.</h2>
+      </div>
+      <div class="preco">
+        <div class="plano">
+          <b>Docpede</b>
+          <p class="valor">R$ 97<small> /mês</small></p>
+          <p class="nota">Por médico.</p>
+          <ul class="lista-check">
+            <li>Pedidos ilimitados de receita, atestado, laudo e exame</li>
+            <li>Quadro de pedidos no computador e no celular</li>
+            <li>Prescrição pelo Memed dentro do pedido</li>
+            <li>Entrega ao paciente com código no WhatsApp</li>
+            <li>Sua marca, suas cores e seu link</li>
+          </ul>
+        </div>
+        <div class="fundador">
+          <div>
+            <h3>Seja um dos médicos fundadores</h3>
+            <p>Os primeiros médicos entram em lotes, com a implantação acompanhada de perto e voz direta no que o Docpede vai ganhar a seguir.</p>
+          </div>
+          <div>
+            <a class="botao" href="#preco" data-fundador>Quero ser fundador</a>
+            <p id="aviso-vagas" role="status">As vagas de fundador abrem em breve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="envoltorio">
+      <div class="titulo-secao">
+        <small>Perguntas</small>
+        <h2>Antes de você perguntar.</h2>
+      </div>
+      <details>
+        <summary>O paciente precisa baixar algum aplicativo?</summary>
+        <p>Não. Ele usa o seu link pelo navegador do celular e, se quiser, coloca o ícone do seu consultório na tela inicial.</p>
+      </details>
+      <details>
+        <summary>Preciso pagar o Memed à parte?</summary>
+        <p>Não. O Memed é gratuito para o médico. Você entra com o seu CRM, conferido pelo próprio Memed.</p>
+      </details>
+      <details>
+        <summary>Minha secretária pode ajudar?</summary>
+        <p>Pode organizar os pedidos com você. A prescrição continua sendo só sua.</p>
+      </details>
+      <details>
+        <summary>E se o pedido precisar de consulta?</summary>
+        <p>Você responde "precisa de consulta" e o paciente recebe a orientação para agendar. Nada sai sem a sua decisão.</p>
+      </details>
+      <details>
+        <summary>Meus pacientes já me mandam tudo pelo WhatsApp. O que muda?</summary>
+        <p>O pedido chega completo, no lugar certo e sem se perder na conversa. O seu WhatsApp volta a ser para conversar.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltorio">
+    <span>© 2026 Docpede</span>
+    <span>Pedidos de receita, atestado e laudo, organizados para o médico.</span>
+  </div>
+</footer>
+
+<script>
+  // Destino do botão "Quero ser fundador". Enquanto estiver vazio, o botão leva ao preço e avisa que as vagas abrem em breve.
+  // Para ligar: coloque aqui o link (WhatsApp, pagamento ou formulário).
+  var LINK_FUNDADOR = "";
+
+  document.querySelectorAll("[data-fundador]").forEach(function (botao) {
+    if (LINK_FUNDADOR) {
+      botao.setAttribute("href", LINK_FUNDADOR);
+      botao.setAttribute("target", "_blank");
+      botao.setAttribute("rel", "noopener");
+    } else {
+      botao.addEventListener("click", function () {
+        document.getElementById("aviso-vagas").style.display = "block";
+      });
+    }
+  });
+</script>
+</body>
+</html>
