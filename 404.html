@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Docpede</title>
+    <script>
+      // O sistema do Docpede fica em /app/. O GitHub Pages não conhece as telas dele
+      // (ex.: /app/painel/quadro) e cai nesta página: mandamos para /app/?rota=/painel/quadro,
+      // e o sistema abre a tela certa.
+      (function () {
+        var p = location.pathname;
+        if (p.indexOf("/app/") === 0) location.replace("/app/?rota=" + encodeURIComponent(p.slice(4) + location.search + location.hash));
+      })();
+    </script>
+    <style>
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #fafcfb; color: #0e1a14; font: 17px/1.5 system-ui, sans-serif; text-align: center; padding: 24px; }
+      a { color: #05603a; font-weight: 600; display: inline-block; padding: 12px 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Página não encontrada.</p>
+      <a href="/">Ir para o Docpede</a>
+    </main>
+  </body>
+</html>
