@@ -2,7 +2,7 @@
 // Guarda no aparelho SÓ a casca do app (página inicial, código das telas, ícones e letras),
 // para abrir rápido com internet ruim. Nunca guarda resposta do servidor, documento ou dado
 // de saúde: tudo que vem do Supabase (outro endereço) passa direto, sem cópia.
-const CASCA = "docpede-casca-v3";
+const CASCA = "docpede-casca-v5";
 // o começo do endereço onde o app está ("/" ou "/app/", quando publicado dentro de outro site)
 const RAIZ = new URL(self.registration.scope).pathname;
 const ESSENCIAL = ["index.html", "manifesto.webmanifest", "icone.svg", "icone-180.png", "icone-192.png", "icone-512.png"].map((a) => RAIZ + a);

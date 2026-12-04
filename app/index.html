@@ -15,10 +15,64 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Docpede" />
     <title>Docpede</title>
-    <script type="module" crossorigin src="/app/assets/index-kLf3dxrW.js"></script>
-    <link rel="stylesheet" crossorigin href="/app/assets/index-DgpAeC_6.css">
+    <script type="module" crossorigin src="/app/assets/index-Ch6C4Ds6.js"></script>
+    <link rel="stylesheet" crossorigin href="/app/assets/index-CqHWpNPM.css">
   </head>
   <body>
-    <div id="raiz"></div>
+    <!-- Abertura do Docpede: uma folha sobe e dobra o canto sobre o verde, vira o "d", uma íris pérola
+         (fundo off-white) abre a tela e as letras de "docpede" sobem e se juntam, como título de filme.
+         Fica no index.html para aparecer na hora, antes do código das telas chegar.
+         Só nas telas do Docpede (nunca no link do médico, que tem a marca dele).
+         Toque pula. Com "reduzir movimento", aparece parada e some assim que o app abre. -->
+    <style>#abertura{z-index:9999;transition:opacity .38s;display:none;position:fixed;inset:0}#abertura.ab-ligada{display:block}#abertura.ab-saindo{opacity:0;pointer-events:none}.ab-camada{place-items:center;display:grid;position:absolute;inset:0}.ab-verde{background:#0ba360}.ab-perola{background:#fafcfb}.ab-camada svg{width:min(272px,72vw);height:auto;overflow:visible}.ab-anel{fill:none;stroke-width:6px;stroke-linecap:round}.ab-verde .ab-anel{stroke:#fff}.ab-verde .ab-folha{fill:#fff}.ab-perola .ab-anel{stroke:#0ba360}.ab-perola .ab-folha{fill:#0ba360}.ab-dobra{fill:#d3f2e3}.ab-letra{fill:#0e1a14}.ab-painel{transform:scaleX(0)}@media (prefers-reduced-motion:no-preference){.ab-perola{animation:.62s cubic-bezier(.7,0,.3,1) 1.02s both ab-iris}.ab-simbolo{transform-origin:27.8px 31.45px;animation:.55s cubic-bezier(.7,0,.2,1) 1.22s both ab-chega}.ab-papel{transform-origin:25px 24px;animation:.5s cubic-bezier(.2,.9,.3,1.1) 50ms both ab-sobe}.ab-painel{transform-origin:25px 24px;animation:.45s cubic-bezier(.7,0,.3,1) .68s both ab-recolhe}.ab-dobra{transform-origin:32.5px 6px;animation:.34s cubic-bezier(.3,1.5,.5,1) .42s both ab-dobra}.ab-anel{stroke-dasharray:1;animation:.5s cubic-bezier(.5,0,.2,1) .7s both ab-traco}.ab-letra{animation:ab-letra .62s cubic-bezier(.16, 1, .3, 1) calc(1.64s + var(--i) * 45ms) both}}@keyframes ab-iris{0%{clip-path:circle(0)}to{clip-path:circle(75vmax)}}@keyframes ab-chega{0%{transform:translate(95px)scale(1.45)}}@keyframes ab-sobe{0%{opacity:0;transform:translateY(26px)rotate(-8deg)scale(.8)}}@keyframes ab-recolhe{0%{transform:scaleX(1)}to{transform:scaleX(0)}}@keyframes ab-dobra{0%{transform:scale(0)}}@keyframes ab-traco{0%{stroke-dashoffset:1px}to{stroke-dashoffset:0}}@keyframes ab-letra{0%{transform:translate(calc(30px + var(--i) * 14px), 104px)}}</style>
+    <div id="abertura" aria-hidden="true">
+      <div class="ab-camada ab-verde">
+        <svg viewBox="-2 -4 250 78"><g class="ab-simbolo"><g transform="translate(0 1.9) scale(1.641) translate(-5.1 -6)"><g class="ab-papel"><path class="ab-anel" pathLength="1" d="M23.77 25.8A8.4 8.4 0 1 0 9.23 34.2A8.4 8.4 0 1 0 23.77 25.8"/><rect class="ab-folha ab-painel" x="11" y="6" width="19" height="36" rx="3"/><path class="ab-folha" d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z"/><path class="ab-dobra" d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z"/></g></g></g></svg>
+      </div>
+      <div class="ab-camada ab-perola">
+        <svg viewBox="-2 -4 250 78">
+          <g class="ab-simbolo"><g transform="translate(0 1.9) scale(1.641) translate(-5.1 -6)"><g class="ab-papel"><path class="ab-anel" pathLength="1" d="M23.77 25.8A8.4 8.4 0 1 0 9.23 34.2A8.4 8.4 0 1 0 23.77 25.8"/><rect class="ab-folha ab-painel" x="11" y="6" width="19" height="36" rx="3"/><path class="ab-folha" d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z"/><path class="ab-dobra" d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z"/></g></g></g>
+          <clipPath id="ab-linha"><rect x="64" y="-8" width="200" height="78"/></clipPath>
+          <g clip-path="url(#ab-linha)">
+            <g transform="translate(69.7 60) scale(.44)">
+              <path class="ab-letra" style="--i:0" d="M26.86 1Q20.42 1 15.31 -2.32Q10.2 -5.64 7.27 -11.93Q4.34 -18.23 4.34 -27.18Q4.34 -36.28 7.34 -42.55Q10.34 -48.82 15.44 -52.05Q20.54 -55.27 26.82 -55.27Q31.68 -55.27 34.78 -53.65Q37.88 -52.02 39.7 -49.76Q41.53 -47.49 42.46 -45.55H43V-72.75H55.7V0H43.26V-8.64H42.46Q41.49 -6.67 39.63 -4.43Q37.76 -2.2 34.68 -0.6Q31.59 1 26.86 1ZM30.3 -9.45Q34.46 -9.45 37.35 -11.69Q40.24 -13.94 41.74 -17.94Q43.24 -21.95 43.24 -27.25Q43.24 -32.58 41.75 -36.52Q40.27 -40.45 37.38 -42.64Q34.49 -44.83 30.3 -44.83Q26.02 -44.83 23.13 -42.55Q20.24 -40.27 18.79 -36.3Q17.34 -32.33 17.34 -27.25Q17.34 -22.15 18.81 -18.12Q20.28 -14.09 23.18 -11.77Q26.08 -9.45 30.3 -9.45Z"/>
+              <path class="ab-letra" style="--i:1" d="M89.33 1.1Q81.38 1.1 75.51 -2.42Q69.65 -5.95 66.45 -12.29Q63.24 -18.62 63.24 -27.02Q63.24 -35.52 66.45 -41.87Q69.65 -48.22 75.51 -51.75Q81.38 -55.27 89.33 -55.27Q97.31 -55.27 103.17 -51.75Q109.03 -48.22 112.23 -41.87Q115.44 -35.52 115.44 -27.02Q115.44 -18.62 112.23 -12.29Q109.03 -5.95 103.17 -2.42Q97.31 1.1 89.33 1.1ZM89.33 -9.2Q93.77 -9.2 96.71 -11.6Q99.65 -13.99 101.1 -18.04Q102.54 -22.09 102.54 -27.06Q102.54 -32.07 101.1 -36.13Q99.65 -40.19 96.71 -42.58Q93.77 -44.97 89.33 -44.97Q84.89 -44.97 81.98 -42.58Q79.06 -40.19 77.61 -36.15Q76.17 -32.11 76.17 -27.06Q76.17 -22.09 77.61 -18.04Q79.06 -13.99 81.98 -11.6Q84.89 -9.2 89.33 -9.2Z"/>
+              <path class="ab-letra" style="--i:2" d="M146.7 1.1Q138.75 1.1 132.89 -2.42Q127.04 -5.95 123.83 -12.29Q120.63 -18.62 120.63 -27.02Q120.63 -35.52 123.83 -41.87Q127.04 -48.22 132.89 -51.75Q138.75 -55.27 146.7 -55.27Q151.27 -55.27 155.17 -54.09Q159.07 -52.91 162.15 -50.7Q165.23 -48.49 167.3 -45.31Q169.36 -42.13 170.26 -38.15L158.37 -35.65Q157.87 -37.77 156.85 -39.48Q155.83 -41.19 154.37 -42.43Q152.91 -43.66 151 -44.31Q149.1 -44.97 146.8 -44.97Q142.37 -44.97 139.44 -42.61Q136.5 -40.26 135.03 -36.22Q133.56 -32.18 133.56 -27.06Q133.56 -22.02 135.03 -17.98Q136.5 -13.94 139.44 -11.57Q142.37 -9.2 146.8 -9.2Q149.13 -9.2 151.07 -9.88Q153 -10.56 154.5 -11.83Q156 -13.11 157.02 -14.91Q158.04 -16.71 158.52 -18.91L170.38 -16.43Q169.52 -12.33 167.44 -9.1Q165.36 -5.88 162.27 -3.59Q159.18 -1.3 155.24 -0.1Q151.3 1.1 146.7 1.1Z"/>
+              <path class="ab-letra" style="--i:3" d="M177.77 20.41V-54.59H190.21V-45.55H191.01Q191.99 -47.49 193.79 -49.76Q195.59 -52.02 198.69 -53.65Q201.79 -55.27 206.65 -55.27Q212.98 -55.27 218.06 -52.05Q223.13 -48.82 226.13 -42.55Q229.13 -36.28 229.13 -27.18Q229.13 -18.23 226.2 -11.93Q223.27 -5.64 218.18 -2.32Q213.1 1 206.61 1Q201.93 1 198.82 -0.6Q195.7 -2.2 193.86 -4.43Q192.01 -6.67 191.01 -8.64H190.46V20.41ZM203.17 -9.45Q207.43 -9.45 210.31 -11.77Q213.19 -14.09 214.66 -18.12Q216.13 -22.15 216.13 -27.25Q216.13 -32.33 214.68 -36.3Q213.22 -40.27 210.34 -42.55Q207.46 -44.83 203.17 -44.83Q198.98 -44.83 196.09 -42.64Q193.2 -40.45 191.71 -36.52Q190.23 -32.58 190.23 -27.25Q190.23 -21.95 191.73 -17.94Q193.23 -13.94 196.14 -11.69Q199.04 -9.45 203.17 -9.45Z"/>
+              <path class="ab-letra" style="--i:4" d="M260.79 1.1Q252.58 1.1 246.63 -2.35Q240.68 -5.81 237.48 -12.11Q234.29 -18.4 234.29 -26.96Q234.29 -35.38 237.44 -41.75Q240.6 -48.12 246.38 -51.7Q252.16 -55.27 259.95 -55.27Q264.97 -55.27 269.47 -53.66Q273.98 -52.04 277.46 -48.68Q280.95 -45.33 282.95 -40.12Q284.95 -34.91 284.95 -27.71V-23.75H240.28V-32.37H278.61L272.68 -29.81Q272.68 -34.45 271.25 -37.93Q269.82 -41.42 267.01 -43.37Q264.2 -45.32 260.02 -45.32Q255.85 -45.32 252.91 -43.34Q249.98 -41.36 248.44 -38.06Q246.9 -34.76 246.9 -30.72V-24.75Q246.9 -19.57 248.66 -16.02Q250.41 -12.46 253.59 -10.66Q256.77 -8.86 260.96 -8.86Q263.74 -8.86 266.02 -9.65Q268.29 -10.45 269.93 -12.03Q271.57 -13.61 272.44 -15.94L284.1 -13.52Q282.8 -9.14 279.61 -5.85Q276.43 -2.55 271.66 -0.73Q266.89 1.1 260.79 1.1Z"/>
+              <path class="ab-letra" style="--i:5" d="M312.43 1Q306 1 300.89 -2.32Q295.78 -5.64 292.85 -11.93Q289.92 -18.23 289.92 -27.18Q289.92 -36.28 292.91 -42.55Q295.91 -48.82 301.01 -52.05Q306.12 -55.27 312.39 -55.27Q317.26 -55.27 320.36 -53.65Q323.46 -52.02 325.28 -49.76Q327.11 -47.49 328.04 -45.55H328.58V-72.75H341.27V0H328.84V-8.64H328.04Q327.07 -6.67 325.21 -4.43Q323.34 -2.2 320.25 -0.6Q317.16 1 312.43 1ZM315.88 -9.45Q320.03 -9.45 322.92 -11.69Q325.81 -13.94 327.32 -17.94Q328.82 -21.95 328.82 -27.25Q328.82 -32.58 327.33 -36.52Q325.84 -40.45 322.95 -42.64Q320.06 -44.83 315.88 -44.83Q311.6 -44.83 308.71 -42.55Q305.82 -40.27 304.37 -36.3Q302.91 -32.33 302.91 -27.25Q302.91 -22.15 304.38 -18.12Q305.85 -14.09 308.76 -11.77Q311.66 -9.45 315.88 -9.45Z"/>
+              <path class="ab-letra" style="--i:6" d="M375.32 1.1Q367.11 1.1 361.16 -2.35Q355.21 -5.81 352.02 -12.11Q348.82 -18.4 348.82 -26.96Q348.82 -35.38 351.98 -41.75Q355.14 -48.12 360.92 -51.7Q366.7 -55.27 374.49 -55.27Q379.5 -55.27 384 -53.66Q388.51 -52.04 392 -48.68Q395.48 -45.33 397.48 -40.12Q399.48 -34.91 399.48 -27.71V-23.75H354.81V-32.37H393.14L387.21 -29.81Q387.21 -34.45 385.78 -37.93Q384.35 -41.42 381.54 -43.37Q378.73 -45.32 374.56 -45.32Q370.38 -45.32 367.45 -43.34Q364.51 -41.36 362.97 -38.06Q361.43 -34.76 361.43 -30.72V-24.75Q361.43 -19.57 363.19 -16.02Q364.95 -12.46 368.12 -10.66Q371.3 -8.86 375.49 -8.86Q378.27 -8.86 380.55 -9.65Q382.83 -10.45 384.47 -12.03Q386.11 -13.61 386.97 -15.94L398.63 -13.52Q397.33 -9.14 394.14 -5.85Q390.96 -2.55 386.19 -0.73Q381.43 1.1 375.32 1.1Z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var tela = document.getElementById("abertura");
+        var base = "/app/";
+        var p = new URLSearchParams(location.search).get("rota") || location.pathname.slice(base.length - 1);
+        var primeira = p.split("/")[1] || "";
+        var docpede = ["", "painel", "entrar", "criar-conta", "esqueci-senha", "nova-senha", "primeiro-acesso", "convite", "amostra"];
+        if (docpede.indexOf(primeira) < 0) { tela.remove(); return; }
+        tela.className = "ab-ligada";
+        var parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var fimDoFilme = Date.now() + (parado ? 0 : 2600);
+        var pronto = false, foi = false;
+        function sair() {
+          if (foi) return;
+          foi = true;
+          tela.classList.add("ab-saindo");
+          setTimeout(function () { tela.remove(); }, 400);
+        }
+        function talvezSair() { if (pronto) setTimeout(sair, Math.max(0, fimDoFilme - Date.now())); }
+        // o app avisa quando a primeira tela já está montada (src/main.tsx)
+        addEventListener("docpede:pronto", function () { pronto = true; talvezSair(); }, { once: true });
+        tela.addEventListener("pointerdown", sair);
+        // se algo der errado ao abrir, a abertura não pode prender a tela
+        setTimeout(sair, 8000);
+      })();
+    </script>
+    <div id="raiz"></div>
   </body>
 </html>
