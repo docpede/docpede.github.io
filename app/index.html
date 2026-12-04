@@ -37,7 +37,7 @@
           var rota = new URLSearchParams(location.search).get("rota");
           if (rota && rota.charAt(0) === "/") caminho = rota.slice(1);
           var primeiro = caminho.split("/")[0];
-          var doPainel = ["", "painel", "entrar", "criar-conta", "esqueci-senha", "nova-senha", "primeiro-acesso", "convite", "imprimir", "amostra"];
+          var doPainel = ["", "painel", "entrar", "criar-conta", "esqueci-senha", "nova-senha", "primeiro-acesso", "convite", "imprimir", "amostra", "excluir-conta"];
           if (doPainel.indexOf(primeiro) >= 0) {
             document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content", "black-translucent");
           }
@@ -46,7 +46,7 @@
     </script>
     <meta name="apple-mobile-web-app-title" content="Docpede" />
     <title>Docpede</title>
-    <script type="module" crossorigin src="/app/assets/index-VA1hHcwM.js"></script>
+    <script type="module" crossorigin src="/app/assets/index-Cl5Lr3k7.js"></script>
     <link rel="stylesheet" crossorigin href="/app/assets/index-DP5xu-p1.css">
   </head>
   <body>
@@ -84,7 +84,7 @@
         var base = "/app/";
         var p = new URLSearchParams(location.search).get("rota") || location.pathname.slice(base.length - 1);
         var primeira = p.split("/")[1] || "";
-        var docpede = ["", "painel", "entrar", "criar-conta", "esqueci-senha", "nova-senha", "primeiro-acesso", "convite", "amostra"];
+        var docpede = ["", "painel", "entrar", "criar-conta", "esqueci-senha", "nova-senha", "primeiro-acesso", "convite", "amostra", "excluir-conta"];
         if (docpede.indexOf(primeira) < 0) { tela.remove(); return; }
         tela.className = "ab-ligada";
         var parado = matchMedia("(prefers-reduced-motion: reduce)").matches;

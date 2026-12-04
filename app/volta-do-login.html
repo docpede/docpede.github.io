@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Docpede</title>
+    <!--
+      Volta do "Entrar com Google" feito pelo app do Docpede (aplicativo/src/login/).
+      O Google não deixa entrar dentro de um app; o app abre o login no navegador seguro do celular
+      e pede ao Supabase para voltar aqui. Esta página só manda a pessoa de volta ao app, com o código
+      de uso único. Quem troca o código pela sessão é a tela de entrar, dentro do app (só ela tem a
+      outra metade da chave, PKCE). Esta página não guarda nada e não carrega nenhum outro arquivo.
+    -->
+    <style>
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+        font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+        background: #fafcfb; color: #0e1a14; }
+      @media (prefers-color-scheme: dark) { body { background: #141414; color: #ececec; } }
+      a { display: inline-flex; min-height: 48px; align-items: center; padding: 0 24px; margin-top: 16px; border-radius: 999px;
+        background: #0ba360; color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p id="texto">Voltando para o app do Docpede…</p>
+      <a id="botao" href="#" hidden>Voltar ao app</a>
+    </main>
+    <script>
+      (function () {
+        var busca = new URLSearchParams(location.search);
+        var app = busca.get("app") || "";
+        // só volta para o app do Docpede (docpede://) ou para o Expo Go do computador de trabalho (exp://)
+        if (!/^(docpede|exp|exps):\/\/[^\s]*$/.test(app)) {
+          document.getElementById("texto").textContent = "Abra o app do Docpede para continuar.";
+          return;
+        }
+        var volta = new URLSearchParams();
+        var levar = ["para", "code", "error", "error_code", "error_description"];
+        busca.forEach(function (v, k) { if (levar.indexOf(k) >= 0) volta.append(k, v); });
+        // o Supabase às vezes manda o erro depois do #
+        new URLSearchParams(location.hash.slice(1)).forEach(function (v, k) { if (k.indexOf("error") === 0) volta.append(k, v); });
+        var destino = app + (app.indexOf("?") < 0 ? "?" : "&") + volta.toString();
+        // tira o código da barra de endereço e do histórico do navegador
+        history.replaceState(null, "", location.pathname);
+        var botao = document.getElementById("botao");
+        botao.href = destino;
+        location.replace(destino);
+        // se o celular não voltar sozinho, o botão leva de volta
+        setTimeout(function () { botao.hidden = false; }, 1500);
+      })();
+    </script>
+  </body>
+</html>
