@@ -1,0 +1,1 @@
+import{N as e,T as t}from"./index-BmFY94Il.js";import{t as n}from"./sessao-CjL2Ow_X.js";var r=t();function i(){return(0,r.jsx)(n,{children:(0,r.jsx)(e,{})})}export{i as default};

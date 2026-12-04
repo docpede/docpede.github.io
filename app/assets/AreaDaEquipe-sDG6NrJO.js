@@ -1,0 +1,1 @@
+import{V as e,j as t}from"./index-BCyCWgX_.js";import{t as n}from"./sessao-GR4_a3nB.js";var r=t();function i(){return(0,r.jsx)(n,{children:(0,r.jsx)(e,{})})}export{i as default};
