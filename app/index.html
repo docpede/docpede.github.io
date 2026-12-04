@@ -26,10 +26,28 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- iPhone com o app instalado: no painel a tela passa por trás do relógio (o verde da Home sobe
+         até o topo; nas outras telas a BarraDoRelogio pinta esse pedaço). O iPhone só lê isto quando
+         o app abre. No app do paciente fica a barra comum, branca. -->
+    <script>
+      (function () {
+        try {
+          var base = "/app/";
+          var caminho = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : location.pathname.slice(1);
+          var rota = new URLSearchParams(location.search).get("rota");
+          if (rota && rota.charAt(0) === "/") caminho = rota.slice(1);
+          var primeiro = caminho.split("/")[0];
+          var doPainel = ["", "painel", "entrar", "criar-conta", "esqueci-senha", "nova-senha", "primeiro-acesso", "convite", "imprimir", "amostra"];
+          if (doPainel.indexOf(primeiro) >= 0) {
+            document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content", "black-translucent");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="apple-mobile-web-app-title" content="Docpede" />
     <title>Docpede</title>
-    <script type="module" crossorigin src="/app/assets/index-BCyCWgX_.js"></script>
-    <link rel="stylesheet" crossorigin href="/app/assets/index-DfLvv21-.css">
+    <script type="module" crossorigin src="/app/assets/index-VA1hHcwM.js"></script>
+    <link rel="stylesheet" crossorigin href="/app/assets/index-DP5xu-p1.css">
   </head>
   <body>
     <!-- Abertura do Docpede: uma folha sobe e dobra o canto sobre o verde, vira o "d", uma íris pérola
