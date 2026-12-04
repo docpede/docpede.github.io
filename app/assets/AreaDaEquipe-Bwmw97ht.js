@@ -1,1 +1,0 @@
-import{E as e,y as t}from"./index-He3xFiZ5.js";import{t as n}from"./sessao-CpuL2XIf.js";var r=t();function i(){return(0,r.jsx)(n,{children:(0,r.jsx)(e,{})})}export{i as default};
