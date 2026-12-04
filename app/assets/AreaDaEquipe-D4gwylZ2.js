@@ -1,1 +1,0 @@
-import{M as e,T as t}from"./index-M-BORR-h.js";import{t as n}from"./sessao-BZp-2FY3.js";var r=t();function i(){return(0,r.jsx)(n,{children:(0,r.jsx)(e,{})})}export{i as default};
