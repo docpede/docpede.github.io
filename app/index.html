@@ -22,7 +22,7 @@
     <link rel="icon" type="image/svg+xml" href="/app/icone.svg" />
     <!-- app instalado: no link do médico, a tela troca o manifesto e o ícone pelos dele -->
     <link rel="manifest" href="/app/manifesto.webmanifest" />
-    <link rel="apple-touch-icon" href="/app/icone-180.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/app/icone-180.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -41,12 +41,29 @@
           if (doPainel.indexOf(primeiro) >= 0) {
             document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content", "black-translucent");
           }
+          // Tela de abertura do iPhone e do iPad (o instante antes da primeira tela; sem ela, um branco).
+          // Uma cor só, no tamanho exato de cada aparelho (ferramentas/aberturas-do-iphone.mjs, mesma lista):
+          // verde nas telas do Docpede (emenda com a abertura animada); no app do paciente, o fundo claro ou escuro.
+          var TELAS_DE_ABERTURA = "440x956x3 402x874x3 430x932x3 393x852x3 428x926x3 390x844x3 375x812x3 414x896x3 414x896x2 375x667x2 320x568x2 1032x1376x2 1024x1366x2 834x1210x2 834x1194x2 820x1180x2 810x1080x2 768x1024x2 744x1133x2";
+          var jeitos = doPainel.indexOf(primeiro) >= 0 ? [["verde", ""]] : [["claro", " and (prefers-color-scheme: light)"], ["escuro", " and (prefers-color-scheme: dark)"]];
+          TELAS_DE_ABERTURA.split(" ").forEach(function (t) {
+            var p = t.split("x"), w = +p[0], h = +p[1], d = +p[2];
+            [["portrait", w * d, h * d], ["landscape", h * d, w * d]].forEach(function (o) {
+              jeitos.forEach(function (j) {
+                var l = document.createElement("link");
+                l.rel = "apple-touch-startup-image";
+                l.media = "screen and (device-width: " + w + "px) and (device-height: " + h + "px) and (-webkit-device-pixel-ratio: " + d + ") and (orientation: " + o[0] + ")" + j[1];
+                l.href = base + "abertura/" + j[0] + "-" + o[1] + "x" + o[2] + ".png";
+                document.head.appendChild(l);
+              });
+            });
+          });
         } catch (e) {}
       })();
     </script>
     <meta name="apple-mobile-web-app-title" content="Docpede" />
     <title>Docpede</title>
-    <script type="module" crossorigin src="/app/assets/index-5J6WiQ-y.js"></script>
+    <script type="module" crossorigin src="/app/assets/index-DXfJpvnM.js"></script>
     <link rel="stylesheet" crossorigin href="/app/assets/index-BEo0QvRH.css">
   </head>
   <body>
@@ -104,6 +121,6 @@
         setTimeout(sair, 8000);
       })();
     </script>
-    <div id="raiz"></div>
+    <div id="raiz"></div>
   </body>
 </html>
