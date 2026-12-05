@@ -4,7 +4,7 @@
   "description": "Pedidos de receita, atestado, laudo e exame pelo celular.",
   "lang": "pt-BR",
   "id": "./painel",
-  "start_url": "./painel",
+  "start_url": "./?rota=%2Fpainel",
   "scope": "./",
   "display": "standalone",
   "launch_handler": {
@@ -44,7 +44,7 @@
       "name": "Quadro",
       "short_name": "Quadro",
       "description": "Os pedidos do consultório",
-      "url": "./painel/quadro",
+      "url": "./?rota=%2Fpainel%2Fquadro",
       "icons": [
         {
           "src": "icone-192.png",
@@ -57,7 +57,7 @@
       "name": "Pacientes",
       "short_name": "Pacientes",
       "description": "As fichas dos pacientes",
-      "url": "./painel/pacientes",
+      "url": "./?rota=%2Fpainel%2Fpacientes",
       "icons": [
         {
           "src": "icone-192.png",

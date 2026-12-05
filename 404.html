@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <!-- iPhone: o app da equipe instalado a partir de uma tela do painel abre por aqui (o GitHub não conhece
+         /app/painel). Mesmo jeito do app: topo verde (a tela passa por trás do relógio) nas telas da equipe;
+         no link do médico (app do paciente), a barra comum, branca. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Docpede</title>
     <script>
       // O sistema do Docpede fica em /app/. O GitHub Pages não conhece as telas dele
@@ -11,6 +17,10 @@
       // e o sistema abre a tela certa.
       (function () {
         var p = location.pathname;
+        var primeiro = p.indexOf("/app/") === 0 ? p.slice(5).split("/")[0] : "";
+        var daEquipe = ["", "painel", "entrar", "criar-conta", "esqueci-senha", "nova-senha", "primeiro-acesso", "convite", "imprimir", "amostra", "excluir-conta"];
+        if (p.indexOf("/app/") !== 0 || daEquipe.indexOf(primeiro) < 0)
+          document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content", "default");
         if (p.indexOf("/app/") === 0) location.replace("/app/?rota=" + encodeURIComponent(p.slice(4) + location.search + location.hash));
       })();
     </script>
