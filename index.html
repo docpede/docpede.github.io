@@ -2,30 +2,37 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Docpede · Pedidos de receita, atestado e laudo, organizados para o médico</title>
-  <meta name="description" content="Seus pacientes pedem receita, atestado, laudo e exame pelo celular. Você vê tudo num quadro organizado e prescreve pelo Memed, com a sua marca." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Docpede · Os pedidos dos seus pacientes, organizados e com a sua marca</title>
+  <meta name="description" content="Seus pacientes pedem receita, atestado, laudo e exame pelo celular. Você vê tudo num quadro organizado, decide cada pedido e o paciente recebe com segurança. Tudo com a sua marca." />
   <meta property="og:title" content="Docpede · O balcão de pedidos do seu consultório, no celular do paciente" />
-  <meta property="og:description" content="Receita, atestado, laudo e exame pedidos pelo celular, organizados num quadro. Prescrição pelo Memed, com a sua marca." />
+  <meta property="og:description" content="Receita, atestado, laudo e exame pedidos pelo celular, organizados num quadro. Com a sua marca e sigilo de dado de saúde." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0f3d3e" />
+  <meta property="og:url" content="https://docpede.com.br/" />
+  <link rel="canonical" href="https://docpede.com.br/" />
+  <meta name="theme-color" content="#FAFCFB" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230BA360'/%3E%3Cg transform='translate(24 24) scale(.74) translate(-22.05 -24)'%3E%3Ccircle cx='16.5' cy='30' r='8.4' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z' fill='%23fff'/%3E%3Cpath d='M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z' fill='%23D3F2E3'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="/app/icone-180.png" />
   <style>
     :root {
-      --tinta: #14181b;
-      --tinta-suave: #4a5358;
-      --linha: #e4e0d8;
-      --fundo: #f8f6f1;
-      --cartao: #ffffff;
-      --marca: #0f3d3e;
-      --marca-2: #1d6a6b;
-      --destaque: #e8a87c;
-      --destaque-suave: #fbeee4;
-      --verde-suave: #e6f0ee;
-      --raio: 32px;
+      --fundo: #FAFCFB;
+      --cartao: #FFFFFF;
+      --linha: #E3ECE7;
+      --tinta: #0E1A14;
+      --tinta-suave: #5B6B63;
+      --verde: #0BA360;
+      --verde-hover: #078A50;
+      --verde-texto: #05603A;
+      --perola-1: #E8F8F0;
+      --perola-2: #D3F2E3;
+      --brilho: linear-gradient(135deg, #F4FCF8 0%, #DDF6EA 45%, #EEF9F6 70%, #F7FBFF 100%);
+      --escuro: #0E1A14;
+      --raio: 28px;
+      --raio-grande: 32px;
+      --lado: 20px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -33,170 +40,370 @@
       background: var(--fundo);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; }
-    .envoltorio { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .envoltorio { max-width: 1120px; margin: 0 auto; padding: 0 max(var(--lado), env(safe-area-inset-left)) 0 max(var(--lado), env(safe-area-inset-right)); }
 
     /* Topo */
     header.topo {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(248, 246, 241, 0.86);
-      backdrop-filter: saturate(140%) blur(10px);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(250, 252, 251, 0.85);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
       border-bottom: 1px solid transparent;
+      padding-top: env(safe-area-inset-top);
+      transition: border-color .2s ease;
     }
-    header.topo .envoltorio { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; }
-    .logo svg { width: 32px; height: 32px; }
-    nav.links { display: flex; gap: 28px; font-size: 15px; color: var(--tinta-suave); }
+    header.topo.rolou { border-bottom-color: var(--linha); }
+    header.topo .envoltorio { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 9px; font-weight: 750; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; }
+    .logo svg { width: 30px; height: 30px; }
+    nav.links { display: none; gap: 30px; font-size: 15px; color: var(--tinta-suave); }
     nav.links a { text-decoration: none; }
     nav.links a:hover { color: var(--tinta); }
+    .topo-acoes { display: flex; gap: 8px; align-items: center; }
 
     .botao {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 14px 24px; border-radius: 999px; border: 0;
-      background: var(--marca); color: #fff; font-weight: 650; font-size: 16px;
-      text-decoration: none; cursor: pointer;
-      transition: transform .15s ease, background .15s ease;
+      min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid transparent;
+      background: var(--verde); color: #fff; font-weight: 650; font-size: 16px;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: background .15s ease, transform .15s ease, border-color .15s ease;
     }
-    .botao:hover { background: var(--marca-2); transform: translateY(-1px); }
-    .botao.pequeno { padding: 10px 18px; font-size: 14px; }
-    .botao.claro { background: #fff; color: var(--marca); border: 1px solid var(--linha); }
-    .botao.claro:hover { background: #fff; border-color: var(--marca); }
+    .botao:hover { background: var(--verde-hover); }
+    .botao:active { transform: translateY(1px); }
+    .botao.contorno { background: var(--cartao); color: var(--tinta); border-color: var(--linha); }
+    .botao.contorno:hover { border-color: var(--verde); color: var(--verde-texto); }
+    .botao.pequeno { min-height: 44px; padding: 0 18px; font-size: 15px; }
+    .botao.largo { width: 100%; }
+    .so-computador { display: none !important; }
 
     /* Abertura */
-    .abertura { padding: 72px 0 56px; }
-    .abertura .envoltorio { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
-    .selo {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      background: var(--destaque-suave); color: #8a4b22; font-size: 13px; font-weight: 600;
+    .abertura { padding: 28px 0 40px; position: relative; overflow-x: clip; }
+    .abertura::before {
+      content: ""; position: absolute; inset: 0 0 30% 0; z-index: -1;
+      background: var(--brilho); opacity: .9;
+      -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+              mask-image: linear-gradient(to bottom, #000 55%, transparent);
     }
-    h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.04; letter-spacing: -0.035em; margin: 18px 0 20px; }
-    h1 em { font-style: normal; color: var(--marca-2); }
-    .abertura p.sub { font-size: 19px; color: var(--tinta-suave); max-width: 34em; margin: 0 0 30px; }
-    .acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .preco-curto { font-size: 15px; color: var(--tinta-suave); margin-left: 6px; }
-    .preco-curto strong { color: var(--tinta); }
+    .abertura .envoltorio { display: grid; gap: 40px; align-items: center; }
+    .selo-topo {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: var(--cartao); border: 1px solid var(--linha); color: var(--verde-texto); font-size: 13.5px; font-weight: 600;
+    }
+    .selo-topo i { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
+    h1 { font-size: clamp(34px, 9.4vw, 60px); line-height: 1.04; letter-spacing: -0.035em; margin: 18px 0 16px; text-wrap: balance; }
+    h1 em { font-style: normal; color: var(--verde); }
+    .abertura p.sub { font-size: 18px; color: var(--tinta-suave); max-width: 33em; margin: 0 0 26px; }
+    .acoes { display: grid; gap: 10px; }
+    .confianca { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--tinta-suave); }
+    .confianca li { display: flex; align-items: center; gap: 7px; }
+    .confianca svg { width: 17px; height: 17px; color: var(--verde); stroke-width: 2.2; }
 
-    /* Ilustração: celular + quadro */
-    .cena { position: relative; min-height: 520px; }
-    .quadro {
-      position: absolute; right: 0; top: 30px; width: 88%;
-      background: var(--cartao); border: 1px solid var(--linha); border-radius: 32px;
-      box-shadow: 0 30px 60px -30px rgba(20, 24, 27, .25);
-      padding: 18px;
+    /* Cena com o iPhone */
+    .cena { position: relative; display: flex; justify-content: center; padding: 10px 0 20px; }
+    .aparelho { position: relative; }
+    .cena .halo {
+      position: absolute; width: 120%; max-width: 560px; aspect-ratio: 1; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(11, 163, 96, .16), rgba(11, 163, 96, 0) 70%); z-index: -1;
     }
-    .quadro .barra { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--tinta-suave); margin-bottom: 14px; }
-    .quadro .barra strong { color: var(--tinta); font-size: 14px; }
-    .colunas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .coluna { background: var(--fundo); border-radius: 20px; padding: 10px; min-height: 300px; }
-    .coluna h4 { margin: 2px 4px 10px; font-size: 12px; font-weight: 650; color: var(--tinta-suave); }
-    .pedido { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 10px 11px; margin-bottom: 8px; font-size: 12.5px; }
-    .pedido b { display: block; font-size: 13px; }
-    .pedido span { color: var(--tinta-suave); }
-    .etiqueta { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--destaque-suave); color: #8a4b22; }
-    .etiqueta.ok { background: var(--verde-suave); color: var(--marca); }
 
-    .celular {
-      position: absolute; left: 0; bottom: 0; width: 230px;
-      background: #111; border-radius: 40px; padding: 10px;
-      box-shadow: 0 40px 70px -30px rgba(20, 24, 27, .45);
+    /* iPhone desenhado: aro de titânio, tela, ilha, botões */
+    .iphone {
+      --w: min(74vw, 300px);
+      position: relative; width: var(--w); aspect-ratio: 71.5 / 147;
+      border-radius: calc(var(--w) * .185);
+      padding: calc(var(--w) * .013);
+      background: linear-gradient(145deg, #e9e7e3 0%, #b9b6b0 18%, #8d8a85 40%, #c9c6c0 62%, #a29f99 80%, #dedbd6 100%);
+      box-shadow:
+        0 0 0 1px rgba(0,0,0,.18),
+        inset 0 0 1px 1px rgba(255,255,255,.55),
+        0 50px 80px -40px rgba(14, 26, 20, .55),
+        0 24px 40px -24px rgba(14, 26, 20, .35);
     }
-    .tela { background: #fbf8ff; border-radius: 32px; overflow: hidden; height: 440px; display: flex; flex-direction: column; }
-    .tela .cabeca { background: #5b3e8e; color: #fff; padding: 26px 16px 18px; }
-    .tela .cabeca .marca-medico { display: flex; align-items: center; gap: 10px; }
-    .tela .cabeca .monograma { width: 36px; height: 36px; border-radius: 12px; background: #fff; color: #5b3e8e; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
-    .tela .cabeca small { opacity: .8; font-size: 11px; display: block; }
-    .tela .cabeca b { font-size: 14px; }
-    .tela .corpo { padding: 14px; display: grid; gap: 8px; }
-    .tela .corpo p { margin: 0 0 4px; font-size: 13px; font-weight: 650; }
-    .opcao { background: #fff; border: 1px solid #ebe4f5; border-radius: 18px; padding: 11px 12px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; }
-    .opcao i { font-style: normal; color: #5b3e8e; font-weight: 700; }
+    .iphone .moldura {
+      position: relative; width: 100%; height: 100%;
+      border-radius: calc(var(--w) * .172);
+      background: #050505; padding: calc(var(--w) * .034);
+      box-shadow: inset 0 0 0 1px #2a2a2a;
+    }
+    .iphone .botao-lado { position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #8d8a85, #d6d3ce 60%, #9a9792); }
+    .iphone .b-acao { left: -2px; top: 17%; height: 5.5%; }
+    .iphone .b-vol1 { left: -2px; top: 25.5%; height: 9.5%; }
+    .iphone .b-vol2 { left: -2px; top: 37%; height: 9.5%; }
+    .iphone .b-liga { right: -2px; top: 28%; height: 14%; background: linear-gradient(270deg, #8d8a85, #d6d3ce 60%, #9a9792); }
+    .iphone .tela {
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+      border-radius: calc(var(--w) * .14);
+      background: #F8F6FC; color: #1d1530;
+      font-size: calc(var(--w) * .043);
+      display: flex; flex-direction: column;
+    }
+    .iphone .ilha {
+      position: absolute; z-index: 5; top: calc(var(--w) * .03); left: 50%; transform: translateX(-50%);
+      width: 33%; height: calc(var(--w) * .095); border-radius: 999px; background: #000;
+    }
+    .iphone .ilha::after { content: ""; position: absolute; right: 16%; top: 50%; width: 18%; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2b3550, #0b0d14 60%); }
+    .barra-status {
+      position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center;
+      padding: calc(var(--w) * .052) calc(var(--w) * .085) 0 calc(var(--w) * .1);
+      height: calc(var(--w) * .155); font-weight: 650; font-size: calc(var(--w) * .047); color: #fff; letter-spacing: -0.01em;
+    }
+    .barra-status .icones { display: flex; gap: calc(var(--w) * .017); align-items: center; }
+    .barra-status svg { height: calc(var(--w) * .038); width: auto; fill: #fff; }
+    .app-cabeca {
+      background: #5B3E8E; color: #fff;
+      margin-top: calc(var(--w) * -.155);
+      padding: calc(var(--w) * .19) calc(var(--w) * .06) calc(var(--w) * .07);
+      border-radius: 0 0 calc(var(--w) * .09) calc(var(--w) * .09);
+    }
+    .app-cabeca .marca-medico { display: flex; align-items: center; gap: calc(var(--w) * .035); }
+    .monograma { width: calc(var(--w) * .13); height: calc(var(--w) * .13); border-radius: calc(var(--w) * .04); background: #fff; color: #5B3E8E; display: grid; place-items: center; font-weight: 800; font-size: calc(var(--w) * .046); flex: none; }
+    .app-cabeca small { display: block; opacity: .78; font-size: calc(var(--w) * .036); }
+    .app-cabeca b { font-size: calc(var(--w) * .05); letter-spacing: -0.01em; }
+    .app-cabeca p { margin: calc(var(--w) * .055) 0 0; font-size: calc(var(--w) * .066); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .app-corpo { padding: calc(var(--w) * .05); display: grid; gap: calc(var(--w) * .026); }
+    .app-opcao {
+      display: flex; align-items: center; gap: calc(var(--w) * .035);
+      background: #fff; border: 1px solid #ECE6F5; border-radius: calc(var(--w) * .06);
+      padding: calc(var(--w) * .036) calc(var(--w) * .04); font-weight: 600; font-size: calc(var(--w) * .044);
+    }
+    .app-opcao .ic { width: calc(var(--w) * .095); height: calc(var(--w) * .095); border-radius: calc(var(--w) * .03); background: #F0EAF8; color: #5B3E8E; display: grid; place-items: center; flex: none; }
+    .app-opcao .ic svg { width: 58%; height: 58%; }
+    .app-opcao .seta { margin-left: auto; color: #A99BC4; width: calc(var(--w) * .05); height: calc(var(--w) * .05); }
+    .app-pedido {
+      margin-top: calc(var(--w) * .01); background: #fff; border: 1px solid #ECE6F5; border-radius: calc(var(--w) * .06);
+      padding: calc(var(--w) * .04); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .app-pedido small { display: block; color: #6E6487; font-size: calc(var(--w) * .035); }
+    .app-pedido b { font-size: calc(var(--w) * .043); letter-spacing: .01em; }
+    .app-rodape { margin-top: auto; padding: 0 calc(var(--w) * .05) calc(var(--w) * .08); }
+    .app-botao { background: #5B3E8E; color: #fff; border-radius: 999px; text-align: center; font-weight: 700; padding: calc(var(--w) * .043); font-size: calc(var(--w) * .047); }
+    .indicador { position: absolute; bottom: calc(var(--w) * .022); left: 50%; transform: translateX(-50%); width: 36%; height: calc(var(--w) * .014); border-radius: 999px; background: #1d1530; opacity: .85; }
+    .iphone .reflexo { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%); }
+
+    /* Aviso flutuante (texto neutro, como na tela bloqueada) */
+    .aviso-push {
+      position: absolute; z-index: 6; right: -96px; top: 17%; width: 250px;
+      display: flex; gap: 10px; align-items: center;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--linha); border-radius: 22px; padding: 11px 13px;
+      box-shadow: 0 18px 40px -22px rgba(14,26,20,.45);
+      font-size: 13px; line-height: 1.3;
+      animation: entra .6s .5s both cubic-bezier(.2,.7,.2,1);
+    }
+    .aviso-push .ap-ic { width: 34px; height: 34px; border-radius: 10px; background: #5B3E8E; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 12px; flex: none; }
+    .aviso-push b { display: block; font-size: 13px; }
+    .aviso-push span { color: var(--tinta-suave); }
+    .aviso-pronto {
+      position: absolute; z-index: 6; left: -84px; bottom: 15%; display: flex; gap: 9px; align-items: center;
+      background: #fff; border: 1px solid var(--linha); border-radius: 999px; padding: 8px 14px 8px 8px;
+      box-shadow: 0 18px 40px -22px rgba(14,26,20,.45); font-size: 13.5px; font-weight: 600; white-space: nowrap;
+      animation: entra .6s .8s both cubic-bezier(.2,.7,.2,1);
+    }
+    .aviso-pronto .ok { width: 28px; height: 28px; border-radius: 50%; background: #067A48; color: #fff; display: grid; place-items: center; }
+    .aviso-pronto .ok svg { width: 16px; height: 16px; stroke-width: 2.6; }
+    @keyframes entra { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+
+    /* Selos (fundo sólido, letra por contraste) */
+    .selo { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+    .selo.verde { background: #067A48; color: #fff; }
+    .selo.amarelo { background: #FFC21A; color: #000; }
+    .selo.vermelho { background: #DC1F26; color: #fff; }
+    .selo.azul { background: #2563EB; color: #fff; }
+    .selo.rosa { background: #DB0A7B; color: #fff; }
+    .selo.cinza { background: #E9EFEC; color: #0E1A14; }
 
     /* Seções */
-    section { padding: 80px 0; }
-    .titulo-secao { max-width: 720px; margin-bottom: 44px; }
-    .titulo-secao small { color: var(--marca-2); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-    h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.03em; margin: 10px 0 14px; }
-    .titulo-secao p { font-size: 18px; color: var(--tinta-suave); margin: 0; }
+    section { padding: 64px 0; }
+    .titulo-secao { max-width: 720px; margin-bottom: 32px; }
+    .titulo-secao small { color: var(--verde-texto); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { font-size: clamp(28px, 7.4vw, 44px); line-height: 1.08; letter-spacing: -0.03em; margin: 10px 0 12px; text-wrap: balance; }
+    .titulo-secao p { font-size: 17.5px; color: var(--tinta-suave); margin: 0; }
+    .centro { text-align: center; margin-left: auto; margin-right: auto; }
 
-    .grade { display: grid; gap: 18px; }
-    .g3 { grid-template-columns: repeat(3, 1fr); }
-    .g2 { grid-template-columns: repeat(2, 1fr); }
-    .cartao {
-      background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio);
-      padding: 30px;
-    }
-    .cartao h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.015em; }
+    .grade { display: grid; gap: 14px; }
+    .cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 26px; }
+    .cartao h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.015em; }
     .cartao p { margin: 0; color: var(--tinta-suave); }
-    .numero { width: 40px; height: 40px; border-radius: 14px; background: var(--verde-suave); color: var(--marca); display: grid; place-items: center; font-weight: 800; margin-bottom: 18px; }
+    .icone-cartao { width: 46px; height: 46px; border-radius: 16px; background: var(--perola-1); color: var(--verde-texto); display: grid; place-items: center; margin-bottom: 16px; }
+    .icone-cartao svg { width: 22px; height: 22px; }
+    .passo { display: inline-block; font-size: 13px; font-weight: 700; color: var(--verde-texto); margin-bottom: 4px; }
 
-    .dor { background: var(--marca); color: #f4efe6; border-radius: 40px; padding: 56px; }
-    .dor h2 { color: #fff; max-width: 760px; }
-    .dor ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; }
-    .dor li { padding-left: 28px; position: relative; font-size: 17px; color: #d8e4e2; }
-    .dor li::before { content: ""; position: absolute; left: 0; top: 11px; width: 14px; height: 2px; background: var(--destaque); }
+    /* Dor */
+    .dor { background: var(--escuro); color: #DDE7E2; border-radius: var(--raio-grande); padding: 36px 24px; position: relative; overflow: hidden; }
+    .dor::after { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; top: -160px; background: radial-gradient(closest-side, rgba(11,163,96,.35), transparent); }
+    .dor h2 { color: #fff; max-width: 760px; position: relative; }
+    .dor > p { color: #A9BBB2; font-size: 17px; margin: 0; max-width: 36em; position: relative; }
+    .dor ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; position: relative; }
+    .dor li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 13px 16px; }
+    .dor li svg { color: #FF8A8F; margin-top: 2px; width: 18px; height: 18px; stroke-width: 2.2; }
 
-    .marca-propria { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-    .paleta { display: grid; gap: 14px; }
-    .amostra { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--linha); border-radius: 28px; padding: 16px 18px; }
-    .amostra .bolha { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; flex: none; }
+    /* Quadro */
+    .quadro-vitrine { background: var(--brilho); border-radius: var(--raio-grande); padding: 14px; border: 1px solid var(--linha); }
+    .quadro { background: var(--cartao); border: 1px solid var(--linha); border-radius: 26px; padding: 16px; }
+    .quadro .barra { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--tinta-suave); margin-bottom: 14px; gap: 10px; }
+    .quadro .barra strong { color: var(--tinta); font-size: 15.5px; }
+    .colunas { display: grid; gap: 12px; }
+    .coluna { background: var(--fundo); border-radius: 20px; padding: 10px; }
+    .coluna h4 { margin: 4px 6px 10px; font-size: 13px; font-weight: 650; color: var(--tinta-suave); display: flex; justify-content: space-between; }
+    .pedido { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 11px 12px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pedido + .pedido { margin-top: 8px; }
+    .pedido b { display: block; font-size: 14px; }
+    .pedido span.m { color: var(--tinta-suave); }
+
+    /* Marca */
+    .marca-propria { display: grid; gap: 32px; align-items: center; }
+    .lista-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .lista-check li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; }
+    .lista-check li .v { width: 24px; height: 24px; border-radius: 8px; background: var(--perola-1); color: var(--verde-texto); display: grid; place-items: center; flex: none; margin-top: 1px; }
+    .lista-check li .v svg { width: 15px; height: 15px; stroke-width: 2.6; }
+    .paleta { display: grid; gap: 12px; }
+    .amostra { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--linha); border-radius: 24px; padding: 14px 16px; }
+    .amostra .bolha { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; flex: none; }
     .amostra b { display: block; }
     .amostra span { color: var(--tinta-suave); font-size: 14px; }
-    .lista-check { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
-    .lista-check li { padding-left: 32px; position: relative; font-size: 17px; }
-    .lista-check li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 8px; background: var(--verde-suave); color: var(--marca); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+    .amostra .link { margin-left: auto; font-size: 12.5px; color: var(--tinta-suave); background: var(--fundo); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
 
-    .especialidades { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-    .especialidades span { padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); font-size: 15px; }
+    .especialidades { display: flex; flex-wrap: wrap; gap: 8px; }
+    .especialidades span { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); font-size: 15px; }
 
-    /* Preço */
-    .preco { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-    .plano { background: #fff; border: 2px solid var(--marca); border-radius: 40px; padding: 40px; }
-    .plano .valor { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; margin: 10px 0 0; }
-    .plano .valor small { font-size: 18px; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0; }
-    .plano .nota { color: var(--tinta-suave); margin: 4px 0 24px; }
-    .fundador { background: var(--destaque-suave); border-radius: 40px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-    .fundador h3 { font-size: 26px; margin: 0 0 10px; letter-spacing: -0.02em; }
-    .fundador p { margin: 0; color: #6b4a33; font-size: 17px; }
-    #aviso-vagas { display: none; margin-top: 14px; font-size: 15px; color: #6b4a33; }
+    /* Planos */
+    .planos { display: grid; gap: 16px; align-items: stretch; }
+    .plano { position: relative; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: 28px 24px; display: flex; flex-direction: column; }
+    .plano.destaque { border: 2px solid var(--verde); background: linear-gradient(180deg, #F4FCF8 0%, #FFFFFF 38%); }
+    .plano .tag { position: absolute; top: -13px; left: 24px; background: var(--verde); color: #fff; font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .plano h3 { margin: 0; font-size: 21px; letter-spacing: -0.015em; }
+    .plano .para { margin: 4px 0 0; color: var(--tinta-suave); font-size: 15px; }
+    .plano .valor { display: flex; align-items: baseline; gap: 4px; margin: 18px 0 2px; }
+    .plano .valor .rs { font-size: 20px; font-weight: 700; }
+    .plano .valor .n { font-size: 54px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+    .plano .valor .m { font-size: 16px; color: var(--tinta-suave); font-weight: 600; }
+    .plano .nota { color: var(--tinta-suave); font-size: 14.5px; margin: 0 0 20px; }
+    .plano .lista-check { margin-bottom: 26px; }
+    .plano .lista-check li { font-size: 15.5px; }
+    .plano .lista-check li strong { font-weight: 650; }
+    .plano .botao { margin-top: auto; }
+    .garantias { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 26px 0 0; padding: 0; list-style: none; color: var(--tinta-suave); font-size: 15px; }
+    .garantias li { display: flex; gap: 7px; align-items: center; }
+    .garantias svg { color: var(--verde); width: 18px; height: 18px; stroke-width: 2.2; }
+    .igual { margin-top: 18px; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 22px 24px; }
+    .igual b { display: block; margin-bottom: 10px; }
+    .igual ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--tinta-suave); font-size: 15px; }
+    .igual li { display: flex; gap: 10px; }
+    .igual li svg { color: var(--verde); width: 18px; height: 18px; margin-top: 2px; stroke-width: 2.2; }
 
     /* Perguntas */
-    details { background: #fff; border: 1px solid var(--linha); border-radius: 28px; padding: 22px 26px; }
-    details + details { margin-top: 12px; }
-    summary { cursor: pointer; font-weight: 650; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+    details { background: #fff; border: 1px solid var(--linha); border-radius: 24px; }
+    details + details { margin-top: 10px; }
+    summary { cursor: pointer; font-weight: 650; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; min-height: 56px; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--marca-2); font-size: 22px; line-height: 1; }
-    details[open] summary::after { content: "–"; }
-    details p { color: var(--tinta-suave); margin: 12px 0 0; }
+    summary .mais { width: 30px; height: 30px; border-radius: 50%; background: var(--perola-1); color: var(--verde-texto); display: grid; place-items: center; flex: none; transition: transform .2s ease; }
+    summary .mais svg { width: 16px; height: 16px; stroke-width: 2.4; }
+    details[open] summary .mais { transform: rotate(45deg); }
+    details p { color: var(--tinta-suave); margin: 0; padding: 0 22px 20px; }
 
-    footer { padding: 48px 0 60px; color: var(--tinta-suave); font-size: 14px; border-top: 1px solid var(--linha); }
-    footer .envoltorio { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    /* Chamada final */
+    .final { background: var(--brilho); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: 40px 24px; text-align: center; }
+    .final h2 { margin-top: 0; }
+    .final p { color: var(--tinta-suave); font-size: 17.5px; margin: 0 auto 24px; max-width: 30em; }
+    .final .acoes { max-width: 420px; margin: 0 auto; }
 
-    @media (max-width: 900px) {
-      nav.links { display: none; }
-      .abertura .envoltorio, .marca-propria, .preco { grid-template-columns: 1fr; }
-      .cena { min-height: 560px; }
-      .quadro { width: 100%; top: 0; }
-      .celular { left: 50%; transform: translateX(-50%); bottom: -10px; }
-      .g3, .g2 { grid-template-columns: 1fr; }
-      .dor { padding: 36px 26px; }
-      .dor ul { grid-template-columns: 1fr; }
-      section { padding: 60px 0; }
+    footer { padding: 36px 0 calc(110px + env(safe-area-inset-bottom)); color: var(--tinta-suave); font-size: 14px; border-top: 1px solid var(--linha); }
+    footer .envoltorio { display: flex; flex-direction: column; gap: 10px; }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Barra fixa no celular, ao alcance do polegar */
+    .barra-celular {
+      position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
+      display: flex; gap: 10px;
+      padding: 12px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      background: rgba(250, 252, 251, .9);
+      backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+      border-top: 1px solid var(--linha);
+      transform: translateY(110%); transition: transform .25s ease;
     }
-    @media (max-width: 520px) {
+    .barra-celular.visivel { transform: none; }
+    .barra-celular .botao { flex: 1; }
+
+    @media (max-width: 599px) {
+      /* No celular os avisos ficam sobre o próprio iPhone, como a faixa de notificação do aparelho */
+      .aviso-push { right: auto; left: 50%; transform: translateX(-50%); top: 11%; width: min(68vw, 280px); }
+      .aviso-pronto { left: 50%; transform: translateX(-50%); bottom: -14px; }
+      .abertura { padding-bottom: 8px; }
+    }
+    @media (min-width: 600px) and (max-width: 899px) {
+      .aviso-push { right: -40px; }
+      .aviso-pronto { left: -40px; }
+    }
+    @media (min-width: 600px) {
+      .acoes { display: flex; flex-wrap: wrap; }
+      .dor { padding: 48px 44px; }
+      .dor ul { grid-template-columns: repeat(2, 1fr); }
       .colunas { grid-template-columns: repeat(2, 1fr); }
-      .colunas .coluna:nth-child(3) { display: none; }
-      .plano, .fundador { padding: 30px; }
+      .especialidades span { font-size: 15.5px; }
+    }
+    @media (min-width: 900px) {
+      :root { --lado: 28px; }
+      nav.links { display: flex; }
+      .so-computador { display: inline-flex !important; }
+      .abertura { padding: 64px 0 56px; }
+      .abertura .envoltorio { grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
+      .abertura p.sub { font-size: 19.5px; }
+      .iphone { --w: 310px; }
+      section { padding: 88px 0; }
+      .titulo-secao { margin-bottom: 44px; }
+      .g3 { grid-template-columns: repeat(3, 1fr); }
+      .g2 { grid-template-columns: repeat(2, 1fr); }
+      .cartao { padding: 30px; }
+      .colunas { grid-template-columns: repeat(3, 1fr); }
+      .quadro-vitrine { padding: 22px; }
+      .quadro { padding: 20px; }
+      .marca-propria { grid-template-columns: 1fr 1fr; gap: 56px; }
+      .planos { grid-template-columns: repeat(2, 1fr); max-width: 880px; margin: 0 auto; gap: 22px; }
+      .plano { padding: 36px 34px; }
+      .igual { max-width: 880px; margin-left: auto; margin-right: auto; }
+      .final { padding: 64px 40px; }
+      footer { padding-bottom: 56px; }
+      footer .envoltorio { flex-direction: row; justify-content: space-between; }
+      .barra-celular { display: none; }
+    }
+    @media (orientation: landscape) and (max-height: 500px) {
+      .abertura .envoltorio { grid-template-columns: 1.2fr .8fr; gap: 24px; }
+      .iphone { --w: 230px; }
+      h1 { font-size: 38px; }
+      .aviso-push, .aviso-pronto { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .botao { transition: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-<header class="topo">
+<!-- Ícones de traço fino (estilo lucide) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-receita" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+  <symbol id="i-laudo" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-exame" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-celular" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-quadro" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-estetoscopio" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+</svg>
+
+<header class="topo" id="topo">
   <div class="envoltorio">
     <a class="logo" href="#" aria-label="Docpede, início">
       <svg viewBox="3.6 4.5 37 39" aria-hidden="true"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#0BA360" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#0BA360"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#D3F2E3"/></svg>
@@ -206,9 +413,12 @@
       <a href="#como-funciona">Como funciona</a>
       <a href="#sua-marca">Sua marca</a>
       <a href="#seguranca">Segurança</a>
-      <a href="#preco">Preço</a>
+      <a href="#planos">Planos</a>
     </nav>
-    <a class="botao pequeno" href="#preco" data-fundador>Quero ser fundador</a>
+    <div class="topo-acoes">
+      <a class="botao contorno pequeno" href="/app/entrar">Entrar</a>
+      <a class="botao pequeno so-computador" href="/app/criar-conta">Criar conta</a>
+    </div>
   </div>
 </header>
 
@@ -216,55 +426,66 @@
   <section class="abertura">
     <div class="envoltorio">
       <div>
-        <span class="selo">Vagas de fundador abertas</span>
-        <h1>Seus pacientes pedem. <em>Você resolve em minutos.</em></h1>
-        <p class="sub">Receita, atestado, laudo e pedido de exame chegam pelo celular do paciente, organizados num quadro só seu. Você prescreve pelo Memed e o paciente recebe com segurança. Tudo com a sua marca.</p>
+        <span class="selo-topo"><i></i>Para quem renova receita todo mês</span>
+        <h1>Os pedidos dos seus pacientes, <em>fora do seu WhatsApp.</em></h1>
+        <p class="sub">Receita, atestado, laudo e pedido de exame chegam pelo celular do paciente, organizados num quadro só seu. Você decide cada pedido e o paciente recebe o documento com segurança. Tudo com a sua marca.</p>
         <div class="acoes">
-          <a class="botao" href="#preco" data-fundador>Quero ser fundador</a>
-          <a class="botao claro" href="#como-funciona">Ver como funciona</a>
-          <span class="preco-curto"><strong>R$ 97</strong> por mês</span>
+          <a class="botao" href="/app/criar-conta">Criar minha conta</a>
+          <a class="botao contorno" href="#planos">Ver planos</a>
         </div>
+        <ul class="confianca">
+          <li><svg class="i"><use href="#i-check"/></svg>Paciente não instala nada</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Sem fidelidade</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Sigilo de dado de saúde</li>
+        </ul>
       </div>
 
-      <div class="cena" aria-hidden="true">
-        <div class="quadro">
-          <div class="barra"><strong>Pedidos de hoje</strong><span>7 novos</span></div>
-          <div class="colunas">
-            <div class="coluna">
-              <h4>Novos</h4>
-              <div class="pedido"><b>Maria S.</b><span>Receita · há 12 min</span><br><span class="etiqueta">Já atendida há 9 dias</span></div>
-              <div class="pedido"><b>João P.</b><span>Atestado · há 25 min</span></div>
-              <div class="pedido"><b>Carla M.</b><span>Receita ×2 · há 1 h</span></div>
-            </div>
-            <div class="coluna">
-              <h4>Em análise</h4>
-              <div class="pedido"><b>Ana R.</b><span>Laudo · ontem</span></div>
-              <div class="pedido"><b>Pedro L.</b><span>Exames · ontem</span><br><span class="etiqueta">Precisa de consulta</span></div>
-            </div>
-            <div class="coluna">
-              <h4>Prontos</h4>
-              <div class="pedido"><b>Lúcia F.</b><span>Receita</span><br><span class="etiqueta ok">Entregue</span></div>
-              <div class="pedido"><b>Rafael T.</b><span>Atestado</span><br><span class="etiqueta ok">Entregue</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="celular">
-          <div class="tela">
-            <div class="cabeca">
-              <div class="marca-medico">
-                <div class="monograma">AL</div>
-                <div><small>Consultório</small><b>Dra. Ana Lima</b></div>
+      <div class="cena" aria-label="Exemplo: o paciente da Dra. Ana Lima pede pelo celular, com a marca dela">
+        <div class="halo"></div>
+        <div class="aparelho">
+        <div class="iphone" aria-hidden="true">
+          <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span>
+          <div class="moldura">
+            <div class="tela">
+              <div class="ilha"></div>
+              <div class="barra-status">
+                <span>9:41</span>
+                <span class="icones">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
+                </span>
               </div>
-            </div>
-            <div class="corpo">
-              <p>O que você precisa?</p>
-              <div class="opcao">Renovar receita <i>›</i></div>
-              <div class="opcao">Atestado <i>›</i></div>
-              <div class="opcao">Laudo <i>›</i></div>
-              <div class="opcao">Pedido de exames <i>›</i></div>
-              <div class="opcao">Acompanhar meu pedido <i>›</i></div>
+              <div class="app-cabeca">
+                <div class="marca-medico">
+                  <div class="monograma">AL</div>
+                  <div><small>Consultório</small><b>Dra. Ana Lima</b></div>
+                </div>
+                <p>Olá! O que você precisa hoje?</p>
+              </div>
+              <div class="app-corpo">
+                <div class="app-opcao"><span class="ic"><svg class="i"><use href="#i-receita"/></svg></span>Renovar receita<svg class="i seta"><use href="#i-seta"/></svg></div>
+                <div class="app-opcao"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span>Atestado<svg class="i seta"><use href="#i-seta"/></svg></div>
+                <div class="app-opcao"><span class="ic"><svg class="i"><use href="#i-laudo"/></svg></span>Laudo<svg class="i seta"><use href="#i-seta"/></svg></div>
+                <div class="app-opcao"><span class="ic"><svg class="i"><use href="#i-exame"/></svg></span>Pedido de exames<svg class="i seta"><use href="#i-seta"/></svg></div>
+                <div class="app-pedido">
+                  <div><small>Seu pedido</small><b>DP-7K2M9</b></div>
+                  <span class="selo verde">Pronto</span>
+                </div>
+              </div>
+              <div class="app-rodape"><div class="app-botao">Fazer um pedido</div></div>
+              <div class="indicador"></div>
             </div>
           </div>
+          <div class="reflexo"></div>
+        </div>
+        <div class="aviso-push" aria-hidden="true">
+          <span class="ap-ic">AL</span>
+          <div><b>Consultório</b><span>Seu pedido foi atualizado · DP-7K2M9</span></div>
+        </div>
+        <div class="aviso-pronto" aria-hidden="true">
+          <span class="ok"><svg class="i"><use href="#i-check"/></svg></span>Documento entregue
+        </div>
         </div>
       </div>
     </div>
@@ -274,13 +495,14 @@
     <div class="envoltorio">
       <div class="dor">
         <h2>O WhatsApp do consultório virou balcão de receitas.</h2>
+        <p>E quem paga a conta é o seu tempo, a sua secretária e o seu descanso.</p>
         <ul>
-          <li>Pedido perdido no meio de áudios e figurinhas</li>
-          <li>Foto da caixa do remédio às 23h</li>
-          <li>Secretária copiando pedido de um lugar para outro</li>
-          <li>Paciente perguntando "e a minha receita?"</li>
-          <li>O mesmo pedido chegando duas vezes</li>
-          <li>Documento médico mandado para o número errado</li>
+          <li><svg class="i"><use href="#i-x"/></svg>Pedido perdido no meio de áudios e figurinhas</li>
+          <li><svg class="i"><use href="#i-x"/></svg>Foto da caixa do remédio às 23h</li>
+          <li><svg class="i"><use href="#i-x"/></svg>Secretária copiando pedido de um lugar para outro</li>
+          <li><svg class="i"><use href="#i-x"/></svg>Paciente perguntando "e a minha receita?"</li>
+          <li><svg class="i"><use href="#i-x"/></svg>O mesmo pedido chegando duas vezes</li>
+          <li><svg class="i"><use href="#i-x"/></svg>Documento médico mandado para o número errado</li>
         </ul>
       </div>
     </div>
@@ -290,53 +512,84 @@
     <div class="envoltorio">
       <div class="titulo-secao">
         <small>Como funciona</small>
-        <h2>Três passos, do pedido ao documento entregue.</h2>
-        <p>Sem instalar nada. O paciente usa o seu link pelo celular, e você decide cada pedido.</p>
+        <h2>Do pedido ao documento entregue, em três passos.</h2>
+        <p>O paciente usa o seu link pelo celular. Você decide cada pedido.</p>
       </div>
       <div class="grade g3">
         <div class="cartao">
-          <div class="numero">1</div>
+          <div class="icone-cartao"><svg class="i"><use href="#i-celular"/></svg></div>
+          <span class="passo">Passo 1</span>
           <h3>O paciente pede pelo seu link</h3>
           <p>Escolhe o que precisa, conta o motivo e manda foto da receita antiga ou do exame. Confirma o celular com um código.</p>
         </div>
         <div class="cartao">
-          <div class="numero">2</div>
+          <div class="icone-cartao"><svg class="i"><use href="#i-quadro"/></svg></div>
+          <span class="passo">Passo 2</span>
           <h3>Você vê tudo num quadro</h3>
-          <p>Pedidos da mesma pessoa ficam juntos. Se já foi atendido há poucos dias, o quadro avisa. Precisa ver o paciente? Responda "precisa de consulta".</p>
+          <p>Pedidos da mesma pessoa ficam juntos. Se ela foi atendida há poucos dias, o quadro avisa. Precisa ver o paciente? Um toque em "precisa de consulta".</p>
         </div>
         <div class="cartao">
-          <div class="numero">3</div>
-          <h3>Prescreve e entrega</h3>
-          <p>Você prescreve pelo Memed no próprio pedido. O paciente recebe o aviso e abre o documento com um código enviado ao WhatsApp dele.</p>
+          <div class="icone-cartao"><svg class="i"><use href="#i-enviar"/></svg></div>
+          <span class="passo">Passo 3</span>
+          <h3>Você decide e entrega</h3>
+          <p>Você prescreve no próprio pedido. O paciente recebe um aviso discreto e abre o documento com um código enviado ao WhatsApp dele.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="sua-marca">
+  <section style="padding-top: 0">
+    <div class="envoltorio">
+      <div class="quadro-vitrine" aria-label="Exemplo do quadro de pedidos">
+        <div class="quadro">
+          <div class="barra"><strong>Pedidos de hoje</strong><span class="selo azul">7 novos</span></div>
+          <div class="colunas">
+            <div class="coluna">
+              <h4>Novos <span>3</span></h4>
+              <div class="pedido"><div><b>Maria S.</b><span class="m">Receita · há 12 min</span></div><span class="selo rosa">Conferir</span></div>
+              <div class="pedido"><div><b>João P.</b><span class="m">Atestado · há 25 min</span></div><span class="selo cinza">Novo</span></div>
+              <div class="pedido"><div><b>Carla M.</b><span class="m">Receita ×2 · há 1 h</span></div><span class="selo cinza">Novo</span></div>
+            </div>
+            <div class="coluna">
+              <h4>Em análise <span>2</span></h4>
+              <div class="pedido"><div><b>Ana R.</b><span class="m">Laudo · ontem</span></div><span class="selo vermelho">Atrasado</span></div>
+              <div class="pedido"><div><b>Pedro L.</b><span class="m">Exames · ontem</span></div><span class="selo amarelo">Consulta</span></div>
+            </div>
+            <div class="coluna">
+              <h4>Prontos <span>2</span></h4>
+              <div class="pedido"><div><b>Lúcia F.</b><span class="m">Receita</span></div><span class="selo verde">Entregue</span></div>
+              <div class="pedido"><div><b>Rafael T.</b><span class="m">Atestado</span></div><span class="selo verde">Entregue</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sua-marca" style="padding-top: 0">
     <div class="envoltorio marca-propria">
       <div>
-        <div class="titulo-secao" style="margin-bottom: 0">
+        <div class="titulo-secao" style="margin-bottom: 24px">
           <small>Sua marca</small>
           <h2>O paciente vê o seu consultório, não o nosso.</h2>
           <p>Você personaliza tudo sozinho, numa tela simples, sem precisar de programador.</p>
         </div>
         <ul class="lista-check">
-          <li>Seu logo, suas cores e o nome do consultório</li>
-          <li>Seu link próprio para divulgar no Instagram e no Google</li>
-          <li>Ícone na tela do celular do paciente, com o seu logo</li>
-          <li>Os tipos de pedido e os textos que você escolher</li>
+          <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>Seu logo, suas cores e o nome do consultório</li>
+          <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>Seu link próprio para a bio do Instagram e o Google</li>
+          <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>Ícone na tela do celular do paciente, com o seu logo</li>
+          <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>Os tipos de pedido e os textos que você escolher</li>
         </ul>
       </div>
       <div class="paleta" aria-hidden="true">
-        <div class="amostra"><div class="bolha" style="background:#5b3e8e">AL</div><div><b>Dra. Ana Lima</b><span>Endocrinologia</span></div></div>
-        <div class="amostra"><div class="bolha" style="background:#1f5f8b">RC</div><div><b>Dr. Rafael Costa</b><span>Cardiologia</span></div></div>
-        <div class="amostra"><div class="bolha" style="background:#9a4d2f">MV</div><div><b>Consultório Vieira</b><span>Clínica médica</span></div></div>
+        <div class="amostra"><div class="bolha" style="background:#5B3E8E">AL</div><div><b>Dra. Ana Lima</b><span>Endocrinologia</span></div><span class="link">/dra-ana</span></div>
+        <div class="amostra"><div class="bolha" style="background:#1F5F8B">RC</div><div><b>Dr. Rafael Costa</b><span>Cardiologia</span></div><span class="link">/dr-rafael</span></div>
+        <div class="amostra"><div class="bolha" style="background:#9A4D2F">MV</div><div><b>Consultório Vieira</b><span>Clínica médica</span></div><span class="link">/vieira</span></div>
       </div>
     </div>
   </section>
 
-  <section id="seguranca">
+  <section id="seguranca" style="padding-top: 0">
     <div class="envoltorio">
       <div class="titulo-secao">
         <small>Segurança e sigilo</small>
@@ -344,26 +597,30 @@
       </div>
       <div class="grade g2">
         <div class="cartao">
+          <div class="icone-cartao"><svg class="i"><use href="#i-escudo"/></svg></div>
           <h3>Cada consultório só vê o seu</h3>
           <p>Os pedidos dos seus pacientes ficam separados dos de qualquer outro médico. Ninguém de fora lê o que o seu paciente escreveu.</p>
         </div>
         <div class="cartao">
+          <div class="icone-cartao"><svg class="i"><use href="#i-cadeado"/></svg></div>
           <h3>Documento só com código</h3>
           <p>O paciente abre a receita ou o atestado com um código enviado ao WhatsApp dele. Saber nome e data de nascimento não basta.</p>
         </div>
         <div class="cartao">
+          <div class="icone-cartao"><svg class="i"><use href="#i-sino"/></svg></div>
           <h3>Aviso discreto no celular</h3>
-          <p>O aviso na tela bloqueada não mostra remédio, especialidade nem o nome do médico. Celular dividido não revela tratamento.</p>
+          <p>O aviso na tela bloqueada diz só "Seu pedido foi atualizado". Nada de remédio, especialidade ou nome do médico.</p>
         </div>
         <div class="cartao">
+          <div class="icone-cartao"><svg class="i"><use href="#i-estetoscopio"/></svg></div>
           <h3>Você decide sempre</h3>
-          <p>O Docpede não substitui a consulta. Cada pedido passa pelo seu olhar, e você pode pedir que o paciente agende quando achar necessário.</p>
+          <p>O Docpede não substitui a consulta. Cada pedido passa pelo seu olhar, e você chama o paciente para consulta quando achar necessário.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section style="padding-top: 0">
     <div class="envoltorio">
       <div class="titulo-secao">
         <small>Para quem</small>
@@ -377,65 +634,100 @@
     </div>
   </section>
 
-  <section id="preco">
+  <section id="planos" style="padding-top: 0">
     <div class="envoltorio">
-      <div class="titulo-secao">
-        <small>Preço</small>
-        <h2>Um preço só, sem surpresa.</h2>
+      <div class="titulo-secao centro">
+        <small>Planos</small>
+        <h2>Simples, mensal, sem surpresa.</h2>
+        <p>Preço por consultório. A secretária não paga à parte.</p>
       </div>
-      <div class="preco">
+      <div class="planos">
         <div class="plano">
-          <b>Docpede</b>
-          <p class="valor">R$ 97<small> /mês</small></p>
-          <p class="nota">Por médico.</p>
+          <h3>Essencial</h3>
+          <p class="para">Para o médico que atende sozinho.</p>
+          <div class="valor"><span class="rs">R$</span><span class="n">97</span><span class="m">/mês</span></div>
+          <p class="nota">Por consultório.</p>
           <ul class="lista-check">
-            <li>Pedidos ilimitados de receita, atestado, laudo e exame</li>
-            <li>Quadro de pedidos no computador e no celular</li>
-            <li>Prescrição pelo Memed dentro do pedido</li>
-            <li>Entrega ao paciente com código no WhatsApp</li>
-            <li>Sua marca, suas cores e seu link</li>
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span><span><strong>1 médico</strong> e <strong>1 secretária</strong></span></li>
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>1 local de atendimento</li>
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>Sua marca, suas cores e seu link</li>
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>Implantação com guia e vídeo</li>
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>Suporte em horário comercial</li>
           </ul>
+          <a class="botao contorno largo" href="/app/criar-conta">Começar no Essencial</a>
         </div>
-        <div class="fundador">
-          <div>
-            <h3>Seja um dos médicos fundadores</h3>
-            <p>Os primeiros médicos entram em lotes, com a implantação acompanhada de perto e voz direta no que o Docpede vai ganhar a seguir.</p>
-          </div>
-          <div>
-            <a class="botao" href="#preco" data-fundador>Quero ser fundador</a>
-            <p id="aviso-vagas" role="status">As vagas de fundador abrem em breve.</p>
-          </div>
+        <div class="plano destaque">
+          <span class="tag">Recomendado</span>
+          <h3>Personalizado</h3>
+          <p class="para">Para o consultório que quer tudo pronto.</p>
+          <div class="valor"><span class="rs">R$</span><span class="n">147</span><span class="m">/mês</span></div>
+          <p class="nota">Por consultório.</p>
+          <ul class="lista-check">
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span><span><strong>Até 2 médicos</strong> e <strong>5 pessoas na equipe</strong></span></li>
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>Até 3 locais de atendimento</li>
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span><span><strong>Implantação feita junto</strong>, em chamada: marca, modelos da sua especialidade e a mensagem pronta para os pacientes</span></li>
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span>Relatórios completos</li>
+            <li><span class="v"><svg class="i"><use href="#i-check"/></svg></span><strong>Suporte prioritário</strong></li>
+          </ul>
+          <a class="botao largo" href="/app/criar-conta">Começar no Personalizado</a>
         </div>
       </div>
+      <div class="igual">
+        <b>Nos dois planos</b>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg>App do paciente com o seu logo, sem instalar nada da loja</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Quadro de pedidos, ficha do paciente, anamnese e respostas prontas</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Documento entregue com código no WhatsApp e avisos discretos</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Exportação de todos os seus dados quando quiser</li>
+        </ul>
+      </div>
+      <ul class="garantias">
+        <li><svg class="i"><use href="#i-check"/></svg>Sem fidelidade</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Sem taxa de implantação</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Cancele quando quiser e leve seus dados</li>
+      </ul>
     </div>
   </section>
 
-  <section>
+  <section style="padding-top: 0">
     <div class="envoltorio">
       <div class="titulo-secao">
         <small>Perguntas</small>
         <h2>Antes de você perguntar.</h2>
       </div>
       <details>
-        <summary>O paciente precisa baixar algum aplicativo?</summary>
-        <p>Não. Ele usa o seu link pelo navegador do celular e, se quiser, coloca o ícone do seu consultório na tela inicial.</p>
+        <summary>O paciente precisa baixar algum aplicativo?<span class="mais"><svg class="i"><use href="#i-mais"/></svg></span></summary>
+        <p>Não. Ele usa o seu link pelo navegador do celular e, se quiser, coloca o ícone do seu consultório na tela inicial, como um app.</p>
       </details>
       <details>
-        <summary>Preciso pagar o Memed à parte?</summary>
-        <p>Não. O Memed é gratuito para o médico. Você entra com o seu CRM, conferido pelo próprio Memed.</p>
+        <summary>Minha secretária pode ajudar?<span class="mais"><svg class="i"><use href="#i-mais"/></svg></span></summary>
+        <p>Pode organizar os pedidos com você, sem pagar à parte. A decisão e a prescrição continuam sendo só suas.</p>
       </details>
       <details>
-        <summary>Minha secretária pode ajudar?</summary>
-        <p>Pode organizar os pedidos com você. A prescrição continua sendo só sua.</p>
-      </details>
-      <details>
-        <summary>E se o pedido precisar de consulta?</summary>
+        <summary>E se o pedido precisar de consulta?<span class="mais"><svg class="i"><use href="#i-mais"/></svg></span></summary>
         <p>Você responde "precisa de consulta" e o paciente recebe a orientação para agendar. Nada sai sem a sua decisão.</p>
       </details>
       <details>
-        <summary>Meus pacientes já me mandam tudo pelo WhatsApp. O que muda?</summary>
+        <summary>Meus pacientes já me mandam tudo pelo WhatsApp. O que muda?<span class="mais"><svg class="i"><use href="#i-mais"/></svg></span></summary>
         <p>O pedido chega completo, no lugar certo e sem se perder na conversa. O seu WhatsApp volta a ser para conversar.</p>
       </details>
+      <details>
+        <summary>Posso trocar de plano ou cancelar?<span class="mais"><svg class="i"><use href="#i-mais"/></svg></span></summary>
+        <p>Pode, quando quiser. Não tem fidelidade, e trocar de plano nunca apaga os seus pacientes nem os pedidos.</p>
+      </details>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="envoltorio">
+      <div class="final">
+        <h2>Tire os pedidos do seu WhatsApp ainda esta semana.</h2>
+        <p>Crie a conta, coloque o seu logo e mande o seu link para os pacientes.</p>
+        <div class="acoes">
+          <a class="botao largo" href="/app/criar-conta">Criar minha conta</a>
+          <a class="botao contorno largo" href="/app/entrar">Já tenho conta · Entrar</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -447,22 +739,25 @@
   </div>
 </footer>
 
-<script>
-  // Destino do botão "Quero ser fundador". Enquanto estiver vazio, o botão leva ao preço e avisa que as vagas abrem em breve.
-  // Para ligar: coloque aqui o link (WhatsApp, pagamento ou formulário).
-  var LINK_FUNDADOR = "";
+<!-- No celular: ações fixas no rodapé, ao alcance do polegar (aparecem depois do topo da página) -->
+<div class="barra-celular" id="barra-celular">
+  <a class="botao contorno" href="/app/entrar">Entrar</a>
+  <a class="botao" href="/app/criar-conta">Criar conta</a>
+</div>
 
-  document.querySelectorAll("[data-fundador]").forEach(function (botao) {
-    if (LINK_FUNDADOR) {
-      botao.setAttribute("href", LINK_FUNDADOR);
-      botao.setAttribute("target", "_blank");
-      botao.setAttribute("rel", "noopener");
-    } else {
-      botao.addEventListener("click", function () {
-        document.getElementById("aviso-vagas").style.display = "block";
-      });
+<script>
+  (function () {
+    var topo = document.getElementById("topo");
+    var barra = document.getElementById("barra-celular");
+    var abertura = document.querySelector(".abertura .acoes");
+    function aoRolar() {
+      topo.classList.toggle("rolou", window.scrollY > 8);
+      var r = abertura.getBoundingClientRect();
+      barra.classList.toggle("visivel", r.bottom < 0);
     }
-  });
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    aoRolar();
+  })();
 </script>
 </body>
 </html>

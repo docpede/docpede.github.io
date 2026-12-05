@@ -1,12 +1,14 @@
 # Docpede · página de vendas
 
-Página de pré-venda do Docpede: um arquivo só (`index.html`), sem build, publicada pelo GitHub Pages.
+Página de vendas do Docpede, em https://docpede.com.br: um arquivo só (`index.html`), sem build, publicada pelo GitHub Pages.
 
 ## Como mexer
 
-- **Textos e preço:** estão direto no `index.html`.
-- **Botão "Quero ser fundador":** no fim do `index.html`, troque `LINK_FUNDADOR = ""` pelo link (WhatsApp, pagamento ou formulário). Vazio, o botão leva ao preço e avisa que as vagas abrem em breve.
-- **Cores:** no começo do `<style>`, em `:root` (`--marca`, `--destaque`...).
+- **Textos e planos:** direto no `index.html` (seção `id="planos"`: Essencial R$ 97 e Personalizado R$ 147).
+- **Botões:** "Entrar" leva a `/app/entrar` e "Criar conta" a `/app/criar-conta`, as telas do próprio sistema.
+- **Cores:** no começo do `<style>`, em `:root`. São as mesmas do sistema (verde Docpede e verde pérola).
+- **O iPhone da abertura** é desenhado só com HTML e CSS (aro, ilha, botões), sem imagem: pesa quase nada e fica nítido em qualquer tela. A tela de dentro mostra o app do paciente com a cor de uma médica de exemplo.
+- **Celular primeiro:** conferir em 360, 390 e 430px, sem rolagem para o lado. No celular, "Entrar" e "Criar conta" ficam fixos no rodapé depois que a pessoa rola a página.
 
 ## Regras
 
@@ -16,6 +18,6 @@ Página de pré-venda do Docpede: um arquivo só (`index.html`), sem build, publ
 
 ## O sistema (`app/`)
 
-A pasta `app/` é o sistema do Docpede já montado (painel da equipe e app do paciente), publicado em `docpede.github.io/app/`. Não mexa nela à mão: ela é gerada pelo repositório do sistema com `npm run montar-para-pages -- <esta-pasta>/app`.
+A pasta `app/` é o sistema do Docpede já montado (painel da equipe e app do paciente), publicado em `docpede.com.br/app/`. Não mexa nela à mão: ela é gerada pelo repositório do sistema com `npm run montar-para-pages -- <esta-pasta>/app`.
 
 O `404.html` leva os endereços das telas do sistema (ex.: `/app/painel/quadro`, `/app/<link-do-medico>/`) para dentro dele. Endereço que não é do sistema mostra "Página não encontrada".
