@@ -6,7 +6,7 @@ Página de vendas do Docpede, em https://docpede.com.br: um arquivo só (`index.
 
 - **Textos e planos:** direto no `index.html` (seção `id="planos"`: Essencial R$ 97 e Personalizado R$ 147).
 - **Botões:** "Entrar" leva a `/app/entrar` e "Criar conta" a `/app/criar-conta`, as telas do próprio sistema.
-- **Cores:** no começo do `<style>`, em `:root`. São as mesmas do sistema (verde Docpede e verde pérola).
+- **Cores:** no começo do `<style>`, em `:root`. Fundo off-white (`#F8F7F4`), texto quase preto, botões pretos em pílula; o verde Docpede só no logo e em detalhes. Sem degradê nem brilho.
 - **O iPhone da abertura** é desenhado só com HTML e CSS (aro, ilha, botões), sem imagem: pesa quase nada e fica nítido em qualquer tela. A tela de dentro mostra o app do paciente com a cor de uma médica de exemplo.
 - **Celular primeiro:** conferir em 360, 390 e 430px, sem rolagem para o lado. No celular, "Entrar" e "Criar conta" ficam fixos no rodapé depois que a pessoa rola a página.
 
