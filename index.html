@@ -82,32 +82,71 @@
     .acoes { display: grid; gap: 10px; }
     .nota { margin: 18px 0 0; font-size: 14.5px; color: var(--tinta-3); }
 
-    /* iPhone desenhado (aro, ilha, botões laterais) */
+    /* iPhone 17 Pro prata desenhado (medidas reais: 71,9 x 150 mm): corpo de alumínio, borda preta fina,
+       ilha com a lente, botões laterais com volume e um reflexo leve no vidro */
     .cena { display: flex; justify-content: center; }
     .iphone {
       --w: min(72vw, 290px);
-      position: relative; width: var(--w); aspect-ratio: 71.5 / 147;
-      border-radius: calc(var(--w) * .185);
+      position: relative; width: var(--w); aspect-ratio: 71.9 / 150;
+      border-radius: calc(var(--w) * .205);
       padding: calc(var(--w) * .012);
-      background: linear-gradient(150deg, #e4e2de 0%, #b7b4ae 30%, #d3d0ca 60%, #a9a6a0 100%);
-      box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 40px 60px -40px rgba(20,20,20,.35);
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 3.5%, rgba(255,255,255,0) 96.5%, rgba(255,255,255,.7) 100%),
+        linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 2.5%, rgba(255,255,255,0) 97.5%, rgba(0,0,0,.08) 100%),
+        linear-gradient(160deg, #f2f3f4 0%, #d9dbde 35%, #c4c7cb 60%, #e1e3e5 100%);
+      box-shadow:
+        inset 0 0 0 calc(var(--w) * .002) rgba(0,0,0,.28),
+        inset 0 0 0 calc(var(--w) * .005) rgba(255,255,255,.55);
     }
-    .iphone .moldura { width: 100%; height: 100%; border-radius: calc(var(--w) * .173); background: #0a0a0a; padding: calc(var(--w) * .033); }
-    .iphone .botao-lado { position: absolute; width: 3px; border-radius: 2px; background: #b3b0aa; }
-    .iphone .b-acao { left: -2px; top: 17%; height: 5.5%; }
-    .iphone .b-vol1 { left: -2px; top: 25.5%; height: 9.5%; }
-    .iphone .b-vol2 { left: -2px; top: 37%; height: 9.5%; }
-    .iphone .b-liga { right: -2px; top: 28%; height: 14%; }
+    /* as faixas das antenas no aro */
+    .iphone::before, .iphone::after {
+      content: ""; position: absolute; z-index: 1; height: calc(var(--w) * .013); width: calc(var(--w) * .012);
+      background: rgba(120,124,130,.45);
+    }
+    .iphone::before { top: 11.5%; right: 0; }
+    .iphone::after { bottom: 11.5%; left: 0; }
+    .iphone .moldura {
+      position: relative; width: 100%; height: 100%;
+      border-radius: calc(var(--w) * .193);
+      background: #050505; padding: calc(var(--w) * .022);
+      box-shadow: inset 0 0 0 calc(var(--w) * .004) #2b2b2b;
+    }
+    .iphone .botao-lado {
+      position: absolute; width: calc(var(--w) * .014); border-radius: calc(var(--w) * .006);
+      background: linear-gradient(90deg, #b9bcc0, #f1f2f3 45%, #c8cbcf);
+      box-shadow: 0 0 0 .5px rgba(0,0,0,.25);
+    }
+    .iphone .b-acao { left: calc(var(--w) * -.011); top: 18.5%; height: 4.6%; }
+    .iphone .b-vol1 { left: calc(var(--w) * -.011); top: 26%; height: 8.2%; }
+    .iphone .b-vol2 { left: calc(var(--w) * -.011); top: 36%; height: 8.2%; }
+    .iphone .b-liga { right: calc(var(--w) * -.011); top: 29%; height: 12.5%; }
+    /* o botão da câmera (rente ao aro, com vidro) */
+    .iphone .b-camera { right: calc(var(--w) * -.006); top: 57%; height: 7.5%; width: calc(var(--w) * .009); background: linear-gradient(90deg, #9ea2a7, #6f7378); }
     .iphone .tela {
       position: relative; width: 100%; height: 100%; overflow: hidden;
-      border-radius: calc(var(--w) * .14);
+      border-radius: calc(var(--w) * .162);
       background: #F7F6FA; color: #1d1a24;
       font-size: calc(var(--w) * .043);
       display: flex; flex-direction: column;
     }
-    .iphone .ilha { position: absolute; z-index: 5; top: calc(var(--w) * .03); left: 50%; transform: translateX(-50%); width: 33%; height: calc(var(--w) * .095); border-radius: 999px; background: #000; }
+    /* reflexo do vidro */
+    .iphone .tela::after {
+      content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit;
+      background: linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 28%, rgba(255,255,255,0) 42%);
+    }
+    .iphone .ilha {
+      position: absolute; z-index: 5; top: calc(var(--w) * .03); left: 50%; transform: translateX(-50%);
+      width: 30%; height: calc(var(--w) * .09); border-radius: 999px; background: #000;
+    }
+    /* a lente da câmera de selfie, à direita da ilha */
+    .iphone .ilha::after {
+      content: ""; position: absolute; top: 50%; right: 12%; transform: translateY(-50%);
+      width: calc(var(--w) * .036); height: calc(var(--w) * .036); border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #3a4a6a 0%, #121826 45%, #05070b 70%);
+      box-shadow: 0 0 0 calc(var(--w) * .004) #0d0d0d;
+    }
     .barra-status {
-      position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center;
+      position: absolute; top: 0; left: 0; right: 0; z-index: 4; display: flex; justify-content: space-between; align-items: center;
       padding: calc(var(--w) * .052) calc(var(--w) * .085) 0 calc(var(--w) * .1);
       height: calc(var(--w) * .155); font-weight: 600; font-size: calc(var(--w) * .047); color: #fff;
     }
@@ -309,11 +348,11 @@
 
       <div class="cena" role="img" aria-label="Tela de verdade do Docpede: o paciente da Dra. Ana Souza escolhe o pedido pelo celular">
         <div class="iphone" aria-hidden="true">
-          <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span>
+          <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
           <div class="moldura">
             <div class="tela">
               <div class="ilha"></div>
-              <div class="barra-status escura" style="background:#F5F8F9">
+              <div class="barra-status escura">
                 <span>9:41</span>
                 <span class="icones">
                   <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
@@ -396,8 +435,9 @@
       <div class="vitrine" role="img" aria-label="Três telas de verdade do Docpede, cada uma com escolhas diferentes do médico">
         <figure>
           <div class="iphone" aria-hidden="true">
+            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
             <div class="moldura"><div class="tela"><div class="ilha"></div>
-              <div class="barra-status" style="background:#7A3E9D">
+              <div class="barra-status">
                 <span>9:41</span>
                 <span class="icones">
                   <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
@@ -413,8 +453,9 @@
         </figure>
         <figure>
           <div class="iphone" aria-hidden="true">
+            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
             <div class="moldura"><div class="tela"><div class="ilha"></div>
-              <div class="barra-status escura" style="background:#FAFCFB">
+              <div class="barra-status escura">
                 <span>9:41</span>
                 <span class="icones">
                   <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
@@ -430,8 +471,9 @@
         </figure>
         <figure class="terceira">
           <div class="iphone" aria-hidden="true">
+            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
             <div class="moldura"><div class="tela"><div class="ilha"></div>
-              <div class="barra-status escura" style="background:#FFFFFF">
+              <div class="barra-status escura">
                 <span>9:41</span>
                 <span class="icones">
                   <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
