@@ -221,6 +221,9 @@
     .janela .rolar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .tela-video { position: relative; background: #FAFCFB; }
     .tela-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+    /* barra de andamento do vídeo: anda rápido no começo e devagar no fim */
+    .progresso-video { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(20,20,20,.12); }
+    .progresso-video i { display: block; height: 100%; width: 0; background: #0BA360; border-radius: 0 999px 999px 0; }
     .video-janela .barra-janela { padding: 6px 6px 6px 16px; }
     .video-janela .barra-janela span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .controles-video { display: flex; gap: 6px; margin-left: auto; }
@@ -476,10 +479,11 @@
             <source src="/video/docpede.mp4" type="video/mp4">
             <source src="/video/docpede.webm" type="video/webm">
           </video>
+          <div class="progresso-video" aria-hidden="true"><i id="video-barra"></i></div>
 
         </div>
       </figure>
-      <p class="dica-arrastar">50 segundos, sem som. Os pacientes são de exemplo.<span class="so-celular"> Para ver melhor, toque no botão de tela cheia.</span></p>
+      <p class="dica-arrastar">Os pacientes do vídeo são de exemplo.<span class="so-celular"> Para ver melhor, toque no botão de tela cheia.</span></p>
     </div>
   </section>
 
@@ -860,6 +864,13 @@
         botao.querySelector("span").textContent = tocando ? "Pausar" : "Assistir";
         botao.querySelector("svg").innerHTML = tocando ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>' : '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>';
       }
+      var barra = document.getElementById("video-barra");
+      (function andar() {
+        var d = v.duration || 0;
+        var t = d ? Math.min(v.currentTime / d, 1) : 0;
+        barra.style.width = (100 * (1 - Math.pow(1 - t, 2.4))).toFixed(2) + "%";
+        window.requestAnimationFrame(andar);
+      })();
       v.addEventListener("play", mostrar);
       v.addEventListener("pause", mostrar);
       botao.addEventListener("click", function () {
