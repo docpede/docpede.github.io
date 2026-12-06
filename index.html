@@ -113,21 +113,12 @@
     }
     .barra-status .icones { display: flex; gap: calc(var(--w) * .017); align-items: center; }
     .barra-status svg { height: calc(var(--w) * .038); width: auto; fill: #fff; }
-    .app-cabeca { background: #4F3A7A; color: #fff; margin-top: calc(var(--w) * -.155); padding: calc(var(--w) * .19) calc(var(--w) * .06) calc(var(--w) * .07); }
-    .app-cabeca .marca-medico { display: flex; align-items: center; gap: calc(var(--w) * .035); }
-    .monograma { width: calc(var(--w) * .12); height: calc(var(--w) * .12); border-radius: calc(var(--w) * .035); background: #fff; color: #4F3A7A; display: grid; place-items: center; font-weight: 700; font-size: calc(var(--w) * .044); }
-    .app-cabeca small { display: block; opacity: .75; font-size: calc(var(--w) * .036); }
-    .app-cabeca b { font-size: calc(var(--w) * .05); font-weight: 600; }
-    .app-cabeca p { margin: calc(var(--w) * .06) 0 0; font-size: calc(var(--w) * .066); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
-    .app-corpo { padding: calc(var(--w) * .05); display: grid; gap: calc(var(--w) * .024); }
-    .app-opcao { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid #ECEAF1; border-radius: calc(var(--w) * .05); padding: calc(var(--w) * .042) calc(var(--w) * .045); font-weight: 500; font-size: calc(var(--w) * .045); }
-    .app-opcao i { font-style: normal; color: #A9A3B8; }
-    .app-pedido { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #ECEAF1; border-radius: calc(var(--w) * .05); padding: calc(var(--w) * .04) calc(var(--w) * .045); }
-    .app-pedido small { display: block; color: #77728A; font-size: calc(var(--w) * .035); }
-    .app-pedido b { font-size: calc(var(--w) * .043); font-weight: 600; }
-    .app-rodape { margin-top: auto; padding: 0 calc(var(--w) * .05) calc(var(--w) * .08); }
-    .app-botao { background: #4F3A7A; color: #fff; border-radius: 999px; text-align: center; font-weight: 600; padding: calc(var(--w) * .043); font-size: calc(var(--w) * .047); }
-    .indicador { position: absolute; bottom: calc(var(--w) * .022); left: 50%; transform: translateX(-50%); width: 36%; height: calc(var(--w) * .013); border-radius: 999px; background: #1d1a24; }
+    /* foto de verdade do sistema dentro do iPhone (a barra de cima ganha a cor do alto da tela) */
+    .iphone .barra-status.escura { color: #141414; }
+    .iphone .barra-status.escura svg { fill: #141414; }
+    .iphone .barra-status.escura rect[fill="none"] { stroke: #141414; }
+    .iphone .foto { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top; }
+    .indicador { z-index: 5; position: absolute; bottom: calc(var(--w) * .022); left: 50%; transform: translateX(-50%); width: 36%; height: calc(var(--w) * .013); border-radius: 999px; background: #1d1a24; }
 
     /* Selos (fundo sólido, letra por contraste) */
     .selo { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
@@ -158,23 +149,24 @@
     .passo p { margin: 0; color: var(--tinta-2); }
 
     /* Quadro */
-    .quadro { background: var(--cartao); border: 1px solid var(--linha); border-radius: 28px; padding: 18px; margin-top: 40px; }
-    .quadro .barra { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--tinta-3); margin: 2px 4px 16px; }
-    .quadro .barra strong { color: var(--tinta); font-size: 16px; font-weight: 600; }
-    .colunas { display: grid; gap: 14px; }
-    .coluna h4 { margin: 0 4px 10px; font-size: 13px; font-weight: 500; color: var(--tinta-3); display: flex; justify-content: space-between; }
-    .pedido { background: var(--fundo); border-radius: 16px; padding: 12px 14px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .pedido + .pedido { margin-top: 8px; }
-    .pedido b { display: block; font-size: 14.5px; font-weight: 600; }
-    .pedido span.m { color: var(--tinta-3); }
+    /* foto do quadro numa janela de navegador */
+    .janela { margin: 40px 0 0; background: var(--cartao); border: 1px solid var(--linha); border-radius: 24px; overflow: hidden; }
+    .janela .barra-janela { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--linha); }
+    .janela .barra-janela i { width: 10px; height: 10px; border-radius: 50%; background: var(--linha); }
+    .janela .barra-janela span { margin-left: 10px; font-size: 13px; color: var(--tinta-3); }
+    .janela .rolar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .janela img { display: block; width: 100%; min-width: 760px; height: auto; }
+    .dica-arrastar { font-size: 13.5px; color: var(--tinta-3); margin: 10px 0 0; }
 
-    /* Marca */
-    .amostras { display: grid; gap: 10px; }
-    .amostra { display: flex; align-items: center; gap: 14px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 22px; padding: 14px 16px; }
-    .amostra .bolha { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; flex: none; }
-    .amostra b { display: block; font-weight: 600; }
-    .amostra span { color: var(--tinta-3); font-size: 14px; }
-    .amostra .link { margin-left: auto; font-size: 13px; color: var(--tinta-3); }
+    /* Sua marca: três telas de verdade, cada uma com uma escolha diferente */
+    .vitrine { display: flex; gap: 14px; justify-content: center; align-items: flex-start; }
+    .vitrine figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .vitrine figcaption { font-size: 13.5px; color: var(--tinta-3); text-align: center; }
+    .vitrine .iphone { --w: min(40vw, 196px); }
+    .vitrine .terceira { display: none; }
+    .escolhas { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--linha); }
+    .escolhas li { padding: 13px 0; border-bottom: 1px solid var(--linha); font-size: 16px; color: var(--tinta-2); }
+    .escolhas li strong { color: var(--tinta); font-weight: 600; }
 
     /* Segurança */
     .grade-texto { display: grid; gap: 0; border-top: 1px solid var(--linha); }
@@ -192,7 +184,14 @@
     .plano h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
     .plano .tag { font-size: 12.5px; font-weight: 600; color: var(--verde-texto); background: #E9F6EF; padding: 4px 10px; border-radius: 999px; }
     .plano .para { margin: 6px 0 0; color: var(--tinta-2); font-size: 15px; }
-    .plano .valor { display: flex; align-items: baseline; gap: 6px; margin: 26px 0 4px; }
+    .periodo { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 24px; border: 1px solid var(--linha); border-radius: 999px; background: var(--cartao); }
+    .periodo button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--tinta-2); cursor: pointer; }
+    .periodo button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+    .periodo button { line-height: 1.15; }
+    .periodo button small { display: block; font-size: 12px; font-weight: 500; opacity: .75; }
+    .plano .lancamento { margin: 24px 0 0; font-size: 13.5px; color: var(--tinta-3); }
+    .plano .lancamento s { color: var(--tinta-3); }
+    .plano .valor { display: flex; align-items: baseline; gap: 6px; margin: 6px 0 4px; }
     .plano .valor .n { font-size: 48px; font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
     .plano .valor .m { font-size: 15px; color: var(--tinta-3); }
     .plano .detalhe { color: var(--tinta-3); font-size: 14px; margin: 0 0 22px; }
@@ -235,7 +234,8 @@
 
     @media (min-width: 600px) {
       .acoes { display: flex; flex-wrap: wrap; }
-      .colunas { grid-template-columns: repeat(2, 1fr); }
+      .vitrine .terceira { display: flex; }
+      .vitrine .iphone { --w: min(26vw, 196px); }
     }
     @media (min-width: 900px) {
       :root { --lado: 32px; }
@@ -249,8 +249,10 @@
       .duas { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
       .passos { grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 0; }
       .passo { border-bottom: 0; border-top: 1px solid var(--linha); }
-      .colunas { grid-template-columns: repeat(3, 1fr); }
-      .quadro { padding: 24px; margin-top: 64px; }
+      .janela { margin-top: 64px; }
+      .janela img { min-width: 0; }
+      .dica-arrastar { display: none; }
+      .vitrine .iphone { --w: 144px; }
       .grade-texto { grid-template-columns: 1fr 1fr; column-gap: 64px; }
       .planos { grid-template-columns: 1fr 1fr; gap: 20px; }
       .plano { padding: 38px 36px; }
@@ -305,13 +307,13 @@
         <p class="nota">A partir de R$ 97 por mês. Sem fidelidade.</p>
       </div>
 
-      <div class="cena" role="img" aria-label="Exemplo: o paciente da Dra. Ana Lima faz o pedido pelo celular, com a marca dela">
+      <div class="cena" role="img" aria-label="Tela de verdade do Docpede: o paciente da Dra. Ana Souza escolhe o pedido pelo celular">
         <div class="iphone" aria-hidden="true">
           <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span>
           <div class="moldura">
             <div class="tela">
               <div class="ilha"></div>
-              <div class="barra-status">
+              <div class="barra-status escura" style="background:#F5F8F9">
                 <span>9:41</span>
                 <span class="icones">
                   <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
@@ -319,24 +321,7 @@
                   <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
                 </span>
               </div>
-              <div class="app-cabeca">
-                <div class="marca-medico">
-                  <div class="monograma">AL</div>
-                  <div><small>Consultório</small><b>Dra. Ana Lima</b></div>
-                </div>
-                <p>O que você precisa hoje?</p>
-              </div>
-              <div class="app-corpo">
-                <div class="app-opcao">Renovar receita <i>›</i></div>
-                <div class="app-opcao">Atestado <i>›</i></div>
-                <div class="app-opcao">Laudo <i>›</i></div>
-                <div class="app-opcao">Pedido de exames <i>›</i></div>
-                <div class="app-pedido">
-                  <div><small>Seu pedido</small><b>DP-7K2M9</b></div>
-                  <span class="selo verde">Pronto</span>
-                </div>
-              </div>
-              <div class="app-rodape"><div class="app-botao">Fazer um pedido</div></div>
+              <img class="foto" src="/img/paciente-inicio.webp" width="640" height="1385" alt="" fetchpriority="high">
               <div class="indicador"></div>
             </div>
           </div>
@@ -386,41 +371,80 @@
         </div>
       </div>
 
-      <div class="quadro" role="img" aria-label="Exemplo do quadro de pedidos">
-        <div class="barra"><strong>Pedidos de hoje</strong><span>7 novos</span></div>
-        <div class="colunas">
-          <div class="coluna">
-            <h4>Novos <span>3</span></h4>
-            <div class="pedido"><div><b>Maria S.</b><span class="m">Receita · há 12 min</span></div><span class="selo rosa">Conferir</span></div>
-            <div class="pedido"><div><b>João P.</b><span class="m">Atestado · há 25 min</span></div><span class="selo cinza">Novo</span></div>
-            <div class="pedido"><div><b>Carla M.</b><span class="m">Receita · há 1 h</span></div><span class="selo cinza">Novo</span></div>
-          </div>
-          <div class="coluna">
-            <h4>Em análise <span>2</span></h4>
-            <div class="pedido"><div><b>Ana R.</b><span class="m">Laudo · ontem</span></div><span class="selo vermelho">Atrasado</span></div>
-            <div class="pedido"><div><b>Pedro L.</b><span class="m">Exames · ontem</span></div><span class="selo amarelo">Consulta</span></div>
-          </div>
-          <div class="coluna">
-            <h4>Prontos <span>2</span></h4>
-            <div class="pedido"><div><b>Lúcia F.</b><span class="m">Receita</span></div><span class="selo verde">Entregue</span></div>
-            <div class="pedido"><div><b>Rafael T.</b><span class="m">Atestado</span></div><span class="selo verde">Entregue</span></div>
-          </div>
-        </div>
-      </div>
+      <figure class="janela">
+        <div class="barra-janela" aria-hidden="true"><i></i><i></i><i></i><span>docpede.com.br/app/painel/quadro</span></div>
+        <div class="rolar"><img src="/img/quadro.webp" width="1440" height="740" loading="lazy" alt="Tela de verdade do quadro de pedidos: colunas Novos, Em análise, Aguardando paciente e Concluídos, com selos como Atrasado, Possível repetido e Emitido"></div>
+      </figure>
+      <p class="dica-arrastar">Arraste a imagem para ver o quadro todo. Os nomes são de exemplo.</p>
     </div>
   </section>
 
   <section id="sua-marca" class="divisa">
     <div class="envoltorio duas">
       <div>
-        <p class="rotulo">Sua marca</p>
+        <p class="rotulo">Sua marca · plano Personalizado</p>
         <h2>O paciente vê o seu consultório, não o nosso.</h2>
-        <p class="lead">Seu logo, suas cores e seu link próprio, para a bio do Instagram e o Google. O paciente pode pôr o ícone do seu consultório na tela do celular. Você ajusta tudo sozinho.</p>
+        <p class="lead">Você monta a tela do paciente do seu jeito, sozinho, e vê o resultado na hora. O paciente ainda pode pôr o ícone do seu consultório na tela do celular, como um app.</p>
+        <ul class="escolhas">
+          <li><strong>Seu logo, sua foto e sua cor</strong> em todas as telas</li>
+          <li><strong>O alto da tela:</strong> brilho pérola, a sua cor, uma foto de capa ou simples</li>
+          <li><strong>Os botões:</strong> em lista ou em quadrados, na ordem e com o nome que você quiser</li>
+          <li><strong>Seu CRM e até 3 links:</strong> Instagram, site, como chegar</li>
+          <li><strong>Seu link próprio</strong>, para a bio do Instagram e o Google</li>
+        </ul>
       </div>
-      <div class="amostras" aria-hidden="true">
-        <div class="amostra"><div class="bolha" style="background:#4F3A7A">AL</div><div><b>Dra. Ana Lima</b><span>Endocrinologia</span></div><span class="link">/dra-ana</span></div>
-        <div class="amostra"><div class="bolha" style="background:#1F5F8B">RC</div><div><b>Dr. Rafael Costa</b><span>Cardiologia</span></div><span class="link">/dr-rafael</span></div>
-        <div class="amostra"><div class="bolha" style="background:#8A4A2F">MV</div><div><b>Consultório Vieira</b><span>Clínica médica</span></div><span class="link">/vieira</span></div>
+      <div class="vitrine" role="img" aria-label="Três telas de verdade do Docpede, cada uma com escolhas diferentes do médico">
+        <figure>
+          <div class="iphone" aria-hidden="true">
+            <div class="moldura"><div class="tela"><div class="ilha"></div>
+              <div class="barra-status" style="background:#7A3E9D">
+                <span>9:41</span>
+                <span class="icones">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
+                </span>
+              </div>
+              <img class="foto" src="/img/paciente-cor.webp" width="480" height="1039" loading="lazy" alt="">
+              <div class="indicador"></div>
+            </div></div>
+          </div>
+          <figcaption>Sua cor, em quadrados</figcaption>
+        </figure>
+        <figure>
+          <div class="iphone" aria-hidden="true">
+            <div class="moldura"><div class="tela"><div class="ilha"></div>
+              <div class="barra-status escura" style="background:#FAFCFB">
+                <span>9:41</span>
+                <span class="icones">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
+                </span>
+              </div>
+              <img class="foto" src="/img/paciente-simples.webp" width="480" height="1039" loading="lazy" alt="">
+              <div class="indicador"></div>
+            </div></div>
+          </div>
+          <figcaption>Simples, nome próprio</figcaption>
+        </figure>
+        <figure class="terceira">
+          <div class="iphone" aria-hidden="true">
+            <div class="moldura"><div class="tela"><div class="ilha"></div>
+              <div class="barra-status escura" style="background:#FFFFFF">
+                <span>9:41</span>
+                <span class="icones">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
+                </span>
+              </div>
+              <img class="foto" src="/img/paciente-pedido.webp" width="480" height="1039" loading="lazy" alt="">
+              <div class="indicador"></div>
+            </div></div>
+          </div>
+          <figcaption>Acompanhar o pedido</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -464,18 +488,24 @@
     <div class="envoltorio">
       <div class="cabeca-secao">
         <p class="rotulo">Planos</p>
-        <h2>Simples, mensal, sem surpresa.</h2>
-        <p class="lead">Preço por consultório. A secretária não paga à parte.</p>
+        <h2>Simples, sem surpresa.</h2>
+        <p class="lead">Preço por consultório. A secretária não paga à parte. No anual, você paga 10 meses e usa 12.</p>
+      </div>
+      <div class="periodo" role="group" aria-label="Forma de pagamento">
+        <button type="button" data-periodo="mensal" aria-pressed="true">Mensal</button>
+        <button type="button" data-periodo="anual" aria-pressed="false">Anual <small>2 meses grátis</small></button>
       </div>
       <div class="planos">
         <div class="plano">
           <div class="topo-plano"><h3>Essencial</h3></div>
           <p class="para">Para o médico que atende sozinho.</p>
-          <div class="valor"><span class="n">R$ 97</span><span class="m">/mês</span></div>
-          <p class="detalhe">Por consultório</p>
+          <p class="lancamento"><span data-mensal>Preço de lançamento · de <s>R$ 147</s></span><span data-anual hidden>Preço de lançamento · de <s>R$ 1.764</s></span></p>
+          <div class="valor"><span class="n" data-mensal>R$ 97</span><span class="n" data-anual hidden>R$ 970</span><span class="m" data-mensal>/mês</span><span class="m" data-anual hidden>/ano</span></div>
+          <p class="detalhe"><span data-mensal>Por consultório · sem fidelidade</span><span data-anual hidden>Equivale a R$ 80,83 por mês</span></p>
           <ul>
             <li><strong>1 médico</strong> e <strong>1 secretária</strong></li>
             <li>1 local de atendimento</li>
+            <li>Tela do paciente no visual Docpede, com o seu nome</li>
             <li>Implantação com guia e vídeo</li>
             <li>Suporte em horário comercial</li>
           </ul>
@@ -483,10 +513,12 @@
         </div>
         <div class="plano destaque">
           <div class="topo-plano"><h3>Personalizado</h3><span class="tag">Recomendado</span></div>
-          <p class="para">Para o consultório que quer tudo pronto.</p>
-          <div class="valor"><span class="n">R$ 147</span><span class="m">/mês</span></div>
-          <p class="detalhe">Por consultório</p>
+          <p class="para">Para o consultório com a própria marca.</p>
+          <p class="lancamento"><span data-mensal>Preço de lançamento · de <s>R$ 197</s></span><span data-anual hidden>Preço de lançamento · de <s>R$ 2.364</s></span></p>
+          <div class="valor"><span class="n" data-mensal>R$ 147</span><span class="n" data-anual hidden>R$ 1.470</span><span class="m" data-mensal>/mês</span><span class="m" data-anual hidden>/ano</span></div>
+          <p class="detalhe"><span data-mensal>Por consultório · sem fidelidade</span><span data-anual hidden>Equivale a R$ 122,50 por mês</span></p>
           <ul>
+            <li><strong>Sua marca na tela do paciente:</strong> logo, cor, capa, botões e links</li>
             <li><strong>Até 2 médicos</strong> e <strong>5 pessoas na equipe</strong></li>
             <li>Até 3 locais de atendimento</li>
             <li><strong>Implantação feita junto</strong>, em chamada</li>
@@ -495,7 +527,7 @@
           <a class="botao largo" href="/app/criar-conta">Começar no Personalizado</a>
         </div>
       </div>
-      <p class="nos-dois"><strong>Nos dois planos:</strong> app do paciente com o seu logo, quadro de pedidos, ficha do paciente, anamnese, respostas prontas, avisos no celular e exportação de todos os seus dados. Sem fidelidade e sem taxa de implantação.</p>
+      <p class="nos-dois"><strong>Nos dois planos:</strong> app do paciente, quadro de pedidos, ficha do paciente, anamnese, respostas prontas, avisos no celular e exportação de todos os seus dados. Sem taxa de implantação.</p>
     </div>
   </section>
 
@@ -565,6 +597,17 @@
     }
     window.addEventListener("scroll", aoRolar, { passive: true });
     aoRolar();
+
+    // Mensal ou anual
+    var botoes = document.querySelectorAll(".periodo button");
+    botoes.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var anual = b.getAttribute("data-periodo") === "anual";
+        botoes.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        document.querySelectorAll("[data-mensal]").forEach(function (el) { el.hidden = anual; });
+        document.querySelectorAll("[data-anual]").forEach(function (el) { el.hidden = !anual; });
+      });
+    });
   })();
 </script>
 </body>
