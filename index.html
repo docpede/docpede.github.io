@@ -177,6 +177,30 @@
     .cabeca-secao { margin-bottom: 40px; }
 
     /* Lista com linhas finas */
+    /* O problema: cartão verde com balões de conversa de vários tamanhos, flutuando devagar */
+    .caixa-verde { --verde-fundo: #05603A; position: relative; overflow: hidden; border-radius: 32px; padding: 44px 24px; color: #fff;
+      background: radial-gradient(120% 90% at 85% 10%, #0A8F55 0%, transparent 60%), linear-gradient(150deg, #067A48 0%, #05603A 100%); }
+    .caixa-verde > .duas { position: relative; }
+    .caixa-verde .rotulo { color: rgba(255,255,255,.78); }
+    .caixa-verde h2 { color: #fff; }
+    .caixa-verde .lead { color: rgba(255,255,255,.88); }
+    .caixa-verde .linhas { border-top-color: rgba(255,255,255,.22); }
+    .caixa-verde .linhas li { border-bottom-color: rgba(255,255,255,.22); color: #fff; }
+    .baloes { position: absolute; inset: 0; pointer-events: none; }
+    .balao { position: absolute; color: rgba(255,255,255,.13); animation: flutuar 9s ease-in-out infinite; }
+    .balao svg { width: 100%; height: 100%; display: block; }
+    .balao.b1 { width: 120px; height: 120px; right: -24px; top: -20px; animation-duration: 11s; color: rgba(255,255,255,.16); }
+    .balao.b2 { width: 54px; height: 54px; right: 26%; top: 18px; animation-delay: -2s; }
+    .balao.b3 { width: 34px; height: 34px; left: 46%; top: 46%; animation-delay: -4s; color: rgba(255,255,255,.2); }
+    .balao.b4 { width: 88px; height: 88px; left: -18px; bottom: -14px; animation-duration: 12s; }
+    .balao.b5 { width: 26px; height: 26px; left: 30%; bottom: 22px; animation-delay: -6s; color: rgba(255,255,255,.22); }
+    .balao.b6 { width: 64px; height: 64px; right: 3%; bottom: 6%; animation-delay: -3s; color: rgba(255,255,255,.1); }
+    .balao.b7 { width: 40px; height: 40px; left: 8%; top: 22px; animation-delay: -5s; color: rgba(255,255,255,.18); }
+    .balao.b8 { width: 150px; height: 150px; right: 30%; bottom: -60px; animation-duration: 14s; color: rgba(255,255,255,.09); }
+    .balao.b9 { width: 22px; height: 22px; right: 18%; top: 44%; animation-delay: -7s; color: rgba(255,255,255,.24); }
+    @keyframes flutuar { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+    @media (prefers-reduced-motion: reduce) { .balao { animation: none; } }
+    @media print { .caixa-verde { background: #fff; color: #141414; } .baloes { display: none; } }
     .linhas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
     .linhas li { padding: 18px 0; border-bottom: 1px solid var(--linha); font-size: 17px; }
     .duas { display: grid; gap: 32px; }
@@ -195,6 +219,16 @@
     .janela .barra-janela i { width: 10px; height: 10px; border-radius: 50%; background: var(--linha); }
     .janela .barra-janela span { margin-left: 10px; font-size: 13px; color: var(--tinta-3); }
     .janela .rolar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tela-video { position: relative; background: #FAFCFB; }
+    .tela-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+    .video-janela .barra-janela { padding: 6px 6px 6px 16px; }
+    .video-janela .barra-janela span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .controles-video { display: flex; gap: 6px; margin-left: auto; }
+    .botao-video { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; min-width: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linha); background: #fff; color: var(--tinta); font: 600 14.5px/1 inherit; cursor: pointer; }
+    .botao-video svg { width: 16px; height: 16px; }
+    .botao-video.so-icone { padding: 0; width: 44px; }
+    @media (min-width: 900px) { .so-celular { display: none; } }
+    @media (max-width: 599px) { .botao-video span { display: none; } .botao-video { padding: 0; width: 44px; } }
     .janela img { display: block; width: 100%; min-width: 760px; height: auto; }
     .dica-arrastar { font-size: 13.5px; color: var(--tinta-3); margin: 10px 0 0; }
 
@@ -298,11 +332,12 @@
       .iphone { --w: 300px; }
       section { padding: 112px 0; }
       .duas { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+      .caixa-verde { padding: 72px 64px; }
       .passos { grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 0; }
       .passo { border-bottom: 0; border-top: 1px solid var(--linha); }
       .janela { margin-top: 64px; }
       .janela img { min-width: 0; }
-      .dica-arrastar { display: none; }
+      .dica-arrastar { display: block; }
       .vitrine .iphone { --w: 300px; }
       /* o celular acompanha o texto enquanto a página rola */
       .duas > .vitrine { position: sticky; top: 112px; }
@@ -383,20 +418,25 @@
     </div>
   </section>
 
-  <section class="divisa">
-    <div class="envoltorio duas">
-      <div>
-        <p class="rotulo">O problema</p>
-        <h2>O WhatsApp do consultório virou balcão de receitas.</h2>
-        <p class="lead">E quem paga a conta é o seu tempo, a sua secretária e o seu descanso.</p>
+  <section class="divisa problema">
+    <div class="envoltorio">
+      <div class="caixa-verde">
+        <div class="baloes" aria-hidden="true"><span class="balao b1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+        <div class="duas">
+          <div>
+            <p class="rotulo">O problema</p>
+            <h2>O WhatsApp do consultório virou balcão de receitas.</h2>
+            <p class="lead">E quem paga a conta é o seu tempo, a sua secretária e o seu descanso.</p>
+          </div>
+          <ul class="linhas">
+            <li>Pedido perdido no meio de áudios e figurinhas</li>
+            <li>Foto da caixa do remédio às 23h</li>
+            <li>Secretária copiando pedido de um lugar para outro</li>
+            <li>Paciente perguntando "e a minha receita?"</li>
+            <li>Documento mandado para o número errado</li>
+          </ul>
+        </div>
       </div>
-      <ul class="linhas">
-        <li>Pedido perdido no meio de áudios e figurinhas</li>
-        <li>Foto da caixa do remédio às 23h</li>
-        <li>Secretária copiando pedido de um lugar para outro</li>
-        <li>Paciente perguntando "e a minha receita?"</li>
-        <li>Documento mandado para o número errado</li>
-      </ul>
     </div>
   </section>
 
@@ -424,11 +464,22 @@
         </div>
       </div>
 
-      <figure class="janela">
-        <div class="barra-janela" aria-hidden="true"><i></i><i></i><i></i><span>docpede.com.br/app/painel/quadro</span></div>
-        <div class="rolar"><img src="/img/quadro.webp" width="1440" height="740" loading="lazy" alt="Tela de verdade do quadro de pedidos: colunas Novos, Em análise, Aguardando paciente e Concluídos, com selos como Atrasado, Possível repetido e Emitido"></div>
+      <figure class="janela video-janela">
+        <div class="barra-janela"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">docpede.com.br/app/painel</span>
+<div class="controles-video">
+            <button type="button" class="botao-video" id="video-tocar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Assistir</span></button>
+            <button type="button" class="botao-video so-icone" id="video-cheia" aria-label="Ver em tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+        <div class="tela-video">
+          <video id="video-sistema" muted loop playsinline preload="metadata" poster="/img/video-capa.webp" width="1600" height="1000" aria-label="Vídeo do Docpede funcionando: o quadro de pedidos, a ficha do paciente, anexar e concluir, a sua marca e a anamnese. Pacientes de exemplo.">
+            <source src="/video/docpede.mp4" type="video/mp4">
+            <source src="/video/docpede.webm" type="video/webm">
+          </video>
+
+        </div>
       </figure>
-      <p class="dica-arrastar">Arraste a imagem para ver o quadro todo. Os nomes são de exemplo.</p>
+      <p class="dica-arrastar">50 segundos, sem som. Os pacientes são de exemplo.<span class="so-celular"> Para ver melhor, toque no botão de tela cheia.</span></p>
     </div>
   </section>
 
@@ -795,6 +846,33 @@
         document.querySelectorAll("[data-anual]").forEach(function (el) { el.hidden = !anual; });
       });
     });
+
+    // Vídeo do sistema: toca sozinho (sem som) quando aparece na tela; quem pediu "reduzir movimento" toca com o botão
+    (function () {
+      var v = document.getElementById("video-sistema");
+      if (!v) return;
+      var botao = document.getElementById("video-tocar");
+      var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var pausadoPelaPessoa = calmo;
+      function mostrar() {
+        var tocando = !v.paused;
+        botao.setAttribute("aria-pressed", String(tocando));
+        botao.querySelector("span").textContent = tocando ? "Pausar" : "Assistir";
+        botao.querySelector("svg").innerHTML = tocando ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>' : '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>';
+      }
+      v.addEventListener("play", mostrar);
+      v.addEventListener("pause", mostrar);
+      botao.addEventListener("click", function () {
+        if (v.paused) { pausadoPelaPessoa = false; v.play(); } else { pausadoPelaPessoa = true; v.pause(); }
+      });
+      document.getElementById("video-cheia").addEventListener("click", function () {
+        if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+        if (v.paused) { pausadoPelaPessoa = false; v.play(); }
+      });
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { if (!pausadoPelaPessoa) v.play().catch(function () {}); } else if (!v.paused) v.pause();
+      }, { threshold: 0.4 }).observe(v);
+    })();
 
     // Carrossel das telas: arrastar, setas e pontinhos; passa sozinho devagar, para quando a pessoa mexe
     document.querySelectorAll("[data-carrossel]").forEach(function (v) {
