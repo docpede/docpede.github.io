@@ -26,6 +26,15 @@
       --lado: 20px;
     }
     * { box-sizing: border-box; }
+    /* Barra de rolagem: fina, em pílula, cinza que fica verde ao passar o mouse (no celular o sistema mostra a dele) */
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track { background: var(--fundo); }
+    ::-webkit-scrollbar-thumb { background: #C9C6BE; border-radius: 999px; border: 3px solid var(--fundo); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--verde); }
+    ::-webkit-scrollbar-thumb:active { background: var(--verde-texto); }
+    ::-webkit-scrollbar-corner { background: transparent; }
+    /* Firefox não tem os detalhes acima: barra fina e cinza */
+    @supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: #C9C6BE transparent; } }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
