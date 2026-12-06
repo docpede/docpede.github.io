@@ -220,7 +220,7 @@
     .janela .barra-janela span { margin-left: 10px; font-size: 13px; color: var(--tinta-3); }
     .janela .rolar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .tela-video { position: relative; background: #FAFCFB; }
-    .tela-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+    .tela-video video { cursor: pointer; display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
     /* barra de andamento do vídeo: anda rápido no começo e devagar no fim */
     .progresso-video { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(20,20,20,.12); }
     .progresso-video i { display: block; height: 100%; width: 0; background: #0BA360; border-radius: 0 999px 999px 0; }
@@ -468,14 +468,8 @@
       </div>
 
       <figure class="janela video-janela">
-        <div class="barra-janela"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">docpede.com.br/app/painel</span>
-<div class="controles-video">
-            <button type="button" class="botao-video" id="video-tocar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Assistir</span></button>
-            <button type="button" class="botao-video so-icone" id="video-cheia" aria-label="Ver em tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-          </div>
-        </div>
         <div class="tela-video">
-          <video id="video-sistema" muted loop playsinline preload="metadata" poster="/img/video-capa.webp" width="1600" height="1000" aria-label="Vídeo do Docpede funcionando: o quadro de pedidos, a ficha do paciente, anexar e concluir, a sua marca e a anamnese. Pacientes de exemplo.">
+          <video id="video-sistema" muted loop playsinline preload="metadata" poster="/img/video-capa.webp" width="1600" height="1000" title="Toque para pausar" aria-label="Vídeo do Docpede funcionando (toque para pausar): o quadro de pedidos, a ficha do paciente, anexar e concluir, a sua marca e a anamnese. Pacientes de exemplo.">
             <source src="/video/docpede.mp4" type="video/mp4">
             <source src="/video/docpede.webm" type="video/webm">
           </video>
@@ -483,7 +477,7 @@
 
         </div>
       </figure>
-      <p class="dica-arrastar">Os pacientes do vídeo são de exemplo.<span class="so-celular"> Para ver melhor, toque no botão de tela cheia.</span></p>
+      <p class="dica-arrastar">Os pacientes do vídeo são de exemplo.</p>
     </div>
   </section>
 
@@ -851,19 +845,12 @@
       });
     });
 
-    // Vídeo do sistema: toca sozinho (sem som) quando aparece na tela; quem pediu "reduzir movimento" toca com o botão
+    // Vídeo do sistema: toca sozinho (sem som) quando aparece na tela. Tocar no vídeo pausa ou volta a tocar;
+    // quem pediu "reduzir movimento" vê a capa e toca no vídeo para assistir
     (function () {
       var v = document.getElementById("video-sistema");
       if (!v) return;
-      var botao = document.getElementById("video-tocar");
-      var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var pausadoPelaPessoa = calmo;
-      function mostrar() {
-        var tocando = !v.paused;
-        botao.setAttribute("aria-pressed", String(tocando));
-        botao.querySelector("span").textContent = tocando ? "Pausar" : "Assistir";
-        botao.querySelector("svg").innerHTML = tocando ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>' : '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>';
-      }
+      var pausadoPelaPessoa = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var barra = document.getElementById("video-barra");
       (function andar() {
         var d = v.duration || 0;
@@ -871,14 +858,8 @@
         barra.style.width = (100 * (1 - Math.pow(1 - t, 2.4))).toFixed(2) + "%";
         window.requestAnimationFrame(andar);
       })();
-      v.addEventListener("play", mostrar);
-      v.addEventListener("pause", mostrar);
-      botao.addEventListener("click", function () {
+      v.addEventListener("click", function () {
         if (v.paused) { pausadoPelaPessoa = false; v.play(); } else { pausadoPelaPessoa = true; v.pause(); }
-      });
-      document.getElementById("video-cheia").addEventListener("click", function () {
-        if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
-        if (v.paused) { pausadoPelaPessoa = false; v.play(); }
       });
       new IntersectionObserver(function (es) {
         if (es[0].isIntersecting) { if (!pausadoPelaPessoa) v.play().catch(function () {}); } else if (!v.paused) v.pause();
