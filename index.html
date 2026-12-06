@@ -855,7 +855,8 @@
       (function andar() {
         var d = v.duration || 0;
         var t = d ? Math.min(v.currentTime / d, 1) : 0;
-        barra.style.width = (100 * (1 - Math.pow(1 - t, 2.4))).toFixed(2) + "%";
+        // um pouco à frente do tempo de verdade, mas só enche no último instante do vídeo
+        barra.style.width = (100 * (0.65 * t + 0.35 * (1 - Math.pow(1 - t, 2)))).toFixed(2) + "%";
         window.requestAnimationFrame(andar);
       })();
       v.addEventListener("click", function () {
