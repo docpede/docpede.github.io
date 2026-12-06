@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Docpede · Os pedidos dos seus pacientes, organizados e com a sua marca</title>
-  <meta name="description" content="Seus pacientes pedem receita, atestado, laudo e exame pelo celular. Você vê tudo num quadro organizado, decide cada pedido e o paciente recebe com segurança. Tudo com a sua marca." />
+  <meta name="description" content="Seus pacientes pedem receita, atestado, laudo e exame pelo celular. Você vê tudo num quadro organizado, decide cada pedido e o paciente recebe com segurança. Agenda com marcação pelo próprio paciente. Tudo com a sua marca." />
   <meta property="og:title" content="Docpede · O balcão de pedidos do seu consultório, no celular do paciente" />
   <meta property="og:description" content="Receita, atestado, laudo e exame pedidos pelo celular, organizados num quadro. Com a sua marca e sigilo de dado de saúde." />
   <meta property="og:type" content="website" />
@@ -248,6 +248,7 @@
     @media (min-width: 900px) { .so-celular { display: none; } }
     @media (max-width: 599px) { .botao-video span { display: none; } .botao-video { padding: 0; width: 44px; } }
     .janela img { display: block; width: 100%; min-width: 760px; height: auto; }
+    .janela img.inteira { min-width: 0; }
     .dica-arrastar { font-size: 13.5px; color: var(--tinta-3); margin: 10px 0 0; }
 
     /* Sua marca: três telas de verdade, cada uma com uma escolha diferente */
@@ -388,6 +389,7 @@
     </a>
     <nav class="links" aria-label="Seções">
       <a href="#como-funciona">Como funciona</a>
+      <a href="#agenda">Agenda</a>
       <a href="#seguranca">Segurança</a>
       <a href="#planos">Planos</a>
       <a href="#perguntas">Perguntas</a>
@@ -405,7 +407,7 @@
       <div>
         <p class="sobre">Para médicos e secretárias</p>
         <h1>Os pedidos dos seus pacientes, <span>fora do seu WhatsApp.</span></h1>
-        <p class="sub">Receita, atestado, laudo e pedido de exame chegam pelo celular do paciente, organizados num quadro só seu. Você decide cada pedido e o paciente recebe o documento com segurança, com a sua marca.</p>
+        <p class="sub">Receita, atestado, laudo e pedido de exame chegam pelo celular do paciente, organizados num quadro só seu. Você decide cada pedido e o paciente recebe o documento com segurança, com a sua marca. E agora ele também se cadastra e marca a consulta sozinho.</p>
         <div class="acoes" id="acoes-abertura">
           <a class="botao" href="/app/criar-conta">Criar minha conta</a>
           <a class="botao vazio" href="#planos">Ver planos</a>
@@ -478,7 +480,7 @@
         <div class="passo">
           <span class="n">03</span>
           <h3>Você decide e entrega</h3>
-          <p>Você anexa o documento no próprio pedido (em breve, prescreve pelo Memed ali mesmo). O paciente recebe um aviso no celular e abre o documento com um código enviado ao WhatsApp dele.</p>
+          <p>Você anexa o documento no próprio pedido (em breve, prescreve pelo Memed ali mesmo). O paciente recebe um aviso no celular e abre o documento com o CPF e a data de nascimento, sem código nenhum para esperar.</p>
         </div>
       </div>
 
@@ -533,6 +535,51 @@
     </div>
   </section>
 
+  <section id="agenda" class="divisa">
+    <div class="envoltorio duas">
+      <div>
+        <p class="rotulo">Agenda · nova · nos dois planos</p>
+        <h2>A agenda que o paciente preenche sozinho.</h2>
+        <p class="lead">Você manda um link pelo WhatsApp. O paciente faz o cadastro completo, responde a anamnese e escolhe um horário livre. Você abre a agenda e a consulta já está lá, com tudo o que precisa.</p>
+        <ul class="escolhas">
+          <li><strong>Cadastro completo pelo link:</strong> nome, CPF, nascimento, WhatsApp e endereço (o CEP preenche a rua sozinho)</li>
+          <li><strong>O paciente marca sozinho</strong> só nos horários livres, com a antecedência que você define, e troca até 24 horas antes</li>
+          <li><strong>Semana no computador, dia no celular:</strong> confirmar, remarcar, cancelar, atendida ou faltou, com um toque</li>
+          <li><strong>Fechar um dia com um toque:</strong> férias, feriado ou congresso somem do link na hora</li>
+          <li><strong>Nada se perde:</strong> se a pessoa já tem ficha, os dados novos não apagam os antigos. O que vier diferente ganha o selo <span class="selo rosa">Conferir</span></li>
+          <li><strong>Encaixe</strong> que não ocupa o horário, primeira consulta e retorno separados</li>
+        </ul>
+      </div>
+      <div class="vitrine" role="img" aria-label="Tela de verdade do Docpede: o paciente escolhe o horário da consulta pelo celular">
+        <figure>
+          <div class="iphone" aria-hidden="true">
+            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
+            <div class="moldura"><div class="tela"><div class="ilha"></div>
+              <div class="barra-status escura">
+                <span>9:41</span>
+                <span class="icones">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
+                </span>
+              </div>
+              <img class="foto" src="/img/agenda-paciente.webp" width="480" height="1039" loading="lazy" alt="">
+              <div class="indicador"></div>
+            </div></div>
+          </div>
+          <figcaption>O paciente escolhe o horário pelo seu link</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="envoltorio">
+      <figure class="janela">
+        <div class="barra-janela" aria-hidden="true"><i></i><i></i><i></i><span>Agenda</span></div>
+        <img class="inteira" src="/img/agenda.webp" width="1440" height="740" loading="lazy" alt="Tela de verdade do Docpede: a agenda da semana no computador, com o cartão da paciente ao lado, o selo Conferir e o botão Confirmar">
+      </figure>
+      <p class="dica-arrastar">Os pacientes da imagem são de exemplo.</p>
+    </div>
+  </section>
+
   <section id="tudo" class="divisa">
     <div class="envoltorio">
       <div class="cabeca-secao">
@@ -547,6 +594,26 @@
         <div>
           <h3>Ficha do paciente</h3>
           <p>Todos os pedidos, documentos, anamneses e anotações da pessoa numa linha do tempo, com alergias sempre à vista.</p>
+        </div>
+        <div>
+          <h3>Renovação com as suas regras <span class="selo verde">Novo</span></h3>
+          <p>Você diz quantos meses a consulta vale e quantas receitas saem sem ver o paciente. O quadro marca "Consulta vencida" e "Limite de renovações" antes de você decidir.</p>
+        </div>
+        <div>
+          <h3>Selo de controlado <span class="selo verde">Novo</span></h3>
+          <p>Clonazepam, sertralina, antibiótico: o pedido ganha o selo "Controlado" ou "Retém receita", pelo princípio ativo da lista da Anvisa, até quando o paciente escreve o nome comercial.</p>
+        </div>
+        <div>
+          <h3>Triagem de um toque <span class="selo verde">Novo</span></h3>
+          <p>Perguntas rápidas no pedido de renovação ("melhorou, igual ou piorou?"). Você marca as respostas que pedem atenção e o pedido já chega sinalizado.</p>
+        </div>
+        <div>
+          <h3>Pronto para a farmácia <span class="selo verde">Novo</span></h3>
+          <p>Junto do documento, o paciente vê como usar na farmácia e o validador oficial do governo (ITI). Menos receita recusada no balcão.</p>
+        </div>
+        <div>
+          <h3>Resumo do mês <span class="selo verde">Novo</span></h3>
+          <p>Quantos pedidos o Docpede resolveu e uma estimativa do tempo de WhatsApp que você deixou de gastar.</p>
         </div>
         <div>
           <h3>Respostas prontas</h3>
@@ -710,12 +777,16 @@
           <p>Os pedidos dos seus pacientes ficam separados dos de qualquer outro médico.</p>
         </div>
         <div>
-          <h3>Documento só com código</h3>
-          <p>O paciente abre a receita ou o atestado com um código enviado ao WhatsApp dele. Saber nome e data de nascimento não basta.</p>
+          <h3>Documento só para quem é dele</h3>
+          <p>A receita ou o atestado abre só com protocolo, CPF e data de nascimento, conferidos no servidor. Errou 5 vezes, o pedido trava. O link do arquivo vale poucos minutos.</p>
         </div>
         <div>
           <h3>Aviso discreto, também com a tela bloqueada</h3>
           <p>O aviso diz só "Seu pedido foi atualizado". Nada de remédio, especialidade ou nome do médico.</p>
+        </div>
+        <div>
+          <h3>Cadastro que não vaza nada</h3>
+          <p>Quem abre o link de cadastro nunca vê o que já está guardado. Dados que não batem com a ficha não apagam nada: ficam para a equipe conferir.</p>
         </div>
         <div>
           <h3>Você decide sempre</h3>
@@ -777,7 +848,7 @@
           <a class="botao largo" href="/app/criar-conta">Começar no Personalizado</a>
         </div>
       </div>
-      <p class="nos-dois"><strong>Nos dois planos:</strong> app do paciente, quadro de pedidos, ficha do paciente, anamnese, consulta à CID-10, respostas prontas, avisos no celular e exportação de todos os seus dados. Sem taxa de implantação.</p>
+      <p class="nos-dois"><strong>Nos dois planos:</strong> app do paciente, quadro de pedidos, agenda com marcação pelo paciente, ficha do paciente, anamnese, regras de renovação, consulta à CID-10, respostas prontas, avisos no celular e exportação de todos os seus dados. Sem taxa de implantação.</p>
       <p class="nos-dois"><span class="selo azul">Em breve</span> <a href="#cobrar">Cobre pelos pedidos direto pelo app</a>, com taxa de 5% por pagamento.</p>
     </div>
   </section>
@@ -792,6 +863,14 @@
         <details>
           <summary>O paciente precisa baixar algum aplicativo?</summary>
           <p>Não. Ele usa o seu link pelo navegador do celular e, se quiser, coloca o ícone do seu consultório na tela inicial, como um app.</p>
+        </details>
+        <details>
+          <summary>O paciente consegue marcar consulta sozinho?</summary>
+          <p>Consegue, se você quiser. Você define os dias e horários de atendimento e manda o link de cadastro: ele preenche os dados, responde a anamnese e escolhe um horário livre. Férias e feriados você fecha com um toque.</p>
+        </details>
+        <details>
+          <summary>Já uso outra agenda. Preciso trocar?</summary>
+          <p>Não. A agenda do Docpede vem junto, sem custo a mais, mas os pedidos funcionam com ou sem ela.</p>
         </details>
         <details>
           <summary>Minha secretária pode ajudar?</summary>
