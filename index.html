@@ -337,6 +337,7 @@
     .grade-texto h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
     .grade-texto p { margin: 0; color: var(--tinta-2); }
     .rotulo .selo, .grade-texto h3 .selo { margin-left: 6px; vertical-align: 1px; letter-spacing: 0; text-transform: none; }
+    .testar { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--tinta-2); text-decoration: underline; text-underline-offset: 3px; }
     .nota-cobrar { margin: 28px 0 0; max-width: 46em; font-size: 15px; color: var(--tinta-2); }
 
     .especialidades { margin: 0; color: var(--tinta-2); font-size: 18px; line-height: 1.9; max-width: 40em; }
@@ -455,7 +456,7 @@
     </nav>
     <div class="topo-acoes">
       <a class="botao texto pequeno" href="/app/entrar">Entrar</a>
-      <a class="botao pequeno so-computador" href="/app/criar-conta">Criar conta</a>
+      <a class="botao pequeno so-computador" href="/app/criar-conta">Testar 14 dias grátis</a>
     </div>
   </div>
 </header>
@@ -468,10 +469,10 @@
         <h1>Os pedidos dos seus pacientes, <span>fora do seu WhatsApp.</span></h1>
         <p class="sub">Receita, atestado, laudo e pedido de exame chegam pelo celular do paciente, organizados num quadro só seu. Você decide cada pedido e o paciente recebe o documento com segurança, com a sua marca. E agora ele também se cadastra e marca a consulta sozinho.</p>
         <div class="acoes" id="acoes-abertura">
-          <a class="botao" href="/app/criar-conta">Criar minha conta</a>
+          <a class="botao" href="/app/criar-conta">Testar 14 dias grátis</a>
           <a class="botao vazio" href="#planos">Ver planos</a>
         </div>
-        <p class="nota">A partir de R$ 97 por mês. Sem fidelidade.</p>
+        <p class="nota">14 dias grátis, sem cartão. Depois, a partir de R$ 97 por mês. Sem fidelidade.</p>
       </div>
 
       <div class="cena" role="img" aria-label="Tela de verdade do Docpede: o paciente do Dr. Fabrício Tambani escolhe o pedido pelo celular">
@@ -786,9 +787,9 @@
   <section id="cobrar" class="divisa">
     <div class="envoltorio">
       <div class="cabeca-secao">
-        <p class="rotulo">Receba pelo app <span class="selo azul">Em breve</span></p>
+        <p class="rotulo">Receba pelo app <span class="selo verde">Novo</span></p>
         <h2>Cobre pelo trabalho que hoje sai de graça.</h2>
-        <p class="lead">Muita coisa é feita entre uma consulta e outra e nunca é cobrada. No Docpede, você define o preço de cada tipo de pedido, o paciente paga por Pix na hora de pedir e o dinheiro cai na sua conta. Sem precisar cobrar ninguém.</p>
+        <p class="lead">Muita coisa é feita entre uma consulta e outra e nunca é cobrada. No Docpede, você define o preço de cada tipo de pedido, o paciente paga por Pix ou cartão pela tela do pedido e o dinheiro cai na sua conta. Sem precisar cobrar ninguém.</p>
       </div>
       <div class="grade-texto">
         <div>
@@ -800,24 +801,12 @@
           <p>Para INSS, perícia, escola, trabalho, concurso ou CNH.</p>
         </div>
         <div>
-          <h3>Avaliação de exames</h3>
-          <p>O paciente manda o resultado pelo app e você responde por lá.</p>
+          <h3>Atestados</h3>
+          <p>Para trabalho, escola ou academia, sem ocupar um horário da agenda.</p>
         </div>
         <div>
           <h3>Pedido de exames</h3>
           <p>Exames de rotina e de acompanhamento, sem ocupar um horário da agenda.</p>
-        </div>
-        <div>
-          <h3>Teleconsulta de retorno</h3>
-          <p>Um retorno rápido por vídeo, pago antes de marcar.</p>
-        </div>
-        <div>
-          <h3>Resposta prioritária</h3>
-          <p>Um valor a mais para quem precisa do documento em até 24 horas.</p>
-        </div>
-        <div>
-          <h3>Segunda via de documento</h3>
-          <p>O paciente perdeu a receita ou o laudo antigo? Ele pede de novo pelo app e recebe na hora.</p>
         </div>
       </div>
       <p class="nota-cobrar">Você escolhe o que cobrar, quanto e de quem: paciente de convênio ou caso especial pode ficar sem cobrança. Taxa da plataforma de 5% por pagamento, sem mensalidade a mais. A cobrança é pelo seu atendimento, e cada pedido continua passando pela sua avaliação, como pede o CFM.</p>
@@ -868,7 +857,7 @@
       <div class="cabeca-secao">
         <p class="rotulo">Planos</p>
         <h2>Simples, sem surpresa.</h2>
-        <p class="lead">Preço por consultório. A secretária não paga à parte. No anual, você paga 10 meses e usa 12.</p>
+        <p class="lead">Teste grátis por 14 dias, sem cartão. Preço por consultório: a secretária não paga à parte. No anual, você paga 10 meses e usa 12.</p>
       </div>
       <div class="periodo" role="group" aria-label="Forma de pagamento">
         <button type="button" data-periodo="mensal" aria-pressed="true">Mensal</button>
@@ -888,7 +877,8 @@
             <li>Implantação com guia e vídeo</li>
             <li>Suporte em horário comercial</li>
           </ul>
-          <a class="botao vazio largo" href="/app/criar-conta">Começar no Essencial</a>
+          <a class="botao vazio largo" href="/app/criar-conta?plano=essencial&amp;periodo=mensal" data-assinar="essencial">Assinar o Essencial</a>
+          <a class="testar" href="/app/criar-conta">ou testar 14 dias grátis</a>
         </div>
         <div class="plano destaque">
           <div class="topo-plano"><h3>Personalizado</h3><span class="tag">Recomendado</span></div>
@@ -904,11 +894,12 @@
             <li><strong>Implantação feita junto</strong>, em chamada</li>
             <li>Relatórios completos e suporte prioritário</li>
           </ul>
-          <a class="botao largo" href="/app/criar-conta">Começar no Personalizado</a>
+          <a class="botao largo" href="/app/criar-conta?plano=personalizado&amp;periodo=mensal" data-assinar="personalizado">Assinar o Personalizado</a>
+          <a class="testar" href="/app/criar-conta">ou testar 14 dias grátis</a>
         </div>
       </div>
       <p class="nos-dois"><strong>Nos dois planos:</strong> app do paciente, quadro de pedidos, agenda com marcação pelo paciente, ficha do paciente, anamnese, regras de renovação, consulta à CID-10, respostas prontas, avisos no celular e exportação de todos os seus dados. Sem taxa de implantação.</p>
-      <p class="nos-dois"><span class="selo azul">Em breve</span> <a href="#cobrar">Cobre pelos pedidos direto pelo app</a>, com taxa de 5% por pagamento.</p>
+      <p class="nos-dois"><span class="selo verde">Novo</span> <a href="#cobrar">Cobre pelos pedidos direto pelo app</a>, com taxa de 5% por pagamento.</p>
     </div>
   </section>
 
@@ -954,9 +945,9 @@
   <section class="divisa fim">
     <div class="envoltorio">
       <h2>Tire os pedidos do seu WhatsApp ainda esta semana.</h2>
-      <p class="lead">Crie a conta, coloque o seu logo e mande o seu link para os pacientes.</p>
+      <p class="lead">Crie a conta, coloque o seu logo e mande o seu link para os pacientes. 14 dias grátis, sem cartão.</p>
       <div class="acoes">
-        <a class="botao largo" href="/app/criar-conta">Criar minha conta</a>
+        <a class="botao largo" href="/app/criar-conta">Testar 14 dias grátis</a>
         <a class="botao vazio largo" href="/app/entrar">Já tenho conta · Entrar</a>
       </div>
     </div>
@@ -972,7 +963,7 @@
 
 <div class="barra-celular" id="barra-celular">
   <a class="botao vazio" href="/app/entrar">Entrar</a>
-  <a class="botao" href="/app/criar-conta">Criar conta</a>
+  <a class="botao" href="/app/criar-conta">Testar grátis</a>
 </div>
 
 <script>
@@ -995,6 +986,9 @@
         botoes.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         document.querySelectorAll("[data-mensal]").forEach(function (el) { el.hidden = anual; });
         document.querySelectorAll("[data-anual]").forEach(function (el) { el.hidden = !anual; });
+        document.querySelectorAll("[data-assinar]").forEach(function (el) {
+          el.setAttribute("href", "/app/criar-conta?plano=" + el.getAttribute("data-assinar") + "&periodo=" + (anual ? "anual" : "mensal"));
+        });
       });
     });
 
