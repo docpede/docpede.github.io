@@ -1,0 +1,1 @@
+import"./erros-4IqpVRaC.js";async function e(e){return{erro:`O sistema ainda não foi ligado neste computador.`}}var t=t=>e({acao:`cnes`,codigo:t}),n=t=>e({acao:`cnpj`,numero:t});export{n,t};
