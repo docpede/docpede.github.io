@@ -1,1 +1,0 @@
-import{a as e,i as t}from"./planos-DlD7JrO1.js";function n(n){let r=n.get(`plano`);if(!e.includes(r))return``;let i=n.get(`periodo`);return`?plano=${r}&periodo=${t.includes(i)?i:`mensal`}`}export{n as t};
