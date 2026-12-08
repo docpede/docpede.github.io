@@ -1109,5 +1109,33 @@
     });
   })();
 </script>
+<script>
+  // De onde a pessoa veio (anúncio, Instagram, Google...), para o Painel do Docpede.
+  // Fica só neste aparelho (chave docpede:origem) até ela criar o consultório. Mesma regra de
+  // src/conta/origem.ts do sistema: vale a primeira visita dos últimos 30 dias, a não ser que
+  // esta traga campanha e a guardada não.
+  (function () {
+    try {
+      var u = new URL(location.href), p = u.searchParams, o = {};
+      var pares = [["fonte", "utm_source"], ["meio", "utm_medium"], ["campanha", "utm_campaign"], ["conteudo", "utm_content"], ["termo", "utm_term"], ["plano", "plano"]];
+      pares.forEach(function (x) { var v = (p.get(x[1]) || "").trim().slice(0, 200); if (v) o[x[0]] = v; });
+      if (p.get("gclid") || p.get("gbraid") || p.get("wbraid")) o.anuncio = "google";
+      else if (p.get("fbclid")) o.anuncio = "meta";
+      else if (p.get("ttclid")) o.anuncio = "tiktok";
+      if (document.referrer) {
+        var h = new URL(document.referrer).hostname.toLowerCase();
+        if (!/(^|\.)docpede\.(com\.br|github\.io)$/.test(h)) o.site_anterior = h.slice(0, 200);
+      }
+      o.pagina = u.pathname.slice(0, 200) || "/";
+      o.primeira_visita = new Date().toISOString();
+      var g = null;
+      try { g = JSON.parse(localStorage.getItem("docpede:origem") || "null"); } catch (e) {}
+      var marca = function (x) { return !!(x && (x.fonte || x.anuncio || x.campanha)); };
+      var idade = g && g.primeira_visita ? Date.now() - Date.parse(g.primeira_visita) : Infinity;
+      var fica = !g || !(idade >= 0) || idade > 30 * 864e5 || (!marca(g) && marca(o)) || (!marca(g) && !g.site_anterior && o.site_anterior) ? o : g;
+      localStorage.setItem("docpede:origem", JSON.stringify(fica));
+    } catch (e) {}
+  })();
+</script>
 </body>
 </html>
