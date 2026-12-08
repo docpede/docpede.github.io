@@ -1134,6 +1134,9 @@
       var idade = g && g.primeira_visita ? Date.now() - Date.parse(g.primeira_visita) : Infinity;
       var fica = !g || !(idade >= 0) || idade > 30 * 864e5 || (!marca(g) && marca(o)) || (!marca(g) && !g.site_anterior && o.site_anterior) ? o : g;
       localStorage.setItem("docpede:origem", JSON.stringify(fica));
+      // cupom do link (?cupom=MAIS30): fica guardado até o primeiro acesso ou Meu plano (src/plano/cupom.ts)
+      var cupom = (p.get("cupom") || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 30);
+      if (cupom.length >= 3) localStorage.setItem("docpede:cupom", cupom);
     } catch (e) {}
   })();
 </script>

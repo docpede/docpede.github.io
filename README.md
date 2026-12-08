@@ -15,7 +15,7 @@ Página de vendas do Docpede, em https://docpede.com.br: um arquivo só (`index.
 - Nada de dado de paciente real: as telas de exemplo usam nomes inventados.
 - A página não cita nenhuma clínica: o Docpede é marca independente.
 - Ver a página no computador: abra o `index.html` no navegador.
-- O script no fim da página anota de onde a pessoa veio (marcas `utm_`, anúncio, site anterior) em `docpede:origem`, a mesma regra de `src/conta/origem.ts` do sistema. Mudou uma, muda a outra. Não manda nada a lugar nenhum: o sistema envia no primeiro acesso.
+- O script no fim da página anota de onde a pessoa veio (marcas `utm_`, anúncio, site anterior) em `docpede:origem`, a mesma regra de `src/conta/origem.ts` do sistema. Mudou uma, muda a outra. O mesmo script guarda o cupom do link (`?cupom=MAIS30`) em `docpede:cupom`, como `src/plano/cupom.ts`. Não manda nada a lugar nenhum: o sistema envia no primeiro acesso.
 
 ## O sistema (`app/`)
 
