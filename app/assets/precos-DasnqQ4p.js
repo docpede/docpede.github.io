@@ -1,0 +1,1 @@
+function e(e){let t=e.trim().replace(/^R\$\s*/i,``).replace(/\./g,``).replace(`,`,`.`);if(!t)return 0;let n=Number(t);return!Number.isFinite(n)||n<0?null:Math.round(n*100)/100}function t(t){let n=e(t);return n===null?`Escreva só o valor, como 50 ou 49,90.`:n!==0&&(n<5||n>5e3)?`Use de R$ 5 a R$ 5.000 (ou 0 para não cobrar).`:null}export{e as n,t};
