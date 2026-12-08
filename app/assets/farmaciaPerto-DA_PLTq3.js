@@ -1,0 +1,1 @@
+var e=`https://www.google.com/maps/search/?api=1&query=Farm%C3%A1cia%20Popular`;export{e as t};
