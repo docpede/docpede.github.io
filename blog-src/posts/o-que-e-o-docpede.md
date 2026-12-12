@@ -25,7 +25,8 @@ O Docpede é um sistema para médicos e secretárias. Ele resolve um problema co
 ## O que mais vem junto
 
 - **Anamnese:** o médico monta as perguntas uma vez, o paciente responde pelo celular antes da consulta e as respostas entram na ficha. Só o médico lê.
-- **Agenda:** o paciente se cadastra e escolhe um horário livre pelo link do consultório.
+- **Calendário de acompanhamento:** cada receita emitida abre um prazo (30, 60, 90 ou 180 dias), e a equipe vê quem está acabando, quem não renovou e quem foi convidado para consulta.
+- **Agenda de consultas:** o paciente se cadastra e escolhe um horário livre pelo link do consultório.
 - **Evolução:** com o consentimento do paciente, a consulta é gravada e transcrita no celular do médico, e vira a base do registro.
 - **Renovação com regras:** validade da consulta, limite de renovações e selo de medicamento controlado.
 - **Sua marca:** no plano Personalizado, o paciente vê o logo, a cor e a foto do consultório.

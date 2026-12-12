@@ -50,6 +50,6 @@ Prefira teste grátis, preço claro e cancelamento sem multa. Se possível, test
 
 ## Onde o Docpede entra
 
-O Docpede é feito para quem quer tirar os pedidos dos pacientes do WhatsApp e ter um quadro único, com agenda que o paciente preenche, anamnese, evolução da consulta, ficha do paciente e a sua marca. O teste dura 14 dias, sem cartão e sem fidelidade. Liste o que é indispensável para você e confira no teste se ele atende.
+O Docpede é feito para quem quer tirar os pedidos dos pacientes do WhatsApp e ter um quadro único, com calendário de acompanhamento que mostra quem precisa voltar, agenda que o paciente preenche, anamnese, evolução da consulta, ficha do paciente e a sua marca. O teste dura 14 dias, sem cartão e sem fidelidade. Liste o que é indispensável para você e confira no teste se ele atende.
 
 [Veja os planos](/#planos) ou [teste 14 dias grátis](/app/criar-conta).
