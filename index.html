@@ -429,6 +429,9 @@
     }
     @media print { .chat, .chat-bt { display: none !important; } }
 
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .chips li { padding: 9px 15px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); font-weight: 600; font-size: 14.5px; }
+
     /* Integrações e especialidades */
     .fontes { display: grid; gap: 12px; }
     .fonte { background: #fff; border: 1px solid var(--linha); border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: center; box-shadow: var(--sombra); transition: transform .25s; }
@@ -657,13 +660,13 @@
           <h1>Os pedidos dos seus pacientes, <span class="linha2 grad">fora do seu <span class="peca" aria-hidden="true"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#BFEBD6"/></svg></span> WhatsApp.</span></h1>
         </div>
         <div class="dir">
-          <p class="sub">Receita, atestado, laudo e pedido de exame chegam pelo celular do paciente, organizados num quadro só seu. Você decide cada pedido e o paciente recebe o documento com segurança, com a sua marca. E agora ele também se cadastra e marca a consulta sozinho.</p>
+          <p class="sub">Receita, atestado, laudo e exame chegam pelo celular do paciente e caem num quadro só seu. Você decide, ele recebe o documento.</p>
           <div class="acoes" id="acoes-abertura">
             <a class="btn" href="/app/criar-conta">Testar 14 dias grátis</a>
             <a class="btn claro" href="#planos">Ver planos</a>
           </div>
-          <p class="nota">14 dias grátis, sem cartão. Depois, a partir de R$ 97 por mês. Sem fidelidade.</p>
-          <p class="conversar">Prefere ver antes de testar? <a href="#como-funciona">Veja como funciona</a> ou <a href="https://ig.me/m/doc.pede" rel="noopener">chame o Docpede no Instagram</a>.</p>
+          <p class="nota">14 dias grátis, sem cartão e sem fidelidade.</p>
+          <p class="conversar"><a href="#como-funciona">Veja como funciona</a> ou <a href="https://ig.me/m/doc.pede" rel="noopener">chame no Instagram</a>.</p>
         </div>
       </div>
     </div>
@@ -689,7 +692,6 @@
               <ul>
                 <li>Pedidos da mesma pessoa ficam juntos</li>
                 <li>Se ela foi atendida há poucos dias, o quadro avisa</li>
-                <li>Precisa ver o paciente? Um toque em "precisa de consulta"</li>
               </ul>
               <a href="#como-funciona">Ver o passo a passo</a>
             </div>
@@ -702,7 +704,6 @@
               <ul>
                 <li>Cadastro completo pelo link, e o CEP preenche a rua sozinho</li>
                 <li>Ele marca só nos horários livres, com a antecedência que você define</li>
-                <li>Férias, feriado ou congresso somem do link com um toque</li>
               </ul>
               <a href="#agenda">Conhecer a agenda</a>
             </div>
@@ -718,7 +719,6 @@
               <ul>
                 <li>Você monta as perguntas uma vez e manda o link</li>
                 <li>Modelos prontos de Psiquiatria, Clínica geral, Psicologia e Endocrinologia</li>
-                <li>Sigilo: só o médico lê as respostas</li>
               </ul>
               <a href="#anamnese">Ver a anamnese</a>
             </div>
@@ -731,7 +731,6 @@
               <ul>
                 <li>Com o sim do paciente, toque em gravar</li>
                 <li>A conversa aparece em balões, com quem falou cada frase</li>
-                <li>A transcrição é feita no seu celular: o som não sai do aparelho</li>
               </ul>
               <a href="#evolucao">Ver a evolução</a>
             </div>
@@ -744,7 +743,6 @@
               <ul>
                 <li>Seu logo, sua foto e sua cor em todas as telas</li>
                 <li>Botões do seu jeito, na ordem e com o nome que você quiser</li>
-                <li>Link na bio para o Instagram, com relatório de visitas</li>
               </ul>
               <a href="#sua-marca">Ver a sua marca</a>
             </div>
@@ -790,22 +788,22 @@
         <article class="papel">
           <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="20" y="92" width="160" height="92"/><use href="#cubo" x="20" y="62" width="160" height="92"/><use href="#cubo-v" x="20" y="32" width="160" height="92"/></svg></div>
           <h3>Médico</h3>
-          <p>Você decide cada pedido. Prescrever, concluir como emitido e ler a anamnese ficam só com você.</p>
+          <p>Você decide cada pedido. Só você prescreve e lê a anamnese.</p>
         </article>
         <article class="papel">
           <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="0" y="70" width="100" height="57"/><use href="#cubo" x="100" y="70" width="100" height="57"/><use href="#cubo-v" x="50" y="40" width="100" height="57"/><use href="#cubo" x="50" y="100" width="100" height="57"/></svg></div>
           <h3>Secretária</h3>
-          <p>Organiza os pedidos e conversa com o paciente, sem pagar à parte. A decisão fica com o médico.</p>
+          <p>Organiza os pedidos e fala com o paciente, sem custo extra.</p>
         </article>
         <article class="papel">
           <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><rect x="30" y="30" width="86" height="140" rx="14" fill="#fff" stroke="#C5D1CB" stroke-width="2"/><rect x="50" y="22" width="86" height="140" rx="14" fill="#fff" stroke="#C5D1CB" stroke-width="2"/><rect x="70" y="14" width="86" height="140" rx="14" fill="#0BA360"/><rect x="86" y="40" width="40" height="8" rx="4" fill="rgba(255,255,255,.9)"/><rect x="86" y="58" width="54" height="6" rx="3" fill="rgba(255,255,255,.5)"/><rect x="86" y="72" width="46" height="6" rx="3" fill="rgba(255,255,255,.5)"/><rect x="86" y="118" width="54" height="22" rx="8" fill="#fff"/></svg></div>
           <h3>Paciente</h3>
-          <p>Pede pelo seu link, sem instalar nada. Se cadastra, marca a consulta e abre o documento com CPF e data de nascimento.</p>
+          <p>Pede pelo seu link, sem instalar nada.</p>
         </article>
         <article class="papel">
           <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="20" y="82" width="160" height="92"/><use href="#cubo-v" x="20" y="48" width="160" height="92"/><circle cx="52" cy="30" r="9" fill="#0BA360"/><circle cx="82" cy="22" r="9" fill="#F2B544"/><circle cx="112" cy="22" r="9" fill="#2A4A9B"/><circle cx="142" cy="30" r="9" fill="#E04E8B"/></svg></div>
           <h3>Sua marca</h3>
-          <p>Logo, foto, cor, capa e botões do seu jeito, e uma página para o Instagram só sua.</p>
+          <p>Logo, cor e botões do seu jeito.</p>
         </article>
       </div>
     </div>
@@ -818,9 +816,9 @@
           <p class="leia-mais"><a href="/blog/como-organizar-pedidos-de-receita-no-consultorio/">Guia: como organizar os pedidos sem depender do WhatsApp</a></p></div>
       </div>
       <div class="passos">
-        <div class="passo" data-r><h3>O paciente pede pelo seu link</h3><p>Escolhe o que precisa, conta o motivo e manda foto da receita antiga ou do exame. Sem instalar nada.</p></div>
-        <div class="passo" data-r style="--d:.08s"><h3>Você vê tudo num quadro</h3><p>Pedidos da mesma pessoa ficam juntos. Se ela foi atendida há poucos dias, o quadro avisa. Precisa ver o paciente? Um toque em "precisa de consulta".</p></div>
-        <div class="passo" data-r style="--d:.16s"><h3>Você decide e entrega</h3><p>Você prescreve pelo Memed ali mesmo, no próprio pedido, ou anexa um documento que já emitiu. O paciente recebe um aviso no celular e abre o documento com o CPF e a data de nascimento, sem código nenhum para esperar.</p></div>
+        <div class="passo" data-r><h3>O paciente pede pelo seu link</h3><p>Escolhe o que precisa, sem instalar nada.</p></div>
+        <div class="passo" data-r style="--d:.08s"><h3>Você vê tudo num quadro</h3><p>Pedidos juntos por paciente, com aviso do que merece atenção.</p></div>
+        <div class="passo" data-r style="--d:.16s"><h3>Você decide e entrega</h3><p>Prescreva pelo Memed ou anexe o documento. O paciente é avisado no celular.</p></div>
       </div>
       <figure class="video-moldura" style="margin-bottom:0" data-r>
         <div class="tela-video">
@@ -845,41 +843,30 @@
         <article class="cartao verde c3" data-r>
           <div class="arte" aria-hidden="true"><span class="selo vermelho">Consulta vencida</span><span class="selo ambar">Limite de renovações</span><span class="selo verdao">Pode renovar</span></div>
           <h3 class="tit-novo">Renovação com as suas regras <span class="selo novo">Novo</span></h3>
-          <p>Você diz quantos meses a consulta vale e quantas receitas saem sem ver o paciente. O quadro marca "Consulta vencida" e "Limite de renovações" antes de você decidir.</p>
+          <p>Você define a validade da consulta e o limite de renovações. O quadro avisa antes de você decidir.</p>
         </article>
         <article class="cartao c3" data-r style="--d:.06s">
           <div class="arte" aria-hidden="true"><span class="selo escuro">Controlado</span><span class="selo ambar">Retém receita</span><span class="selo">Antibiótico</span></div>
           <h3 class="tit-novo">Selo de controlado <span class="selo novo">Novo</span></h3>
-          <p>Clonazepam, sertralina, antibiótico: o pedido ganha o selo "Controlado" ou "Retém receita", pelo princípio ativo da lista da Anvisa, até quando o paciente escreve o nome comercial.</p>
+          <p>Controlados e antibióticos aparecem sinalizados no pedido.</p>
         </article>
         <article class="cartao c2" data-r>
           <div class="arte" aria-hidden="true"><div class="linha-fake"><span>Preço máximo (Anvisa)</span><span class="barra-fake b3" style="width:40px"></span></div><div class="linha-fake"><span>Genérico mais barato</span><span class="barra-fake b3" style="width:40px"></span></div><div class="linha-fake"><span>Gasto por mês</span><span class="barra-fake b3" style="width:40px"></span></div></div>
           <h3 class="tit-novo">Quanto o remédio custa <span class="selo novo">Novo</span></h3>
-          <p>Ao pedir a receita, o paciente vê o preço máximo permitido pela Anvisa no estado dele, o genérico mais barato e quanto vai gastar por mês. Se a farmácia cobrar acima, ele sabe que pode reclamar.</p>
+          <p>O paciente vê o preço máximo, o genérico mais barato e o gasto por mês.</p>
         </article>
         <article class="cartao c2" data-r style="--d:.06s">
           <div class="arte" aria-hidden="true"><span class="selo verdao">Grátis na Farmácia Popular</span><span class="selo">Dose indicada</span></div>
           <h3 class="tit-novo">Grátis na Farmácia Popular <span class="selo novo">Novo</span></h3>
-          <p>O pedido avisa quando o remédio sai de graça pelo programa e em qual dose. Se servir para o paciente, você prescreve a dose gratuita e ele não deixa de tratar por causa do preço.</p>
+          <p>O pedido avisa quando o remédio sai de graça.</p>
         </article>
         <article class="cartao c2" data-r style="--d:.12s">
           <div class="arte" aria-hidden="true"><span class="selo">Melhorou</span><span class="selo ambar">Igual</span><span class="selo vermelho">Piorou</span></div>
           <h3 class="tit-novo">Triagem de um toque <span class="selo novo">Novo</span></h3>
-          <p>Perguntas rápidas no pedido de renovação ("melhorou, igual ou piorou?"). Você marca as respostas que pedem atenção e o pedido já chega sinalizado.</p>
+          <p>Melhorou, igual ou piorou? O pedido já chega sinalizado.</p>
         </article>
       </div>
-      <ul class="tudo-mais" data-r>
-        <li><svg aria-hidden="true"><use href="#i-pill"/></svg><span>Prescrição pelo Memed<small>A receita digital sai de dentro do pedido, com o seu CRM e o seu local de atendimento.</small></span></li>
-        <li><svg aria-hidden="true"><use href="#i-user"/></svg><span>Ficha do paciente<small>Linha do tempo de pedidos, documentos, anamneses e anotações, com alergias à vista.</small></span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pronto para a farmácia <span class="selo novo">Novo</span><small>Como usar na farmácia e o validador oficial do governo (ITI).</small></span></li>
-        <li><svg aria-hidden="true"><use href="#i-inbox"/></svg><span>Resumo do mês <span class="selo novo">Novo</span><small>Pedidos resolvidos e a estimativa do tempo de WhatsApp que você deixou de gastar.</small></span></li>
-        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Respostas prontas<small>As mensagens de todo dia, salvas uma vez e usadas com um toque.</small></span></li>
-        <li><svg aria-hidden="true"><use href="#i-db"/></svg><span>Consulta à CID-10<small>Tabela oficial do DATASUS, com o lembrete do CFM sobre o CID no atestado.</small></span></li>
-        <li><svg aria-hidden="true"><use href="#i-bell"/></svg><span>Avisos no celular<small>Você sabe quando chega pedido novo. O paciente, quando o dele anda.</small></span></li>
-        <li><svg aria-hidden="true"><use href="#i-user"/></svg><span>Secretária no lugar certo<small>Organiza e fala com o paciente. Prescrever, concluir e ler a anamnese ficam só com você.</small></span></li>
-        <li><svg aria-hidden="true"><use href="#i-cal"/></svg><span>Prazo que você define<small>Dias úteis por tipo de pedido, contando feriados. O quadro avisa o que atrasa.</small></span></li>
-        <li><svg aria-hidden="true"><use href="#i-down"/></svg><span>Seus dados são seus<small>Exporte pacientes, pedidos e documentos quando quiser.</small></span></li>
-      </ul>
+      <ul class="chips" data-r><li>Prescrição pelo Memed</li><li>Ficha do paciente</li><li>Respostas prontas</li><li>CID-10</li><li>Resumo do mês</li><li>Avisos no celular</li><li>Prazos por tipo de pedido</li><li>Exportação dos dados</li></ul>
     </div>
   </section>
 
@@ -887,14 +874,8 @@
     <div class="w centro">
       <div class="topo-sr">
         <p class="rotulo" data-r>Sem risco para começar</p>
-        <h2 id="num-titulo" data-r>Teste por 14 dias. Se não servir, você sai levando os seus dados.</h2>
-        <p class="lead" data-r style="margin-top:16px">Sem cartão para testar, sem fidelidade e com tudo exportável. Você só decide depois de ver o Docpede funcionando com os seus pacientes.</p>
+        <h2 id="num-titulo" data-r>Teste 14 dias. Sem cartão, sem fidelidade.</h2>
       </div>
-      <ol class="jornada">
-        <li data-r><span class="dia">Hoje</span><h3>Crie a conta</h3><p>Sem cartão de crédito. Você já entra com o consultório pronto para configurar.</p></li>
-        <li data-r style="--d:.08s"><span class="dia">Nos primeiros dias</span><h3>Configure e mande o seu link</h3><p>Defina os tipos de pedido, os prazos e as suas regras de renovação, e envie o link para os pacientes.</p></li>
-        <li data-r style="--d:.16s"><span class="dia">No 14º dia</span><h3>Escolha um plano ou saia</h3><p>Sem fidelidade. Quem sai exporta pacientes, pedidos e documentos quando quiser.</p></li>
-      </ol>
       <div class="numeros" data-r>
         <div class="numero"><b data-conta="14">14</b><span>dias de teste grátis, sem cartão</span></div>
         <div class="numero"><b>R$ <span data-conta="97">97</span></b><span>por mês no plano Essencial</span></div>
@@ -920,13 +901,11 @@
         <div class="texto" data-r>
           <p class="rotulo">Anamnese · nos dois planos</p>
           <h2>O paciente chega à consulta com a história já contada.</h2>
-          <p class="lead" style="margin-top:14px">Você monta as perguntas uma vez e manda o link junto com a confirmação da consulta. O paciente responde pelo celular, com calma, e as respostas caem na ficha dele antes de ele entrar no consultório.</p>
+          <p class="lead" style="margin-top:14px">Você monta as perguntas, o paciente responde antes da consulta e as respostas caem na ficha.</p>
           <ul class="checks">
-            <li>Modelos prontos de Psiquiatria, Clínica geral, Psicologia e Endocrinologia, ou do zero</li>
-            <li>Do seu jeito: texto livre, sim ou não, múltipla escolha, ordem e o que é obrigatório</li>
-            <li>Um link para todos os pacientes, até quem nunca fez pedido, ou um link só de uma pessoa</li>
-            <li>Direto na ficha: as respostas entram na linha do tempo do paciente e na ficha exportada</li>
-            <li>Sigilo: só o médico lê. A secretária não vê as respostas</li>
+            <li>Modelos prontos de Psiquiatria, Clínica geral, Psicologia e Endocrinologia</li>
+            <li>Um link para todos os pacientes ou só para uma pessoa</li>
+            <li>Sigilo: só o médico lê as respostas</li>
           </ul>
         </div>
         <div class="palco" data-r><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/anamnese.webp" width="480" height="1039" alt="A anamnese no celular do paciente" loading="lazy"></div></div>
@@ -936,14 +915,11 @@
         <div class="texto" data-r>
           <p class="rotulo">Agenda · nova · nos dois planos</p>
           <h2>A agenda que o paciente preenche sozinho.</h2>
-          <p class="lead" style="margin-top:14px">Você manda um link pelo WhatsApp. O paciente faz o cadastro completo, responde a anamnese e escolhe um horário livre. Você abre a agenda e a consulta já está lá, com tudo o que precisa.</p>
+          <p class="lead" style="margin-top:14px">O paciente faz o cadastro, responde a anamnese e escolhe um horário livre. A consulta já aparece na sua agenda.</p>
           <ul class="checks">
-            <li>Cadastro completo pelo link: nome, CPF, nascimento, WhatsApp e endereço (o CEP preenche a rua sozinho)</li>
-            <li>O paciente marca sozinho só nos horários livres, com a antecedência que você define, e troca até 24 horas antes</li>
-            <li>Semana no computador, dia no celular: confirmar, remarcar, cancelar, atendida ou faltou, com um toque</li>
-            <li>Fechar um dia com um toque: férias, feriado ou congresso somem do link na hora</li>
-            <li>Nada se perde: se a pessoa já tem ficha, os dados novos não apagam os antigos. O que vier diferente ganha o selo Conferir</li>
-            <li>Encaixe que não ocupa o horário, primeira consulta e retorno separados</li>
+            <li>Só horários livres, com a antecedência que você define</li>
+            <li>Férias e feriados somem do link com um toque</li>
+            <li>Se a pessoa já tem ficha, nada é sobrescrito</li>
           </ul>
         </div>
         <div class="palco dupla" data-r><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/agenda-paciente.webp" width="480" height="1039" alt="O paciente escolhe o horário pelo seu link" loading="lazy"></div><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-pedido.webp" width="480" height="1039" alt="Acompanhar o pedido pelo celular" loading="lazy"></div></div>
@@ -957,14 +933,11 @@
         <div class="texto" data-r>
           <p class="rotulo">Evolução · nova · nos dois planos</p>
           <h2>Você conversa com o paciente. A evolução se escreve sozinha.</h2>
-          <p class="lead" style="margin-top:14px">Com o sim do paciente, toque em gravar e esqueça o celular na mesa. A consulta vira uma conversa em balões, com quem falou cada frase, e você monta o SOAP com um toque em cada fala. Sem digitar com o paciente na sua frente.</p>
+          <p class="lead" style="margin-top:14px">Toque em gravar, com o sim do paciente. A consulta vira balões de conversa e você monta o SOAP.</p>
           <ul class="checks">
-            <li>Reconhece quem fala pela voz: você, o paciente e o acompanhante, cada um no seu balão. Quando não tem certeza, o balão pede para você conferir</li>
-            <li>A transcrição é feita no seu celular: o som da consulta não sai do aparelho para nenhuma outra empresa</li>
-            <li>Aprende as suas palavras: corrigiu "escitalopram" uma vez, ele acerta dali em diante</li>
-            <li>Nada se perde: fechou a página, acabou a bateria ou entrou uma ligação, a consulta volta inteira de onde parou</li>
-            <li>Ouça de novo: a gravação fica na ficha, só para você, e cada balão toca o trecho daquela fala</li>
-            <li>Sem custo por minuto: a transcrição vem incluída no plano, sem limite de consultas</li>
+            <li>Reconhece quem fala: médico, paciente e acompanhante</li>
+            <li>A transcrição é feita no seu aparelho: o som não sai dele</li>
+            <li>Sem custo por minuto, incluso no plano</li>
           </ul>
         </div>
         <div class="palco" data-r><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/evolucao.webp" width="480" height="1039" alt="A consulta em balões, enquanto você atende. A paciente da imagem é de exemplo" loading="lazy"></div></div>
@@ -976,25 +949,7 @@
     <div class="w">
       <div class="cabeca" data-r>
         <div><p class="rotulo">Sua marca · plano Personalizado</p><h2>O paciente vê o seu consultório, não o nosso.</h2></div>
-        <p class="lead">Você monta a tela do paciente do seu jeito, sozinho, e vê o resultado na hora. O paciente ainda pode pôr o ícone do seu consultório na tela do celular, como um app.</p>
-      </div>
-      <div class="dois">
-        <article class="cartao" data-r>
-          <h3>Tela do paciente</h3>
-          <ul class="checks">
-            <li>Seu logo, sua foto e sua cor em todas as telas</li>
-            <li>O alto da tela: brilho pérola, a sua cor, uma foto de capa ou simples</li>
-            <li>Os botões: em lista ou em quadrados, na ordem e com o nome que você quiser</li>
-            <li>Seu CRM e RQE embaixo do nome, como pede o CFM</li>
-          </ul>
-        </article>
-        <article class="cartao" data-r style="--d:.08s">
-          <h3>Link na bio para o Instagram</h3>
-          <ul class="checks">
-            <li>Uma página só sua, separada dos pedidos: botão de agendar, até 8 links, sobre você, horários, convênios e endereço com mapa</li>
-            <li>Relatório: quantas visitas a página teve e quantos toques em cada link</li>
-          </ul>
-        </article>
+        <p class="lead">Logo, foto, cor, capa e botões do seu jeito, e uma página de link na bio para o Instagram.</p>
       </div>
       <div class="palco dupla" style="margin-top:14px" data-r><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-cor.webp" width="480" height="1039" alt="Sua cor, em quadrados" loading="lazy"></div><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-simples.webp" width="480" height="1039" alt="Simples, nome próprio" loading="lazy"></div></div>
     </div>
@@ -1004,15 +959,10 @@
     <div class="w">
       <div class="cabeca" data-r>
         <div><p class="rotulo">Receba pelo app <span class="selo novo" style="margin-left:6px">Novo</span></p><h2>Cobre pelo trabalho que hoje sai de graça.</h2></div>
-        <p class="lead">Muita coisa é feita entre uma consulta e outra e nunca é cobrada. No Docpede, você define o preço de cada tipo de pedido, o paciente paga por Pix ou cartão pela tela do pedido e o dinheiro cai na sua conta. Sem precisar cobrar ninguém.</p>
+        <p class="lead">Defina o preço de cada tipo de pedido. O paciente paga por Pix ou cartão e o dinheiro cai na sua conta.</p>
       </div>
-      <ul class="bento" style="grid-auto-rows:auto">
-        <li class="cartao c3" data-r><h3>Renovação de receita</h3><p>Para quem já é seu paciente, sempre com a sua avaliação.</p></li>
-        <li class="cartao c3" data-r style="--d:.05s"><h3>Laudos e relatórios</h3><p>Para INSS, perícia, escola, trabalho, concurso ou CNH.</p></li>
-        <li class="cartao c3" data-r><h3>Atestados</h3><p>Para trabalho, escola ou academia, sem ocupar um horário da agenda.</p></li>
-        <li class="cartao c3" data-r style="--d:.05s"><h3>Pedido de exames</h3><p>Exames de rotina e de acompanhamento, sem ocupar um horário da agenda.</p></li>
-      </ul>
-      <p class="nota-cobrar">Você escolhe o que cobrar, quanto e de quem: paciente de convênio ou caso especial pode ficar sem cobrança. Taxa da plataforma de 5% por pagamento, sem mensalidade a mais. A cobrança é pelo seu atendimento, e cada pedido continua passando pela sua avaliação, como pede o CFM.</p>
+      <ul class="chips" data-r><li>Renovação de receita</li><li>Laudos e relatórios</li><li>Atestados</li><li>Pedido de exames</li></ul>
+      <p class="nota-cobrar">Taxa de 5% por pagamento, sem mensalidade a mais. Cada pedido continua passando pela sua avaliação.</p>
     </div>
   </section>
 
@@ -1021,7 +971,6 @@
       <div class="escudo" aria-hidden="true"><svg><use href="#i-check"/></svg></div>
       <p class="rotulo" data-r>Segurança e sigilo</p>
       <h2 id="seg-titulo" data-r>Feito para dado de saúde desde o primeiro dia.</h2>
-      <p class="lead" data-r style="margin-top:14px">Cada pedido, cada documento e cada aviso nasce protegido. Veja como isso aparece na prática, para você e para o paciente.</p>
       <p class="leia-mais" data-r><a href="/blog/lgpd-no-consultorio-dados-de-saude/">Guia: LGPD e dados de saúde no consultório</a></p>
 
       <div class="seg-grade">
@@ -1029,7 +978,7 @@
           <div class="tx">
             <div class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
             <h3>Documento só para quem é dele</h3>
-            <p>Abre só com protocolo, CPF e data de nascimento, conferidos no servidor. Errou 5 vezes, o pedido trava. O link do arquivo vale poucos minutos.</p>
+            <p>Abre só com protocolo, CPF e data de nascimento. Errou 5 vezes, trava.</p>
           </div>
           <div class="demo" aria-hidden="true">
             <div class="acesso">
@@ -1043,8 +992,8 @@
 
         <article class="sc b" data-r style="--d:.06s">
           <div class="ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></div>
-          <h3>Aviso discreto, também com a tela bloqueada</h3>
-          <p>O aviso diz só o necessário. Nada de remédio, especialidade ou nome do médico.</p>
+          <h3>Aviso discreto</h3>
+          <p>Nada de remédio ou nome do médico.</p>
           <div class="demo" aria-hidden="true">
             <div class="notif"><span class="app"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/></svg></span><div><div class="l1"><b>Docpede</b><span>agora</span></div><p>Seu pedido foi atualizado</p></div></div>
           </div>
@@ -1053,48 +1002,33 @@
         <article class="sc c" data-r>
           <div class="ic"><svg aria-hidden="true"><use href="#i-build"/></svg></div>
           <h3>Cada consultório só vê o seu</h3>
-          <p>Os pedidos dos seus pacientes ficam separados dos de qualquer outro médico.</p>
+          <p>Pedidos separados dos de qualquer outro médico.</p>
         </article>
         <article class="sc d" data-r style="--d:.06s">
           <div class="ic"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
           <h3>Você decide sempre</h3>
-          <p>O Docpede não substitui a consulta. Cada pedido passa pelo seu olhar.</p>
+          <p>Cada pedido passa pelo seu olhar.</p>
         </article>
         <article class="sc e" data-r style="--d:.12s">
           <div class="ic"><svg aria-hidden="true"><use href="#i-user"/></svg></div>
-          <h3>Cadastro que não vaza nada</h3>
-          <p>Quem abre o link de cadastro nunca vê o que já está guardado. Dado que não bate com a ficha não apaga nada: fica para a equipe conferir.</p>
+          <h3>Cadastro que não vaza</h3>
+          <p>Quem abre o link nunca vê o que já está guardado.</p>
         </article>
         <article class="sc f" data-r>
           <div class="ic"><svg aria-hidden="true"><use href="#i-mic"/></svg></div>
           <h3>Gravação que fica com você</h3>
-          <p>A transcrição é feita no seu aparelho. A gravação só é guardada na ficha, em pasta privada que só você abre.</p>
+          <p>Transcrição no seu aparelho. Gravação em pasta privada.</p>
         </article>
         <article class="sc g" data-r style="--d:.06s">
           <div class="ic"><svg aria-hidden="true"><use href="#i-down"/></svg></div>
           <h3>Seus dados são seus</h3>
-          <p>Exporte tudo quando quiser: pacientes, pedidos e documentos.</p>
+          <p>Exporte tudo quando quiser.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="fontes">
-    <div class="w">
-      <div class="cabeca" data-r>
-        <div><p class="rotulo">De onde vêm as informações</p><h2>Tabelas oficiais, dentro do seu pedido.</h2></div>
-        <p class="lead">O Docpede usa as fontes que o consultório já conhece, para você não precisar abrir outra aba.</p>
-      </div>
-      <div class="fontes">
-        <div class="fonte" data-r><span class="ic"><svg aria-hidden="true"><use href="#i-pill"/></svg></span><div><b>Memed</b><span class="d">Prescrição digital dentro do pedido.</span></div></div>
-        <div class="fonte" data-r style="--d:.05s"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span><div><b>Pix e cartão</b><span class="d">O paciente paga pela tela do pedido.</span></div></div>
-        <div class="fonte" data-r style="--d:.1s"><span class="ic"><svg aria-hidden="true"><use href="#i-db"/></svg></span><div><b>CMED (Anvisa)</b><span class="d">Preço máximo do remédio, atualizado todo mês.</span></div></div>
-        <div class="fonte" data-r><span class="ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><div><b>CID-10 (DATASUS)</b><span class="d">Por código ou por nome, para copiar no laudo.</span></div></div>
-        <div class="fonte" data-r style="--d:.05s"><span class="ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Validador do ITI</b><span class="d">O paciente confere o documento no validador oficial.</span></div></div>
-        <div class="fonte" data-r style="--d:.1s"><span class="ic"><svg aria-hidden="true"><use href="#i-inbox"/></svg></span><div><b>Farmácia Popular</b><span class="d">Avisa quando o remédio sai de graça e em qual dose.</span></div></div>
-      </div>
-    </div>
-  </section>
+  
 
   <section class="esp" aria-labelledby="esp-titulo" style="padding-bottom:56px">
     <p class="rotulo" id="esp-titulo" style="text-align:center">Para quem renova receita todo mês</p>
@@ -1108,7 +1042,7 @@
     <div class="w">
       <div class="cabeca" data-r>
         <div><p class="rotulo">Planos</p><h2>Simples, sem surpresa.</h2></div>
-        <p class="lead">Teste grátis por 14 dias, sem cartão. Preço por consultório: a secretária não paga à parte. No anual, você paga 10 meses e usa 12.</p>
+        <p class="lead"> 14 dias grátis, sem cartão. Preço por consultório. No anual, 2 meses grátis.</p>
       </div>
       <div class="periodo" role="group" aria-label="Forma de pagamento">
         <button type="button" data-periodo="mensal" aria-pressed="true">Mensal</button>
@@ -1149,7 +1083,7 @@
           <a class="testar" href="/app/criar-conta">ou testar 14 dias grátis</a>
         </div>
       </div>
-      <p class="nos-dois"><strong>Nos dois planos:</strong> app do paciente, quadro de pedidos, agenda com marcação pelo paciente, ficha do paciente, evolução com a consulta gravada e transcrita, anamnese, preço dos remédios e Farmácia Popular, regras de renovação, consulta à CID-10, respostas prontas, avisos no celular e exportação de todos os seus dados. Sem taxa de implantação.</p>
+      <p class="nos-dois"><strong>Nos dois planos:</strong> quadro, agenda, anamnese, evolução, avisos e exportação dos seus dados. Sem taxa de implantação.</p>
       <p class="nos-dois"><span class="selo novo">Novo</span> <a href="#cobrar">Cobre pelos pedidos direto pelo app</a>, com taxa de 5% por pagamento.</p>
     </div>
   </section>
@@ -1179,7 +1113,7 @@
       <div class="cartao-fecho" data-r>
         <span class="peca" aria-hidden="true"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#BFEBD6"/></svg></span>
         <h2 id="fecho-titulo">Tire os pedidos do seu WhatsApp ainda esta semana.</h2>
-        <p class="lead">Crie a conta, coloque o seu logo e mande o seu link para os pacientes. 14 dias grátis, sem cartão.</p>
+        <p class="lead"> 14 dias grátis, sem cartão.</p>
         <div class="acoes">
           <a class="btn" href="/app/criar-conta">Testar 14 dias grátis</a>
           <a class="btn claro" href="/app/entrar">Já tenho conta · Entrar</a>
