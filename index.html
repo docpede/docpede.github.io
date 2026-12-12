@@ -353,13 +353,12 @@
     .sem-risco .btn.claro:hover { background: rgba(255,255,255,.12); }
 
     /* Segurança e sigilo */
-    .escudo { position: relative; width: 112px; height: 112px; margin: 6px auto 26px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #2BD189, #06512F 72%); box-shadow: 0 0 0 10px rgba(11,163,96,.14), 0 0 60px rgba(62,227,154,.5); }
-    .escudo::before, .escudo::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(62,227,154,.5); animation: onda 3.6s ease-out infinite; }
-    .escudo::after { animation-delay: 1.8s; }
-    @keyframes onda { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
-    .escudo svg { width: 48px; height: 48px; color: #fff; }
     .seguranca .lead { color: rgba(255,255,255,.78); margin-inline: auto; }
     .seguranca .rotulo, .seguranca .leia-mais a { color: #7CF0B8; }
+    .cadeado { position: relative; width: 150px; margin: 0 auto 14px; }
+    .cadeado::before { content: ""; position: absolute; inset: 8% -30% -4%; background: radial-gradient(closest-side, rgba(62,227,154,.42), transparent 72%); filter: blur(12px); }
+    .cadeado img { position: relative; width: 100%; height: auto; mix-blend-mode: screen; filter: hue-rotate(-32deg) saturate(.9); animation: flutua-c 6s ease-in-out infinite; }
+    @keyframes flutua-c { 50% { transform: translateY(-6px); } }
     .seg-grade { display: grid; gap: 14px; margin-top: 44px; text-align: left; }
     .sc { position: relative; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(165deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border-radius: 22px; padding: 24px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
     .sc h3 { font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
@@ -518,8 +517,9 @@
     footer li a { display: inline-block; padding: 6px 0; text-decoration: none; }
     footer li a:hover, footer .marca a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
     footer .fim { padding: 22px 0; color: rgba(255,255,255,.62); }
-    .gigante { display: block; text-align: center; font-weight: 800; font-size: clamp(84px, 24vw, 340px); line-height: .82; letter-spacing: -.06em; margin: 0 0 -.1em; user-select: none;
-      background: radial-gradient(rgba(4,17,12,.5) 1px, transparent 1.7px) 0 0 / 6px 6px, linear-gradient(180deg, #3EE39A 0%, #0BA360 45%, #04301D 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .gigante { display: flex; align-items: center; justify-content: center; gap: .05em; font-weight: 800; font-size: clamp(60px, 18vw, 270px); line-height: .82; letter-spacing: -.06em; margin: 0 0 -.1em; user-select: none; }
+    .gigante svg { height: .74em; width: auto; flex: none; margin-top: .02em; }
+    .gigante span { background: radial-gradient(rgba(4,17,12,.5) 1px, transparent 1.7px) 0 0 / 6px 6px, linear-gradient(180deg, #3EE39A 0%, #0BA360 45%, #04301D 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
     /* Barra do celular */
     .barra-celular { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: rgba(248,247,244,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--linha); transform: translateY(110%); transition: transform .25s ease; }
@@ -968,7 +968,7 @@
 
     <section class="seguranca" id="seguranca" aria-labelledby="seg-titulo">
     <div class="w centro">
-      <div class="escudo" aria-hidden="true"><svg><use href="#i-check"/></svg></div>
+      <div class="cadeado" aria-hidden="true"><img src="/img/cadeado.webp" width="380" height="474" alt="" loading="lazy"></div>
       <p class="rotulo" data-r>Segurança e sigilo</p>
       <h2 id="seg-titulo" data-r>Feito para dado de saúde desde o primeiro dia.</h2>
       <p class="leia-mais" data-r><a href="/blog/lgpd-no-consultorio-dados-de-saude/">Guia: LGPD e dados de saúde no consultório</a></p>
@@ -1140,7 +1140,7 @@
     </div>
     <div class="fim">© 2026 Docpede</div>
   </div>
-  <span class="gigante" aria-hidden="true">docpede</span>
+  <div class="gigante" aria-hidden="true"><svg viewBox="3.6 4.5 37 39" focusable="false"><defs><linearGradient id="gig-g" gradientUnits="userSpaceOnUse" x1="0" y1="4.5" x2="0" y2="43.5"><stop offset="0" stop-color="#3EE39A"/><stop offset=".45" stop-color="#0BA360"/><stop offset="1" stop-color="#04301D"/></linearGradient><pattern id="gig-p" width=".9" height=".9" patternUnits="userSpaceOnUse"><circle cx=".45" cy=".45" r=".17" fill="rgba(4,17,12,.5)"/></pattern></defs><g fill="none" stroke="url(#gig-g)" stroke-width="6"><circle cx="16.5" cy="30" r="8.4"/></g><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="url(#gig-g)"/><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="url(#gig-p)" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="url(#gig-p)"/></svg><span>docpede</span></div>
 </footer>
 
 <div class="barra-celular" id="barra-celular">
