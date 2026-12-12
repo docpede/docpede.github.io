@@ -386,51 +386,13 @@
     .notif p { font-size: 14.5px; font-weight: 600; color: #0E1512; }
     .seg-nota { margin-top: 8px; font-size: 13.5px; color: rgba(255,255,255,.62); }
 
-    /* Assistente de ajuda */
-    .chat-bt { display: none; position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); align-items: center; gap: 10px; height: 56px; padding: 0 22px 0 16px; border: 0; border-radius: 999px; cursor: pointer; color: #fff; font: 700 15px/1 "Manrope", ui-sans-serif, system-ui, sans-serif; background: linear-gradient(180deg, #0C9B5C, #077A47); box-shadow: 0 16px 34px -10px rgba(7,122,71,.75), inset 0 1px 0 rgba(255,255,255,.32); transition: transform .2s ease, bottom .25s ease; }
-    .js .chat-bt { display: inline-flex; }
+    /* Botão de WhatsApp */
+    .chat-bt { display: inline-flex; text-decoration: none; position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); align-items: center; gap: 10px; height: 56px; padding: 0 22px 0 16px; border: 0; border-radius: 999px; cursor: pointer; color: #fff; font: 700 15px/1 "Manrope", ui-sans-serif, system-ui, sans-serif; background: linear-gradient(180deg, #0C9B5C, #077A47); box-shadow: 0 16px 34px -10px rgba(7,122,71,.75), inset 0 1px 0 rgba(255,255,255,.32); transition: transform .2s ease, bottom .25s ease; }
     .chat-bt:hover { transform: translateY(-2px); }
     .chat-bt svg { width: 24px; height: 24px; }
-    .chat-bt .vivo { position: absolute; top: -1px; right: -1px; width: 14px; height: 14px; border-radius: 50%; background: #3EE39A; border: 2px solid var(--fundo); }
     .chat-bt[hidden] { display: none !important; }
     body.com-barra .chat-bt { bottom: calc(82px + env(safe-area-inset-bottom)); }
-    .chat { position: fixed; z-index: 70; right: 20px; bottom: 20px; width: min(396px, calc(100vw - 24px)); height: min(640px, calc(100dvh - 40px)); display: flex; flex-direction: column; background: var(--fundo); border-radius: 26px; overflow: hidden; box-shadow: 0 50px 100px -24px rgba(4,17,12,.6), 0 0 0 1px rgba(14,21,18,.1); opacity: 0; visibility: hidden; transform: translateY(18px) scale(.97); transform-origin: bottom right; pointer-events: none; transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s linear .3s; }
-    .chat.aberto { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
-    .chat-topo { position: relative; display: flex; align-items: center; gap: 12px; padding: 16px 16px 18px; color: #fff; background: radial-gradient(90% 140% at 100% 0%, #0BA360 0%, transparent 60%), #04110C; }
-    .chat-topo::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.2) 1px, transparent 1.3px); background-size: 7px 7px; -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
-    .chat-topo > * { position: relative; }
-    .chat-topo .peca { width: 42px; height: 42px; margin: 0; animation: none; flex: none; border-radius: 26%; }
-    .chat-topo .peca svg { width: 56%; height: 56%; }
-    .chat-topo h2 { font-size: 16.5px; letter-spacing: -.01em; font-weight: 700; line-height: 1.2; }
-    .chat-topo .st { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgba(255,255,255,.78); }
-    .chat-topo .st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3EE39A; box-shadow: 0 0 8px #3EE39A; }
-    .chat-fechar { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.14); }
-    .chat-fechar:hover { background: rgba(255,255,255,.26); }
-    .chat-fechar svg { width: 18px; height: 18px; }
-    .chat-msgs { flex: 1; overflow-y: auto; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; overscroll-behavior: contain; }
-    .cm { max-width: 86%; padding: 11px 15px; border-radius: 18px; font-size: 14.5px; line-height: 1.45; animation: cm .3s ease both; }
-    @keyframes cm { from { opacity: 0; transform: translateY(8px); } }
-    .cm.bot { align-self: flex-start; background: #fff; border: 1px solid var(--linha); border-bottom-left-radius: 6px; box-shadow: var(--sombra); }
-    .cm.eu { align-self: flex-end; color: #fff; background: linear-gradient(180deg, #0C9B5C, #077A47); border-bottom-right-radius: 6px; }
-    .cm a { color: var(--verde-texto); font-weight: 700; text-underline-offset: 3px; }
-    .cm.bot strong { font-weight: 700; }
-    .cm.dig { display: inline-flex; gap: 5px; padding: 14px 16px; }
-    .cm.dig i { width: 7px; height: 7px; border-radius: 50%; background: #9AA39E; animation: dig 1s ease-in-out infinite; }
-    .cm.dig i:nth-child(2) { animation-delay: .15s; } .cm.dig i:nth-child(3) { animation-delay: .3s; }
-    @keyframes dig { 50% { transform: translateY(-4px); background: #0BA360; } }
-    .chat-sug { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 16px 12px; }
-    .chat-sug button { padding: 8px 13px; border-radius: 999px; border: 1px solid #CFE9DB; background: #fff; color: var(--verde-texto); font: 600 13.5px/1.2 "Manrope", ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
-    .chat-sug button:hover { background: var(--claro-verde); transform: translateY(-1px); }
-    .chat-form { display: flex; gap: 8px; padding: 10px 12px 8px; border-top: 1px solid var(--linha); background: #fff; }
-    .chat-form input { flex: 1; min-width: 0; height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linha); background: var(--fundo); font: 500 15px "Manrope", ui-sans-serif, system-ui, sans-serif; color: var(--tinta); }
-    .chat-form input:focus { outline: 2px solid var(--verde); outline-offset: 1px; background: #fff; }
-    .chat-form button { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; color: #fff; background: linear-gradient(180deg, #0C9B5C, #077A47); }
-    .chat-form button svg { width: 20px; height: 20px; }
-    .chat-aviso { padding: 0 16px 12px; background: #fff; font-size: 11.5px; color: var(--tinta-3); text-align: center; }
-    @media (max-width: 639px) {
-      .chat { right: 0; left: 0; bottom: 0; width: auto; height: min(88dvh, 660px); border-radius: 26px 26px 0 0; }
-    }
-    @media print { .chat, .chat-bt { display: none !important; } }
+    @media print { .chat-bt { display: none !important; } }
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
     .chips li { padding: 9px 15px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); font-weight: 600; font-size: 14.5px; }
@@ -1140,7 +1102,7 @@
       <nav aria-label="Para quem"><p class="t">Para quem</p><ul>
         <li><a href="/para-psiquiatras/">Psiquiatras</a></li><li><a href="/para-endocrinologistas/">Endocrinologistas</a></li><li><a href="/para-cardiologistas/">Cardiologistas</a></li><li><a href="/para-clinica-medica/">Clínica médica</a></li><li><a href="/para-neurologistas/">Neurologistas</a></li></ul></nav>
       <nav aria-label="Conteúdo e conta"><p class="t">Conteúdo e conta</p><ul>
-        <li><a href="/blog/">Blog</a></li><li><a href="/privacidade/">Política de Privacidade</a></li><li><a href="/app/entrar">Entrar</a></li><li><a href="/app/criar-conta">Criar conta</a></li><li><a href="#" data-abrir-chat>Falar com o assistente</a></li></ul></nav>
+        <li><a href="/blog/">Blog</a></li><li><a href="/privacidade/">Política de Privacidade</a></li><li><a href="/app/entrar">Entrar</a></li><li><a href="/app/criar-conta">Criar conta</a></li><li><a href="https://wa.me/5543988253158" rel="noopener" target="_blank">Falar no WhatsApp</a></li></ul></nav>
     </div>
     <div class="fim">© 2026 Docpede</div>
   </div>
@@ -1152,26 +1114,12 @@
   <a class="btn" href="/app/criar-conta">Testar grátis</a>
 </div>
 
-<button type="button" class="chat-bt" id="chat-bt" aria-haspopup="dialog" aria-expanded="false" aria-controls="chat">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 10h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-  Ajuda<span class="vivo" aria-hidden="true"></span>
-</button>
+<a class="chat-bt" id="chat-bt" href="https://wa.me/5543988253158?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Docpede%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener" aria-label="Falar com o Docpede no WhatsApp (abre em nova aba)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 20.8l4.3-1.1A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.6c.2-.4.5-.4.8-.4.2 0 .4.1.5.4l.6 1.3c.1.3 0 .5-.2.7l-.4.5c.7 1.3 1.6 2.1 2.9 2.7l.5-.6c.2-.2.4-.3.7-.2l1.3.6c.3.1.4.3.4.5 0 .9-.8 1.6-1.7 1.6-3 0-5.5-2.5-5.5-5.4 0-.5.2-1 .6-1.6z" fill="currentColor"/></svg>
+  WhatsApp
+</a>
 
-<div class="chat" id="chat" role="dialog" aria-labelledby="chat-titulo" aria-modal="false">
-  <div class="chat-topo">
-    <span class="peca" aria-hidden="true"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#BFEBD6"/></svg></span>
-    <div><h2 id="chat-titulo">Assistente Docpede</h2><p class="st">Respostas na hora</p></div>
-    <button type="button" class="chat-fechar" id="chat-fechar" aria-label="Fechar a ajuda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-  </div>
-  <div class="chat-msgs" id="chat-msgs" role="log" aria-live="polite" aria-label="Conversa"></div>
-  <div class="chat-sug" id="chat-sug"></div>
-  <form class="chat-form" id="chat-form" autocomplete="off">
-    <label class="sr" for="chat-in">Escreva a sua dúvida</label>
-    <input id="chat-in" type="text" placeholder="Escreva a sua dúvida" maxlength="200" enterkeyhint="send" />
-    <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 17-3-7z" fill="currentColor"/></svg></button>
-  </form>
-  <p class="chat-aviso">Respostas automáticas sobre o Docpede. Não envie dados de pacientes aqui.</p>
-</div>
+
 
 <script>
 (function () {
@@ -1348,133 +1296,6 @@
     }, { threshold: 0.4 }).observe(v);
   })();
 
-  // Assistente de ajuda: respostas automáticas a partir do que a própria página já diz.
-  // Para ensinar coisas novas ao assistente, é só acrescentar itens em BASE (k = palavras que ativam, a = resposta, s = sugestões depois).
-  (function () {
-    var bt = document.getElementById("chat-bt"), caixa = document.getElementById("chat");
-    if (!bt || !caixa) return;
-    var msgs = document.getElementById("chat-msgs"), sug = document.getElementById("chat-sug");
-    var form = document.getElementById("chat-form"), campo = document.getElementById("chat-in");
-    var IG = '<a href="https://ig.me/m/doc.pede" rel="noopener">chamar o Docpede no Instagram</a>';
-    var BASE = [
-      { id: "preco", q: "Quanto custa?", k: ["preco", "custa", "valor", "plano", "mensalidade", "quanto", "pagar", "anual", "barato", "caro"],
-        a: "<strong>Essencial:</strong> R$ 97 por mês (ou R$ 970 por ano).<br><strong>Personalizado:</strong> R$ 147 por mês (ou R$ 1.470 por ano), com a sua marca na tela do paciente.<br>É por consultório: a secretária não paga à parte. No anual você paga 10 meses e usa 12. Veja em <a href=\"#planos\">Planos</a>.", s: ["teste", "marca", "cobrar"] },
-      { id: "teste", q: "Como funciona o teste?", k: ["teste", "testar", "gratis", "gratuito", "experimentar", "cartao", "trial", "fidelidade", "cancelar", "cancelamento"],
-        a: "São <strong>14 dias grátis, sem cartão</strong>. Não tem fidelidade: você pode cancelar quando quiser e exporta pacientes, pedidos e documentos. <a href=\"/app/criar-conta\">Criar conta e testar</a>.", s: ["preco", "dados", "seguranca"] },
-      { id: "como", q: "Como o Docpede funciona?", k: ["como funciona", "funciona", "o que e", "para que serve", "o que faz", "fluxo", "passo"],
-        a: "O paciente pede receita, atestado, laudo ou exame pelo <strong>seu link</strong>, sem instalar nada. Os pedidos caem num <strong>quadro</strong> só seu. Você decide, anexa ou prescreve o documento, e o paciente é avisado no celular e abre com CPF e data de nascimento. Veja o <a href=\"#como-funciona\">passo a passo</a>.", s: ["app", "agenda", "seguranca"] },
-      { id: "app", q: "O paciente precisa instalar app?", k: ["app", "aplicativo", "instalar", "baixar", "download", "celular do paciente", "link"],
-        a: "Não. O paciente usa o seu link no navegador do celular e, se quiser, coloca o ícone do seu consultório na tela inicial, como um app.", s: ["marca", "agenda"] },
-      { id: "seguranca", q: "Meus dados estão seguros?", k: ["seguranca", "seguro", "sigilo", "lgpd", "privacidade", "protecao", "vazar", "vazamento", "sigiloso"],
-        a: "Cada consultório só vê os seus pedidos. O documento só abre com protocolo, CPF e data de nascimento (5 erros travam o pedido), e o aviso no celular diz só \"Seu pedido foi atualizado\". Detalhes em <a href=\"#seguranca\">Segurança e sigilo</a> e no guia de <a href=\"/blog/lgpd-no-consultorio-dados-de-saude/\">LGPD no consultório</a>.", s: ["dados", "gravacao"] },
-      { id: "dados", q: "Posso levar meus dados embora?", k: ["exportar", "exportacao", "meus dados", "levar", "backup", "sair"],
-        a: "Pode. Você exporta pacientes, pedidos e documentos quando quiser, e trocar de plano nunca apaga nada.", s: ["teste", "seguranca"] },
-      { id: "memed", q: "Prescreve pelo Memed?", k: ["memed", "prescricao", "prescrever", "receita digital", "assinatura digital", "emitir"],
-        a: "Sim. Você pode prescrever pelo <strong>Memed</strong> direto dentro do pedido, ou anexar um documento que já emitiu. O paciente confere o documento no validador oficial do ITI.", s: ["como", "controlado"] },
-      { id: "controlado", q: "E medicamento controlado?", k: ["controlado", "retem", "antibiotico", "clonazepam", "psiquiatria", "psiquiatra", "tarja"],
-        a: "O pedido ganha o selo <strong>Controlado</strong> ou <strong>Retém receita</strong>, pelo princípio ativo da lista da Anvisa, para você decidir com atenção. A decisão e a emissão continuam com você. Veja <a href=\"/para-psiquiatras/\">Docpede para psiquiatras</a>.", s: ["memed", "renovacao"] },
-      { id: "renovacao", q: "Como funciona a renovação?", k: ["renovacao", "renovar", "cronico", "consulta vencida", "limite", "regras"],
-        a: "Você define quantos meses a consulta vale e quantas receitas saem sem ver o paciente. O quadro marca <strong>Consulta vencida</strong> e <strong>Limite de renovações</strong> antes de você decidir. Guia: <a href=\"/blog/renovacao-de-receita-regras-para-pacientes-cronicos/\">regras para pacientes crônicos</a>.", s: ["controlado", "triagem"] },
-      { id: "triagem", q: "O que é a triagem?", k: ["triagem", "melhorou", "piorou", "perguntas rapidas"],
-        a: "São perguntas rápidas no pedido de renovação (\"melhorou, igual ou piorou?\"). Você marca as respostas que pedem atenção e o pedido já chega sinalizado.", s: ["renovacao", "preco"] },
-      { id: "agenda", q: "O paciente marca consulta sozinho?", k: ["agenda", "agendar", "marcar", "horario", "consulta", "remarcar", "cadastro"],
-        a: "Pode, se você quiser. Você define dias e horários e manda o link: o paciente faz o cadastro, responde a anamnese e escolhe um horário livre. Férias e feriados você fecha com um toque. Veja a <a href=\"#agenda\">agenda</a>.", s: ["anamnese", "secretaria"] },
-      { id: "anamnese", q: "Tem anamnese?", k: ["anamnese", "questionario", "historico", "perguntas antes"],
-        a: "Tem, nos dois planos. Você monta as perguntas (ou usa modelos de Psiquiatria, Clínica geral, Psicologia e Endocrinologia) e o paciente responde antes da consulta. Só o médico lê as respostas. <a href=\"#anamnese\">Ver a anamnese</a>.", s: ["agenda", "gravacao"] },
-      { id: "gravacao", q: "Como é a evolução da consulta?", k: ["evolucao", "gravar", "gravacao", "transcricao", "transcrever", "soap", "prontuario", "audio"],
-        a: "Com o sim do paciente, você toca em gravar e a consulta vira uma conversa em balões, com quem falou cada frase. A transcrição é feita no seu aparelho, então o som não sai dele para outra empresa. Está incluída no plano, sem custo por minuto. <a href=\"#evolucao\">Ver a evolução</a>.", s: ["seguranca", "anamnese"] },
-      { id: "secretaria", q: "A secretária pode usar?", k: ["secretaria", "equipe", "assistente", "recepcao", "funcionaria"],
-        a: "Pode organizar os pedidos e conversar com o paciente, sem pagar à parte. Prescrever, concluir e ler a anamnese ficam só com o médico.", s: ["preco", "agenda"] },
-      { id: "marca", q: "Dá para usar a minha marca?", k: ["marca", "logo", "cor", "personalizar", "personalizado", "instagram", "link na bio", "capa"],
-        a: "No plano <strong>Personalizado</strong> o paciente vê o seu logo, a sua foto, a sua cor e os botões do seu jeito, e você ganha uma página de link na bio para o Instagram, com relatório de visitas. <a href=\"#sua-marca\">Ver a sua marca</a>.", s: ["preco", "app"] },
-      { id: "cobrar", q: "Posso cobrar pelos pedidos?", k: ["cobrar", "cobranca", "pix", "cartao de credito", "receber", "pagamento", "taxa"],
-        a: "Pode. Você define o preço de cada tipo de pedido e o paciente paga por Pix ou cartão na tela do pedido. A taxa da plataforma é de <strong>5% por pagamento</strong>, sem mensalidade a mais. <a href=\"#cobrar\">Saiba mais</a>.", s: ["preco", "teste"] },
-      { id: "remedio", q: "O preço do remédio aparece?", k: ["remedio", "medicamento", "anvisa", "cmed", "farmacia popular", "generico", "gratis na farmacia"],
-        a: "Aparece. Ao pedir a receita, o paciente vê o preço máximo da Anvisa no estado dele, o genérico mais barato e o gasto por mês. O pedido também avisa quando o remédio sai de graça na Farmácia Popular.", s: ["memed", "renovacao"] },
-      { id: "whatsapp", q: "E o meu WhatsApp?", k: ["whatsapp", "zap", "mensagem", "conversa"],
-        a: "Os pedidos chegam completos e no lugar certo, sem se perder na conversa. O seu WhatsApp volta a ser para conversar. Guia: <a href=\"/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/\">o que o CFM diz sobre o WhatsApp</a>.", s: ["como", "teste"] },
-      { id: "especialidade", q: "Serve para a minha especialidade?", k: ["especialidade", "endocrino", "cardio", "neuro", "clinica medica", "dermato", "ginecolog", "geriatr", "pediatr"],
-        a: "Foi feito para quem renova receita todo mês. Temos páginas para <a href=\"/para-psiquiatras/\">psiquiatras</a>, <a href=\"/para-endocrinologistas/\">endocrinologistas</a>, <a href=\"/para-cardiologistas/\">cardiologistas</a>, <a href=\"/para-clinica-medica/\">clínica médica</a> e <a href=\"/para-neurologistas/\">neurologistas</a>.", s: ["teste", "preco"] },
-      { id: "humano", q: "Falar com uma pessoa", k: ["pessoa", "humano", "atendente", "falar com", "contato", "suporte", "ajuda", "telefone", "email", "problema"],
-        a: "Claro! O jeito mais rápido é " + IG + ". Se preferir ver por conta própria, <a href=\"/app/criar-conta\">teste 14 dias grátis</a>.", s: ["teste", "preco"] },
-      { id: "oi", q: "", k: ["oi", "ola", "bom dia", "boa tarde", "boa noite", "e ai"],
-        a: "Olá! Sou o assistente do Docpede. Posso tirar dúvidas sobre preços, teste grátis, segurança, agenda e mais. Escolha uma opção ou escreva a sua pergunta.", s: ["preco", "teste", "como"] }
-    ];
-    var INICIAIS = ["preco", "teste", "como", "seguranca", "humano"];
-    var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var comecou = false, ocupado = false, ultimo = null;
-
-    function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
-    function porId(id) { for (var i = 0; i < BASE.length; i++) if (BASE[i].id === id) return BASE[i]; }
-    function entender(txt) {
-      var t = " " + norm(txt) + " ", melhor = null, nota = 0;
-      BASE.forEach(function (e) {
-        var n = 0;
-        e.k.forEach(function (w) { if (t.indexOf(" " + w) > -1) n += w.length > 4 ? 2 : 1; });
-        if (e.id === "oi" && n && t.split(" ").length > 4) n = 0;
-        if (n > nota) { nota = n; melhor = e; }
-      });
-      return melhor;
-    }
-    function rolar() { msgs.scrollTop = msgs.scrollHeight; }
-    function bolha(html, quem) {
-      var d = document.createElement("div");
-      d.className = "cm " + quem;
-      if (quem === "eu") d.textContent = html; else d.innerHTML = html;
-      msgs.appendChild(d); rolar(); return d;
-    }
-    function sugestoes(ids) {
-      sug.innerHTML = "";
-      ids.forEach(function (id) {
-        var e = porId(id); if (!e || !e.q) return;
-        var b = document.createElement("button");
-        b.type = "button"; b.textContent = e.q;
-        b.addEventListener("click", function () { perguntar(e.q, e); });
-        sug.appendChild(b);
-      });
-    }
-    function responder(e) {
-      var d = bolha("<i></i><i></i><i></i>", "bot dig");
-      d.setAttribute("aria-label", "Digitando");
-      setTimeout(function () {
-        d.remove();
-        if (e) {
-          bolha(e.a, "bot"); ultimo = e.id;
-          sugestoes((e.s || []).concat(["humano"]).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 3));
-        } else {
-          bolha("Ainda não sei responder isso por aqui. Você pode " + IG + " e uma pessoa responde, ou escolher um destes assuntos.", "bot");
-          sugestoes(INICIAIS);
-        }
-        ocupado = false;
-      }, calmo ? 0 : 650);
-    }
-    function perguntar(texto, entrada) {
-      if (ocupado || !texto.trim()) return;
-      ocupado = true;
-      bolha(texto, "eu");
-      sug.innerHTML = "";
-      responder(entrada || entender(texto));
-    }
-    function abrir() {
-      caixa.classList.add("aberto"); bt.setAttribute("aria-expanded", "true"); bt.hidden = true;
-      if (!comecou) {
-        comecou = true;
-        bolha("Olá! Eu sou o assistente do Docpede. Tiro dúvidas sobre planos, teste grátis, segurança e como tudo funciona. Por onde você quer começar?", "bot");
-        sugestoes(INICIAIS);
-      }
-      setTimeout(function () { campo.focus(); rolar(); }, 60);
-    }
-    function fechar() {
-      caixa.classList.remove("aberto"); bt.hidden = false; bt.setAttribute("aria-expanded", "false"); bt.focus();
-    }
-    bt.addEventListener("click", abrir);
-    document.getElementById("chat-fechar").addEventListener("click", fechar);
-    document.querySelectorAll("[data-abrir-chat]").forEach(function (el) {
-      el.addEventListener("click", function (ev) { ev.preventDefault(); abrir(); });
-    });
-    caixa.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
-    form.addEventListener("submit", function (e) { e.preventDefault(); var v = campo.value; campo.value = ""; perguntar(v); });
-  })();
 })();
 </script>
 <script>
