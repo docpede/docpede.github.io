@@ -117,8 +117,8 @@ ${especialidades.map((e) => `        <li><a href="/${e.slug}/">${esc(e.rotulo)}<
 </footer>`;
 
 const icones = `<link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
-  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />`;
 
 const pagina = ({ titulo, descricao, url, og, atual, json, corpo }) => `<!DOCTYPE html>
