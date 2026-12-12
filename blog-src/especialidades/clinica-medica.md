@@ -28,6 +28,7 @@ Quem atende como clínico recebe pedidos de todo tipo, a qualquer hora. São ren
 - **Ficha do paciente:** linha do tempo com pedidos, documentos, anamneses e anotações.
 - **Prazo por tipo de pedido:** o quadro avisa o que está atrasando.
 - **Seus dados são seus:** exporte pacientes, pedidos e documentos quando quiser.
+- **Calendário de acompanhamento terapêutico:** receita, atestado e laudo emitidos abrem um prazo de retorno, e a secretária vê quem precisa voltar e agenda com um toque. Não é uma agenda de horários.
 
 ## O que continua sendo seu
 

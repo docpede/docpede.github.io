@@ -89,7 +89,7 @@ const rodape = `<footer>
       <p class="rodape-titulo">Produto</p>
       <ul>
         <li><a href="/#como-funciona">Como funciona</a></li>
-        <li><a href="/#agenda">Agenda do paciente</a></li>
+        <li><a href="/#agenda">Calendário de acompanhamento</a></li>
         <li><a href="/#evolucao">Evolução da consulta</a></li>
         <li><a href="/#seguranca">Segurança</a></li>
         <li><a href="/#planos">Planos</a></li>
@@ -402,7 +402,7 @@ ${fixas.map((u) => `  <url>
 // ---------- llms.txt ----------
 fs.writeFileSync(path.join(RAIZ, "llms.txt"), `# Docpede
 
-> Sistema para médicos e secretárias: o paciente pede renovação de receita, atestado, laudo e exame pelo celular, e o consultório organiza tudo num quadro, com a sua marca. Site em português do Brasil. Não confundir com o DocPad (editor de texto e gerador de sites).
+> Sistema para médicos e secretárias: o paciente pede renovação de receita, atestado, laudo e exame pelo celular, e o consultório organiza tudo num quadro, com a sua marca e um calendário de acompanhamento terapêutico (controle de quem precisa voltar depois de receita, laudo ou atestado, que não é uma agenda de horários). Site em português do Brasil. Não confundir com o DocPad (editor de texto e gerador de sites).
 
 ## Páginas principais
 - [Página inicial](${SITE}/): o que o Docpede faz, recursos, segurança, planos e perguntas frequentes

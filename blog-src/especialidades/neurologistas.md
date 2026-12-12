@@ -27,6 +27,7 @@ O acompanhamento costuma ser prolongado. O paciente precisa renovar receitas, pe
 - **Consulta ao CID-10:** a tabela oficial do DATASUS, por código ou por nome, com o lembrete do CFM sobre o CID no atestado.
 - **Evolução que se escreve sozinha:** com o sim do paciente, você grava a consulta. Ela vira uma conversa em balões, com quem falou cada frase, e você monta o SOAP com um toque em cada fala. A transcrição é feita no seu celular.
 - **Ficha do paciente:** linha do tempo com pedidos, documentos, anamneses e anotações.
+- **Calendário de acompanhamento terapêutico:** receita, laudo e atestado emitidos abrem um prazo de retorno. A equipe vê quem está acabando e quem não voltou, e a secretária agenda a consulta com um toque, com o sim do paciente.
 
 ## O que continua sendo seu
 

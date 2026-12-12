@@ -28,6 +28,7 @@ Muitos pacientes usam medicamentos de forma contínua e precisam de exames de ac
 - **Prazo que você define:** resposta em dias úteis para cada tipo de pedido, contando os feriados nacionais. O quadro avisa o que está atrasando.
 - **Documento só para quem é dele:** o paciente abre a receita ou o atestado com protocolo, CPF e data de nascimento.
 - **Quanto o remédio custa:** o paciente vê o preço máximo permitido pela Anvisa e o genérico mais barato.
+- **Calendário de acompanhamento terapêutico:** receita de uso contínuo e atestado emitidos abrem um prazo de retorno. A equipe vê quem está acabando e quem não voltou, e a secretária agenda com um toque.
 
 ## O que continua sendo seu
 

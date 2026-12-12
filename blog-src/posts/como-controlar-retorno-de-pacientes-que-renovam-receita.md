@@ -35,8 +35,10 @@ Uma planilha com paciente, data da receita, duração e data de vencimento já a
 
 No Docpede, cada receita emitida marca o dia em que ela acaba, com o prazo que o médico definiu. A lista mostra, sem expor o remédio, quem está acabando, quem não pediu e quem já foi convidado. Quem não renovou sobe para o topo. Um toque convida o paciente, que escolhe um dos horários livres do médico. O médico também pode ligar o convite automático para quem passou da regra que ele definiu.
 
+A receita não é o único documento que pede retorno. Quem faz um programa de diagnóstico e recebe o laudo costuma sumir depois dele, e o atestado também marca uma volta. No Docpede o médico pode ligar o prazo de retorno do laudo e do atestado, escolhendo os dias, e o paciente passa a ser acompanhado como quem renova receita. A emissão de documentos vira a medida do acompanhamento: o que foi emitido, quando, e quem ainda não voltou. A secretária vê quantas pessoas precisam voltar e agenda a consulta com um toque, e o paciente confirma o convite.
+
 Isso convive com a agenda que você já usa: ela cuida do horário, e o Docpede cuida de quem precisa voltar.
 
-[Teste 14 dias grátis](/app/criar-conta) e veja o calendário de acompanhamento com os seus pacientes.
+[Teste 14 dias grátis](/app/criar-conta) e veja o calendário de acompanhamento terapêutico com os seus pacientes.
 
 Leia também: [como reduzir faltas na consulta](/blog/como-reduzir-faltas-na-consulta-medica/) e [como escolher um sistema para consultório médico](/blog/como-escolher-sistema-para-consultorio-medico/).

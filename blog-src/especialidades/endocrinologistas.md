@@ -28,6 +28,7 @@ O acompanhamento é longo. O paciente volta com exames periódicos, precisa reno
 - **Anamnese com modelo de Endocrinologia:** o paciente chega à consulta com a história já contada.
 - **Agenda com retorno separado de primeira consulta:** o paciente marca sozinho, só nos horários livres.
 - **Resumo do mês:** quantos pedidos o Docpede resolveu e uma estimativa do tempo de WhatsApp que você deixou de gastar.
+- **Calendário de acompanhamento terapêutico:** cada receita emitida marca o dia do retorno (30, 60, 90 ou 180 dias). Quem não renovou nem voltou sobe para o topo, e a secretária convida para a consulta com um toque. Não é uma agenda de horários: é o controle de quem precisa voltar.
 
 ## O que continua sendo seu
 

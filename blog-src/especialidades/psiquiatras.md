@@ -27,6 +27,7 @@ Boa parte dos pacientes volta todo mês só para renovar a receita. Entre uma co
 - **Anamnese antes da consulta:** o paciente responde pelo celular, com calma, e as respostas caem na ficha dele. Só o médico lê.
 - **Laudos e atestados como pedidos próprios:** cada tipo tem o seu prazo e, se você quiser, o seu preço.
 - **Aviso discreto:** a notificação no celular do paciente diz só "Seu pedido foi atualizado". Nada de remédio, especialidade ou nome do médico.
+- **Calendário de acompanhamento terapêutico:** cada receita emitida marca o dia em que o paciente precisa voltar, e o laudo e o atestado também, se você ligar. Quem fez um programa de diagnóstico e recebeu o laudo segue acompanhado, e a secretária vê quem precisa voltar e agenda com um toque. Não é uma agenda de horários: é o controle de retornos.
 
 ## O que continua sendo seu
 

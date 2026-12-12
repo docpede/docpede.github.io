@@ -63,7 +63,7 @@
           { "@type": "Question", "name": "A gravação da consulta vai para alguma empresa?", "acceptedAnswer": { "@type": "Answer", "text": "Não. A transcrição é feita no próprio celular ou computador, então o som não sai do aparelho para outra empresa. A gravação só é guardada na ficha, em pasta privada que só você abre, e só depois de você marcar que o paciente concordou." } },
           { "@type": "Question", "name": "O preço do remédio que o paciente vê é o da farmácia?", "acceptedAnswer": { "@type": "Answer", "text": "É o preço máximo que a farmácia pode cobrar, da tabela oficial da Anvisa (CMED), atualizada todo mês, com o imposto do estado do paciente. Na farmácia costuma sair por menos. Para os remédios do programa, o Docpede avisa quando saem grátis na Farmácia Popular." } },
           { "@type": "Question", "name": "O paciente consegue marcar consulta sozinho?", "acceptedAnswer": { "@type": "Answer", "text": "Consegue, se você quiser. Você define os dias e horários de atendimento e manda o link de cadastro: ele preenche os dados, responde a anamnese e escolhe um horário livre. Férias e feriados você fecha com um toque." } },
-          { "@type": "Question", "name": "O que é o calendário de acompanhamento?", "acceptedAnswer": { "@type": "Answer", "text": "É o controle de retornos. Cada receita emitida abre um prazo (30, 60, 90 ou 180 dias, você escolhe), e a equipe vê quem está acabando, quem já não pediu e quem recebeu convite para consulta. Não é uma agenda de horários." } },
+          { "@type": "Question", "name": "O que é o calendário de acompanhamento terapêutico?", "acceptedAnswer": { "@type": "Answer", "text": "É o controle de retornos. Cada receita emitida abre um prazo (30, 60, 90 ou 180 dias, você escolhe), e o laudo e o atestado também, se você ligar. A equipe vê quem está acabando, quem não voltou e quem recebeu convite para consulta, e a secretária agenda com um toque. Não é uma agenda de horários." } },
           { "@type": "Question", "name": "Já uso outra agenda. Preciso trocar?", "acceptedAnswer": { "@type": "Answer", "text": "Não. A sua agenda continua cuidando dos horários. O Docpede cuida do que ela não faz: acompanhar o prazo de cada receita e mostrar quem precisa voltar. Os pedidos funcionam com ou sem a agenda do Docpede." } },
           { "@type": "Question", "name": "Minha secretária pode ajudar?", "acceptedAnswer": { "@type": "Answer", "text": "Pode organizar os pedidos com você, sem pagar à parte. A decisão e a prescrição continuam sendo só suas." } },
           { "@type": "Question", "name": "E se o pedido precisar de consulta?", "acceptedAnswer": { "@type": "Answer", "text": "Você responde \"precisa de consulta\" e o paciente recebe a orientação para agendar. Nada sai sem a sua decisão." } },
@@ -641,7 +641,7 @@
     <div class="w">
       <div class="duas">
         <div class="esq">
-          <a class="chip-novo" href="#agenda"><b>Novo</b> Calendário de acompanhamento <svg width="14" height="14" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <a class="chip-novo" href="#agenda"><b>Novo</b> Calendário de acompanhamento terapêutico <svg width="14" height="14" aria-hidden="true"><use href="#i-next"/></svg></a>
           <h1>Os pedidos dos seus pacientes, <span class="linha2 grad">fora do seu <span class="peca" aria-hidden="true"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#BFEBD6"/></svg></span> WhatsApp.</span></h1>
         </div>
         <div class="dir">
@@ -687,7 +687,7 @@
             <div class="cartao-escuro">
               <h3>Quem precisa voltar, sem ninguém lembrar</h3>
               <ul>
-                <li>Cada receita emitida marca o dia em que ela acaba</li>
+                <li>Receita, laudo e atestado marcam o dia do retorno</li>
                 <li>Quem não renovou sobe para o topo da lista</li>
               </ul>
               <a href="#agenda">Ver o acompanhamento</a>
@@ -895,12 +895,13 @@
 
       <div class="recurso inverso" id="agenda">
         <div class="texto" data-r>
-          <p class="rotulo">Acompanhamento · novo · nos dois planos</p>
+          <p class="rotulo">Calendário de acompanhamento terapêutico · novo · nos dois planos</p>
           <h2>Agenda todo mundo tem. Controlar quem volta, quase ninguém.</h2>
-          <p class="lead" style="margin-top:14px">Cada receita emitida abre um prazo de 30, 60, 90 ou 180 dias. O Docpede acompanha até o paciente renovar ou voltar para a consulta.</p>
+          <p class="lead" style="margin-top:14px">Receita, laudo e atestado emitidos abrem um prazo de retorno. O Docpede acompanha até o paciente renovar ou voltar para a consulta, e a emissão de documentos vira a medida do acompanhamento.</p>
           <ul class="checks">
             <li>Quem não pediu a renovação sobe para o topo, sem ninguém precisar lembrar</li>
-            <li>Um toque convida para consulta, e o paciente escolhe um dos seus horários livres</li>
+            <li><strong>Laudo de um programa de diagnóstico?</strong> O paciente entra no acompanhamento e o Docpede avisa quando é hora de voltar (você liga e escolhe os dias)</li>
+            <li>A secretária vê quantos precisam voltar e agenda com um toque. O paciente confirma o convite e escolhe um dos seus horários livres</li>
             <li>Dá para ligar o convite automático quando a receita está acabando</li>
             <li>Convive com a agenda que você já usa: ela cuida do horário, o Docpede cuida do retorno</li>
           </ul>
@@ -1082,7 +1083,7 @@
         <details data-r><summary>A gravação da consulta vai para alguma empresa?</summary><p>Não. A transcrição é feita no próprio celular ou computador, então o som não sai do aparelho para outra empresa. A gravação só é guardada na ficha, em pasta privada que só você abre, e só depois de você marcar que o paciente concordou.</p></details>
         <details data-r><summary>O preço do remédio que o paciente vê é o da farmácia?</summary><p>É o preço máximo que a farmácia pode cobrar, da tabela oficial da Anvisa (CMED), atualizada todo mês, com o imposto do estado do paciente. Na farmácia costuma sair por menos. Para os remédios do programa, o Docpede avisa quando saem grátis na Farmácia Popular.</p></details>
         <details data-r><summary>O paciente consegue marcar consulta sozinho?</summary><p>Consegue, se você quiser. Você define os dias e horários de atendimento e manda o link de cadastro: ele preenche os dados, responde a anamnese e escolhe um horário livre. Férias e feriados você fecha com um toque.</p></details>
-        <details data-r><summary>O que é o calendário de acompanhamento?</summary><p>É o controle de retornos. Cada receita emitida abre um prazo (30, 60, 90 ou 180 dias, você escolhe), e a equipe vê quem está acabando, quem já não pediu e quem recebeu convite para consulta. Não é uma agenda de horários.</p></details>
+        <details data-r><summary>O que é o calendário de acompanhamento terapêutico?</summary><p>É o controle de retornos. Cada receita emitida abre um prazo (30, 60, 90 ou 180 dias, você escolhe), e o laudo e o atestado também, se você ligar. A equipe vê quem está acabando, quem não voltou e quem recebeu convite para consulta, e a secretária agenda com um toque. Não é uma agenda de horários.</p></details>
         <details data-r><summary>Já uso outra agenda. Preciso trocar?</summary><p>Não. A sua agenda continua cuidando dos horários. O Docpede cuida do que ela não faz: acompanhar o prazo de cada receita e mostrar quem precisa voltar. Os pedidos funcionam com ou sem a agenda do Docpede.</p></details>
         <details data-r><summary>Minha secretária pode ajudar?</summary><p>Pode organizar os pedidos com você, sem pagar à parte. A decisão e a prescrição continuam sendo só suas.</p></details>
         <details data-r><summary>E se o pedido precisar de consulta?</summary><p>Você responde "precisa de consulta" e o paciente recebe a orientação para agendar. Nada sai sem a sua decisão.</p></details>
@@ -1116,7 +1117,7 @@
         <p><a href="https://www.instagram.com/doc.pede/" rel="noopener">Instagram @doc.pede</a></p>
       </div>
       <nav aria-label="Produto"><p class="t">Produto</p><ul>
-        <li><a href="#como-funciona">Como funciona</a></li><li><a href="#agenda">Acompanhamento de retornos</a></li><li><a href="#evolucao">Evolução da consulta</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul></nav>
+        <li><a href="#como-funciona">Como funciona</a></li><li><a href="#agenda">Calendário de acompanhamento</a></li><li><a href="#evolucao">Evolução da consulta</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul></nav>
       <nav aria-label="Para quem"><p class="t">Para quem</p><ul>
         <li><a href="/para-psiquiatras/">Psiquiatras</a></li><li><a href="/para-endocrinologistas/">Endocrinologistas</a></li><li><a href="/para-cardiologistas/">Cardiologistas</a></li><li><a href="/para-clinica-medica/">Clínica médica</a></li><li><a href="/para-neurologistas/">Neurologistas</a></li><li><a href="/para-clinicas/">Clínicas</a></li></ul></nav>
       <nav aria-label="Conteúdo e conta"><p class="t">Conteúdo e conta</p><ul>

@@ -31,6 +31,7 @@ Numa clínica, os pedidos chegam por vários caminhos: WhatsApp da recepção, l
 - **Ficha do paciente:** linha do tempo com pedidos, documentos, anamneses e anotações.
 - **Prescrição pelo Memed** direto dentro do pedido.
 - **Seus dados são seus:** exporte pacientes, pedidos e documentos quando quiser.
+- **Calendário de acompanhamento terapêutico:** cada médico tem o seu controle de retornos. A recepção vê quem precisa voltar e chama para a consulta com um toque, sem lista em planilha. Não é uma agenda de horários.
 
 ## Para o tamanho da sua clínica
 
