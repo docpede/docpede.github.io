@@ -10,7 +10,7 @@ faq:
   - p: "A secretária vê as respostas da anamnese do paciente?"
     r: "Não. A anamnese é de leitura só do médico. A secretária organiza os pedidos e conversa com o paciente, mas não abre as respostas."
   - p: "O Docpede emite a receita de medicamento controlado?"
-    r: "Hoje você anexa o documento ao próprio pedido. A prescrição pelo Memed, direto dentro do pedido, está em breve. O selo apenas identifica o pedido como controlado para você decidir com atenção; a decisão e a emissão do documento continuam com você."
+    r: "Você anexa o documento ao próprio pedido. Você também pode prescrever pelo Memed, direto dentro do pedido. O selo apenas identifica o pedido como controlado para você decidir com atenção; a decisão e a emissão do documento continuam com você."
   - p: "Existe modelo de anamnese para psiquiatria?"
     r: "Sim. Há um modelo pronto de Psiquiatria, que você ajusta do seu jeito: texto livre, sim ou não, múltipla escolha, ordem das perguntas e o que é obrigatório."
 ---
