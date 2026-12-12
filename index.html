@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Docpede · Pedidos de receita, atestado e laudo para médicos</title>
-  <meta name="description" content="Sistema para médicos e secretárias: o paciente pede renovação de receita, atestado, laudo e exame pelo celular, e você organiza tudo num quadro, com a sua marca. A partir de R$ 97/mês." />
+  <meta name="description" content="Sistema para médicos: o paciente pede receita, atestado, laudo e exame pelo celular e você organiza tudo num quadro, com a sua marca. Desde R$ 97/mês." />
   <meta name="google-site-verification" content="uLgrCB7JVMENJvTfF-_X93pjszZpBu4CKKOwE0JzndQ" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:site_name" content="Docpede" />
@@ -19,6 +19,7 @@
   <meta property="og:image:alt" content="Quadro de pedidos do Docpede com receitas, atestados e laudos organizados por etapa" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://docpede.com.br/" />
+  <link rel="alternate" type="application/rss+xml" title="Blog Docpede" href="https://docpede.com.br/blog/feed.xml" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,7 +85,7 @@
       --linha: #E6E4DE;
       --tinta: #141414;
       --tinta-2: #5F5E5A;
-      --tinta-3: #8C8A84;
+      --tinta-3: #6B6A65;
       --verde: #0BA360;
       --verde-texto: #05603A;
       --lado: 20px;
@@ -347,6 +348,19 @@
 
     .especialidades { margin: 0; color: var(--tinta-2); font-size: 18px; line-height: 1.9; max-width: 40em; }
 
+    /* Acessibilidade: pular para o conteúdo e foco sempre visível */
+    .pular { position: absolute; left: 12px; top: -64px; z-index: 100; background: var(--tinta); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+    .pular:focus { top: 12px; }
+    :focus-visible { outline: 3px solid var(--verde-texto); outline-offset: 3px; border-radius: 6px; }
+    .caixa-verde :focus-visible { outline-color: #fff; }
+    main:focus { outline: none; }
+    .especialidades a { color: var(--verde-texto); text-underline-offset: 4px; }
+    .leia-mais { margin: 18px 0 0; font-size: 15.5px; }
+    .leia-mais a { color: var(--verde-texto); text-underline-offset: 3px; }
+    .caixa-verde .leia-mais a { color: #fff; }
+    .conversar { margin: 8px 0 0; font-size: 14.5px; color: var(--tinta-2); }
+    .conversar a { color: var(--verde-texto); text-underline-offset: 3px; }
+
     /* Planos */
     .planos { display: grid; gap: 16px; }
     .plano { background: var(--cartao); border: 1px solid var(--linha); border-radius: 28px; padding: 30px 26px; display: flex; flex-direction: column; }
@@ -388,9 +402,16 @@
     .fim .lead { margin: 0 auto 32px; }
     .fim .acoes { max-width: 380px; margin: 0 auto; }
 
-    footer { padding: 32px 0 calc(104px + env(safe-area-inset-bottom)); color: var(--tinta-3); font-size: 14px; border-top: 1px solid var(--linha); }
-    footer .envoltorio { display: flex; flex-direction: column; gap: 8px; }
-    footer a { text-decoration: underline; text-underline-offset: 3px; }
+    footer { padding: 48px 0 calc(104px + env(safe-area-inset-bottom)); color: var(--tinta-2); font-size: 14.5px; border-top: 1px solid var(--linha); }
+    footer .rodape-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+    footer .rodape-marca { grid-column: 1 / -1; }
+    footer .rodape-marca strong { display: block; color: var(--tinta); font-size: 17px; margin-bottom: 6px; }
+    footer .rodape-marca p { margin: 0 0 6px; max-width: 30em; }
+    footer .rodape-titulo { margin: 0 0 10px; color: var(--tinta); font-weight: 600; }
+    footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    footer li a { display: inline-block; padding: 5px 0; }
+    footer a { text-underline-offset: 3px; }
+    footer .rodape-fim { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--linha); color: var(--tinta-3); }
 
     /* Celular: ações fixas no rodapé, ao alcance do polegar */
     .barra-celular {
@@ -430,7 +451,8 @@
       .plano { padding: 38px 36px; }
       .fim { padding: 140px 0; }
       footer { padding-bottom: 48px; }
-      footer .envoltorio { flex-direction: row; justify-content: space-between; }
+      footer .rodape-grade { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
+      footer .rodape-marca { grid-column: auto; }
       .barra-celular { display: none; }
     }
     @media (orientation: landscape) and (max-height: 500px) {
@@ -445,18 +467,16 @@
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" id="topo">
   <div class="envoltorio">
-    <a class="logo" href="#" aria-label="Docpede, início">
+    <a class="logo" href="/" aria-label="Docpede, início">
       <svg viewBox="3.6 4.5 37 39" aria-hidden="true"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#0BA360" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#0BA360"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#D3F2E3"/></svg>
       docpede
     </a>
     <nav class="links" aria-label="Seções">
       <a href="#como-funciona">Como funciona</a>
-      <a href="#agenda">Agenda</a>
-      <a href="#evolucao">Evolução</a>
-      <a href="#seguranca">Segurança</a>
       <a href="#planos">Planos</a>
       <a href="#perguntas">Perguntas</a>
       <a href="/blog/">Blog</a>
@@ -468,7 +488,7 @@
   </div>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
   <section class="abertura">
     <div class="envoltorio">
       <div>
@@ -480,9 +500,10 @@
           <a class="botao vazio" href="#planos">Ver planos</a>
         </div>
         <p class="nota">14 dias grátis, sem cartão. Depois, a partir de R$ 97 por mês. Sem fidelidade.</p>
+        <p class="conversar">Prefere ver antes de testar? <a href="#como-funciona">Veja como funciona</a> ou <a href="https://ig.me/m/doc.pede" rel="noopener">chame o Docpede no Instagram</a>.</p>
       </div>
 
-      <div class="cena" role="img" aria-label="Tela de verdade do Docpede: o paciente do Dr. Fabrício Tambani escolhe o pedido pelo celular">
+      <div class="cena" role="img" aria-label="Tela do app do paciente no Docpede, com a marca do consultório: ele escolhe o tipo de pedido pelo celular">
         <div class="iphone" aria-hidden="true">
           <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
           <div class="moldura">
@@ -514,6 +535,7 @@
             <p class="rotulo">O problema</p>
             <h2>O WhatsApp do consultório virou balcão de receitas.</h2>
             <p class="lead">E quem paga a conta é o seu tempo, a sua secretária e o seu descanso.</p>
+            <p class="leia-mais"><a href="/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/">O que o CFM diz sobre o WhatsApp no consultório</a></p>
           </div>
           <ul class="linhas">
             <li>Pedido perdido no meio de áudios e figurinhas</li>
@@ -532,6 +554,7 @@
       <div class="cabeca-secao">
         <p class="rotulo">Como funciona</p>
         <h2>Do pedido ao documento entregue, em três passos.</h2>
+        <p class="leia-mais"><a href="/blog/como-organizar-pedidos-de-receita-no-consultorio/">Guia: como organizar os pedidos sem depender do WhatsApp</a></p>
       </div>
       <div class="passos">
         <div class="passo">
@@ -693,6 +716,7 @@
       <div class="cabeca-secao">
         <p class="rotulo">Tudo o que vem junto</p>
         <h2>Um consultório inteiro cabe no seu celular.</h2>
+        <p class="leia-mais"><a href="/blog/renovacao-de-receita-regras-para-pacientes-cronicos/">Guia: regras claras para renovar receita de pacientes crônicos</a></p>
       </div>
       <div class="grade-texto">
         <div>
@@ -874,6 +898,7 @@
       <div class="cabeca-secao">
         <p class="rotulo">Segurança e sigilo</p>
         <h2>Feito para dado de saúde desde o primeiro dia.</h2>
+        <p class="leia-mais"><a href="/blog/lgpd-no-consultorio-dados-de-saude/">Guia: LGPD e dados de saúde no consultório</a></p>
       </div>
       <div class="grade-texto">
         <div>
@@ -904,7 +929,7 @@
     <div class="envoltorio">
       <p class="rotulo">Para quem</p>
       <h2>Para quem renova receita todo mês.</h2>
-      <p class="especialidades">Psiquiatria · Endocrinologia · Cardiologia · Clínica médica · Neurologia · Dermatologia · Ginecologia · Geriatria · Pediatria</p>
+      <p class="especialidades"><a href="/para-psiquiatras/">Psiquiatria</a> · <a href="/para-endocrinologistas/">Endocrinologia</a> · <a href="/para-cardiologistas/">Cardiologia</a> · <a href="/para-clinica-medica/">Clínica médica</a> · <a href="/para-neurologistas/">Neurologia</a> · Dermatologia · Ginecologia · Geriatria · Pediatria</p>
     </div>
   </section>
 
@@ -1019,10 +1044,44 @@
 </main>
 
 <footer>
-  <div class="envoltorio">
-    <span>© 2026 Docpede · <a href="/privacidade/">Política de Privacidade</a> · <a href="/blog/">Blog</a></span>
-    <span>Pedidos de receita, atestado e laudo, organizados para o médico.</span>
+  <div class="envoltorio rodape-grade">
+    <div class="rodape-marca">
+      <strong>Docpede</strong>
+      <p>Pedidos de receita, atestado e laudo, organizados para o médico.</p>
+      <p><a href="https://www.instagram.com/doc.pede/" rel="noopener">Instagram @doc.pede</a></p>
+    </div>
+    <nav aria-label="Produto">
+      <p class="rodape-titulo">Produto</p>
+      <ul>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#agenda">Agenda do paciente</a></li>
+        <li><a href="#evolucao">Evolução da consulta</a></li>
+        <li><a href="#seguranca">Segurança</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#perguntas">Perguntas</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Para quem">
+      <p class="rodape-titulo">Para quem</p>
+      <ul>
+        <li><a href="/para-psiquiatras/">Psiquiatras</a></li>
+        <li><a href="/para-endocrinologistas/">Endocrinologistas</a></li>
+        <li><a href="/para-cardiologistas/">Cardiologistas</a></li>
+        <li><a href="/para-clinica-medica/">Clínica médica</a></li>
+        <li><a href="/para-neurologistas/">Neurologistas</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Conteúdo e conta">
+      <p class="rodape-titulo">Conteúdo e conta</p>
+      <ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/privacidade/">Política de Privacidade</a></li>
+        <li><a href="/app/entrar">Entrar</a></li>
+        <li><a href="/app/criar-conta">Criar conta</a></li>
+      </ul>
+    </nav>
   </div>
+  <div class="envoltorio rodape-fim">© 2026 Docpede</div>
 </footer>
 
 <div class="barra-celular" id="barra-celular">

@@ -6,6 +6,13 @@
 - [Página inicial](https://docpede.com.br/): o que o Docpede faz, recursos, segurança, planos e perguntas frequentes
 - [Política de Privacidade](https://docpede.com.br/privacidade/): como os dados são tratados
 
+## Para cada especialidade
+- [Sistema para cardiologistas: renovação de receita, pedidos de exame e atestados pelo celular](https://docpede.com.br/para-cardiologistas/): Como o Docpede organiza a renovação de receita, os pedidos de exame e os atestados do consultório de cardiologia, com regras de renovação e prazo por tipo de pedido.
+- [Sistema para clínica médica: pedidos de receita, atestado, laudo e exame num quadro só](https://docpede.com.br/para-clinica-medica/): Como o Docpede ajuda o consultório de clínica médica a organizar receita, atestado, laudo, exame, anamnese e agenda, com a secretária no lugar certo.
+- [Sistema para endocrinologistas: renovação de receita, exames e preço do remédio no mesmo quadro](https://docpede.com.br/para-endocrinologistas/): Como o Docpede ajuda o consultório de endocrinologia com renovação de receita, pedidos de exame, anamnese, preço máximo do remédio e Farmácia Popular.
+- [Sistema para neurologistas: renovação de receita, laudos e evolução da consulta](https://docpede.com.br/para-neurologistas/): Como o Docpede ajuda o consultório de neurologia com renovação de receita, laudos, consulta ao CID-10 e evolução gravada e transcrita no seu celular.
+- [Sistema para psiquiatras: pedidos de receita, laudo e anamnese pelo celular do paciente](https://docpede.com.br/para-psiquiatras/): Como o Docpede organiza a renovação de receita, os laudos e a anamnese do consultório de psiquiatria, com selo de controlado, regras de renovação e sigilo.
+
 ## Blog
 - [WhatsApp no consultório: o que o CFM diz e onde estão os riscos](https://docpede.com.br/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/): O Parecer CFM 14/2017 admite o WhatsApp entre médico e paciente, com sigilo e sem substituir a consulta. Veja os limites e como reduzir riscos no consultório.
 - [Renovação de receita para pacientes crônicos: como criar regras claras no consultório](https://docpede.com.br/blog/renovacao-de-receita-regras-para-pacientes-cronicos/): Validade da consulta, limite de renovações e triagem rápida deixam a renovação de receita mais segura. Veja como definir as regras e o que muda com controlados.

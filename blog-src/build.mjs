@@ -45,6 +45,19 @@ const posts = fs.readdirSync(pastaPosts).filter((f) => f.endsWith(".md")).map((f
   return { ...data, corpo: content, html: marked.parse(content) };
 }).sort((a, b) => (a.data < b.data ? 1 : -1));
 
+// ---------- ler as páginas por especialidade ----------
+const pastaEsp = path.join(AQUI, "especialidades");
+const especialidades = fs.existsSync(pastaEsp) ? fs.readdirSync(pastaEsp).filter((f) => f.endsWith(".md")).map((f) => {
+  const { data, content } = matter(fs.readFileSync(path.join(pastaEsp, f), "utf8"));
+  for (const campo of ["titulo", "descricao", "slug", "data", "resumo", "rotulo"]) {
+    if (!data[campo]) throw new Error(`${f}: falta "${campo}" no cabeçalho`);
+  }
+  if (data.data instanceof Date) data.data = data.data.toISOString().slice(0, 10);
+  if (data.atualizado instanceof Date) data.atualizado = data.atualizado.toISOString().slice(0, 10);
+  data.atualizado = data.atualizado || data.data;
+  return { ...data, html: marked.parse(content) };
+}).sort((a, b) => (a.rotulo > b.rotulo ? 1 : -1)) : [];
+
 // ---------- peças comuns ----------
 const cabecalho = (atual) => `<header class="topo">
   <div class="envoltorio">
@@ -66,10 +79,40 @@ const cabecalho = (atual) => `<header class="topo">
 </header>`;
 
 const rodape = `<footer>
-  <div class="envoltorio">
-    <span>© 2026 Docpede · <a href="/privacidade/">Política de Privacidade</a> · <a href="/blog/">Blog</a></span>
-    <span>Pedidos de receita, atestado e laudo, organizados para o médico.</span>
+  <div class="envoltorio rodape-grade">
+    <div class="rodape-marca">
+      <strong>Docpede</strong>
+      <p>Pedidos de receita, atestado e laudo, organizados para o médico.</p>
+      <p><a href="https://www.instagram.com/doc.pede/" rel="noopener">Instagram @doc.pede</a></p>
+    </div>
+    <nav aria-label="Produto">
+      <p class="rodape-titulo">Produto</p>
+      <ul>
+        <li><a href="/#como-funciona">Como funciona</a></li>
+        <li><a href="/#agenda">Agenda do paciente</a></li>
+        <li><a href="/#evolucao">Evolução da consulta</a></li>
+        <li><a href="/#seguranca">Segurança</a></li>
+        <li><a href="/#planos">Planos</a></li>
+        <li><a href="/#perguntas">Perguntas</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Para quem">
+      <p class="rodape-titulo">Para quem</p>
+      <ul>
+${especialidades.map((e) => `        <li><a href="/${e.slug}/">${esc(e.rotulo)}</a></li>`).join("\n")}
+      </ul>
+    </nav>
+    <nav aria-label="Conteúdo e conta">
+      <p class="rodape-titulo">Conteúdo e conta</p>
+      <ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/privacidade/">Política de Privacidade</a></li>
+        <li><a href="/app/entrar">Entrar</a></li>
+        <li><a href="/app/criar-conta">Criar conta</a></li>
+      </ul>
+    </nav>
   </div>
+  <div class="envoltorio rodape-fim">© 2026 Docpede</div>
 </footer>`;
 
 const icones = `<link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -104,6 +147,7 @@ ${jsonld(json)}
   </script>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 ${cabecalho(atual)}
 ${corpo}
 ${rodape}
@@ -149,7 +193,7 @@ for (const p of posts) {
     });
   }
 
-  const corpo = `<main>
+  const corpo = `<main id="conteudo" tabindex="-1">
   <div class="envoltorio">
     <div class="estreito">
       <nav class="migalhas" aria-label="Você está em">
@@ -198,6 +242,86 @@ ${outros.map((o) => `            <li><a href="/blog/${o.slug}/">${esc(o.titulo)}
   }));
 }
 
+// ---------- páginas por especialidade ----------
+for (const e of especialidades) {
+  const url = `${SITE}/${e.slug}/`;
+  const faq = e.faq || [];
+  const outras = especialidades.filter((x) => x.slug !== e.slug);
+  const grafo = [
+    { "@type": "Organization", "@id": `${SITE}/#organizacao`, name: "Docpede", url: `${SITE}/` },
+    {
+      "@type": "WebPage",
+      "@id": `${url}#pagina`,
+      name: e.titulo,
+      description: e.descricao,
+      url,
+      inLanguage: "pt-BR",
+      datePublished: e.data,
+      dateModified: e.atualizado,
+      isPartOf: { "@id": `${SITE}/#site` },
+      publisher: { "@id": `${SITE}/#organizacao` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Docpede", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: `Para ${e.rotulo.toLowerCase()}`, item: url },
+      ],
+    },
+  ];
+  if (faq.length) {
+    grafo.push({
+      "@type": "FAQPage",
+      mainEntity: faq.map((q) => ({ "@type": "Question", name: q.p, acceptedAnswer: { "@type": "Answer", text: q.r } })),
+    });
+  }
+  const corpo = `<main id="conteudo" tabindex="-1">
+  <div class="envoltorio">
+    <div class="estreito">
+      <nav class="migalhas" aria-label="Você está em">
+        <a href="/">Docpede</a><span aria-hidden="true">›</span><span aria-current="page">Para ${esc(e.rotulo.toLowerCase())}</span>
+      </nav>
+      <article>
+        <h1>${esc(e.titulo)}</h1>
+        <p class="linha-fina">
+          <span>Atualizado em <time datetime="${e.atualizado}">${dataLonga(e.atualizado)}</time></span>
+        </p>
+        <div class="resposta"><span class="rotulo">Em resumo</span><p>${esc(e.resumo)}</p></div>
+        <div class="texto">
+${e.html}
+        </div>
+${faq.length ? `        <section class="perguntas" aria-labelledby="perguntas-titulo">
+          <h2 id="perguntas-titulo">Perguntas frequentes</h2>
+${faq.map((q) => `          <details><summary>${esc(q.p)}</summary><p>${esc(q.r)}</p></details>`).join("\n")}
+        </section>
+` : ""}        <section class="convite">
+          <h2>Teste o Docpede no seu consultório</h2>
+          <p>Receita, atestado, laudo e exame chegam num quadro só seu. 14 dias grátis, sem cartão. Depois, a partir de R$ 97 por mês, sem fidelidade.</p>
+          <a class="botao" href="/app/criar-conta">Testar 14 dias grátis</a>
+        </section>
+        <section class="leia-tambem">
+          <h2>Para outras especialidades</h2>
+          <ul>
+${outras.map((o) => `            <li><a href="/${o.slug}/">Sistema para ${esc(o.rotulo.toLowerCase())}</a></li>`).join("\n")}
+          </ul>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>`;
+  const dir = path.join(RAIZ, e.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), pagina({
+    titulo: e.titulo_seo || `${e.titulo} · Docpede`,
+    descricao: e.descricao,
+    url,
+    og: "website",
+    atual: "",
+    json: { "@context": "https://schema.org", "@graph": grafo },
+    corpo,
+  }));
+}
+
 // ---------- índice do blog ----------
 const urlBlog = `${SITE}/blog/`;
 fs.writeFileSync(path.join(RAIZ, "blog", "index.html"), pagina({
@@ -216,7 +340,7 @@ fs.writeFileSync(path.join(RAIZ, "blog", "index.html"), pagina({
         { "@type": "ListItem", position: 2, name: "Blog", item: urlBlog } ] },
     ],
   },
-  corpo: `<main>
+  corpo: `<main id="conteudo" tabindex="-1">
   <div class="envoltorio">
     <div class="titulo-lista">
       <h1>Blog do Docpede</h1>
@@ -255,11 +379,13 @@ ${posts.map((p) => `    <item>
 `);
 
 // ---------- sitemap ----------
-const ultimo = posts.reduce((m, p) => (p.atualizado > m ? p.atualizado : m), "2000-01-01");
+const ultimoPost = posts.reduce((m, p) => (p.atualizado > m ? p.atualizado : m), "2000-01-01");
+const ultimo = especialidades.reduce((m, e) => (e.atualizado > m ? e.atualizado : m), ultimoPost);
 const fixas = [
-  { loc: `${SITE}/`, lastmod: ultimo > "2026-12-11" ? ultimo : "2026-12-11" },
+  { loc: `${SITE}/`, lastmod: ultimo > "2026-12-12" ? ultimo : "2026-12-12" },
   { loc: `${SITE}/privacidade/`, lastmod: "2026-12-07" },
-  { loc: urlBlog, lastmod: ultimo },
+  ...especialidades.map((e) => ({ loc: `${SITE}/${e.slug}/`, lastmod: e.atualizado })),
+  { loc: urlBlog, lastmod: ultimoPost },
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: p.atualizado })),
 ];
 fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
@@ -280,8 +406,11 @@ fs.writeFileSync(path.join(RAIZ, "llms.txt"), `# Docpede
 - [Página inicial](${SITE}/): o que o Docpede faz, recursos, segurança, planos e perguntas frequentes
 - [Política de Privacidade](${SITE}/privacidade/): como os dados são tratados
 
+## Para cada especialidade
+${especialidades.map((e) => `- [${e.titulo}](${SITE}/${e.slug}/): ${e.descricao}`).join("\n")}
+
 ## Blog
 ${posts.map((p) => `- [${p.titulo}](${SITE}/blog/${p.slug}/): ${p.descricao}`).join("\n")}
 `);
 
-console.log(`Blog montado: ${posts.length} artigos.`);
+console.log(`Montado: ${posts.length} artigos e ${especialidades.length} páginas por especialidade.`);
