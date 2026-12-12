@@ -74,403 +74,465 @@
   }
   </script>
   <meta name="theme-color" content="#F8F7F4" />
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
   <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <style>
+    @font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/manrope-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/manrope-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
     :root {
-      --fundo: #F8F7F4;
-      --cartao: #FFFFFF;
-      --linha: #E6E4DE;
-      --tinta: #141414;
-      --tinta-2: #5F5E5A;
-      --tinta-3: #6B6A65;
-      --verde: #0BA360;
-      --verde-texto: #05603A;
-      --lado: 20px;
+      --fundo: #F8F7F4; --cartao: #FFFFFF; --linha: #E4E2DB;
+      --tinta: #0E1512; --tinta-2: #4B5650; --tinta-3: #66706A;
+      --verde: #0BA360; --verde-2: #08925A; --verde-texto: #05603A; --verde-escuro: #03261A; --noite: #04110C;
+      --claro-verde: #E6F5ED;
+      --raio: 22px; --lado: 20px;
+      --sombra: 0 1px 2px rgba(14,21,18,.04), 0 10px 30px -12px rgba(14,21,18,.14);
     }
     * { box-sizing: border-box; }
-    /* Seta do mouse no estilo do Mac: preta e arredondada; verde sobre o que dá para clicar (só com mouse) */
-    @media (pointer: fine) {
-      html, body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%23141414' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 7 4, auto; cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%23141414' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%23141414' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 2x) 7 4, auto; cursor: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%23141414' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%23141414' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 2x) 7 4, auto; }
-      a, button, summary, label[for], [role="button"], .tela-video video, .pontos button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%230BA360' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 7 4, pointer !important; cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%230BA360' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%230BA360' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 2x) 7 4, pointer !important; cursor: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%230BA360' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1.1' flood-color='%23000' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M7.2 4.6c0-.9 1-1.4 1.7-.8l15.4 12.6c.7.6.3 1.8-.6 1.8h-6.2c-.5 0-1 .2-1.3.6l-4.4 5c-.6.7-1.8.3-1.8-.7Z' fill='%230BA360' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 2x) 7 4, pointer !important; }
-      input, textarea { cursor: text; }
-    }
-    /* Barra de rolagem: fina, em pílula, cinza que fica verde ao passar o mouse (no celular o sistema mostra a dele) */
-    ::-webkit-scrollbar { width: 12px; height: 12px; }
-    ::-webkit-scrollbar-track { background: var(--fundo); }
-    ::-webkit-scrollbar-thumb { background: #C9C6BE; border-radius: 999px; border: 3px solid var(--fundo); }
-    ::-webkit-scrollbar-thumb:hover { background: var(--verde); }
-    ::-webkit-scrollbar-thumb:active { background: var(--verde-texto); }
-    ::-webkit-scrollbar-corner { background: transparent; }
-    /* Firefox não tem os detalhes acima: barra fina e cinza */
-    @supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: #C9C6BE transparent; } }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: var(--tinta);
-      background: var(--fundo);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+    body { margin: 0; font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--tinta); background: var(--fundo); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; }
-    .envoltorio { max-width: 1080px; margin: 0 auto; padding: 0 max(var(--lado), env(safe-area-inset-right)) 0 max(var(--lado), env(safe-area-inset-left)); }
+    h1, h2, h3, p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    .w { max-width: 1160px; margin: 0 auto; padding: 0 max(var(--lado), env(safe-area-inset-right)) 0 max(var(--lado), env(safe-area-inset-left)); }
+    section { padding: 72px 0; position: relative; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Acessibilidade */
+    .pular { position: absolute; left: 12px; top: -64px; z-index: 100; background: var(--tinta); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+    .pular:focus { top: 12px; }
+    :focus-visible { outline: 3px solid var(--verde-texto); outline-offset: 3px; border-radius: 8px; }
+    .noite :focus-visible, .escuro :focus-visible, footer :focus-visible { outline-color: #7CF0B8; }
+    main:focus { outline: none; }
+
+    /* Botões */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 14px; border: 1px solid #045C36; font: 700 16px/1 inherit; text-decoration: none; color: #fff; cursor: pointer;
+      background: linear-gradient(180deg, #0C9B5C 0%, #077A47 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 8px 20px -8px rgba(5,96,58,.65); transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 12px 24px -8px rgba(5,96,58,.7); }
+    .btn:active { transform: translateY(0); }
+    .btn.claro { background: #fff; color: var(--tinta); border-color: var(--linha); box-shadow: 0 1px 2px rgba(14,21,18,.06); }
+    .btn.claro:hover { filter: none; box-shadow: 0 6px 16px -8px rgba(14,21,18,.25); }
+    .btn.vazio { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; opacity: .92; }
+    .btn.pequeno { min-height: 40px; padding: 0 16px; font-size: 15px; border-radius: 12px; }
+    .btn.largo { width: 100%; }
+    .btn.texto { background: transparent; border-color: transparent; color: var(--tinta); box-shadow: none; padding: 0 12px; }
+    .btn.texto:hover { background: rgba(14,21,18,.05); transform: none; filter: none; box-shadow: none; }
+    .so-pc { display: none !important; }
 
     /* Topo */
-    header.topo {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(248, 247, 244, .92);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid transparent;
-      padding-top: env(safe-area-inset-top);
-      transition: border-color .2s ease;
-    }
-    header.topo.rolou { border-bottom-color: var(--linha); }
-    header.topo .envoltorio { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-    .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; text-decoration: none; }
-    .logo svg { width: 26px; height: 26px; }
-    nav.links { display: none; gap: 32px; font-size: 15px; color: var(--tinta-2); }
-    nav.links a { text-decoration: none; }
-    nav.links a:hover { color: var(--tinta); }
-    .topo-acoes { display: flex; gap: 6px; align-items: center; }
+    header.topo { position: sticky; top: 0; z-index: 40; background: rgba(248,247,244,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+    header.topo.rolou { border-bottom-color: var(--linha); box-shadow: 0 8px 24px -18px rgba(14,21,18,.35); }
+    header.topo .w { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.03em; text-decoration: none; }
+    .logo svg { width: 28px; height: 30px; }
+    nav.links { display: none; gap: 6px; font-size: 15px; font-weight: 600; color: var(--tinta-2); }
+    nav.links a { text-decoration: none; padding: 8px 14px; border-radius: 10px; }
+    nav.links a:hover { color: var(--tinta); background: rgba(14,21,18,.05); }
+    .topo-acoes { display: flex; align-items: center; gap: 8px; }
 
-    .botao {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid var(--tinta);
-      background: var(--tinta); color: #fff; font-weight: 600; font-size: 16px;
-      text-decoration: none; white-space: nowrap; cursor: pointer;
-      transition: opacity .15s ease, background .15s ease;
-    }
-    .botao:hover { opacity: .86; }
-    .botao.vazio { background: transparent; color: var(--tinta); border-color: var(--linha); }
-    .botao.vazio:hover { opacity: 1; border-color: var(--tinta); }
-    .botao.pequeno { min-height: 44px; padding: 0 18px; font-size: 15px; }
-    .botao.texto { border-color: transparent; background: transparent; color: var(--tinta); padding: 0 14px; }
-    .botao.largo { width: 100%; }
-    .so-computador { display: none !important; }
+    /* Texto de seção */
+    .rotulo { font-size: 14px; font-weight: 700; color: var(--verde-texto); margin-bottom: 14px; letter-spacing: .01em; }
+    .escuro .rotulo, .noite .rotulo { color: #7CF0B8; }
+    h2 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.1; letter-spacing: -.035em; font-weight: 600; }
+    .lead { font-size: 18px; color: var(--tinta-2); max-width: 36em; }
+    .cabeca { display: grid; gap: 18px; margin-bottom: 44px; }
+    .cabeca .lead { align-self: end; }
+    .leia-mais { margin-top: 16px; font-size: 15.5px; font-weight: 600; }
+    .leia-mais a { color: var(--verde-texto); text-underline-offset: 4px; }
+    .escuro .leia-mais a { color: #7CF0B8; }
+    .grad { background: linear-gradient(90deg, #05603A 0%, #08925A 55%, #0BA360 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
     /* Abertura */
-    .abertura { padding: 40px 0 24px; }
-    .abertura .envoltorio { display: grid; gap: 56px; align-items: center; }
-    .sobre { font-size: 14.5px; color: var(--tinta-3); margin: 0; letter-spacing: .01em; }
-    h1 { font-size: clamp(36px, 10vw, 64px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 700; margin: 14px 0 20px; text-wrap: balance; }
-    h1 span { color: var(--tinta-3); }
-    .abertura p.sub { font-size: 18px; color: var(--tinta-2); max-width: 30em; margin: 0 0 32px; }
-    .acoes { display: grid; gap: 10px; }
-    .nota { margin: 18px 0 0; font-size: 14.5px; color: var(--tinta-3); }
+    .abertura { padding: 56px 0 96px; }
+    .chip-novo { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border: 1px solid #CFE9DB; background: #fff; border-radius: 10px; font-size: 14.5px; font-weight: 600; color: var(--verde-texto); text-decoration: none; margin-bottom: 36px; transition: box-shadow .2s, transform .2s; }
+    .chip-novo:hover { box-shadow: 0 6px 18px -10px rgba(5,96,58,.5); transform: translateY(-1px); }
+    .chip-novo b { background: var(--claro-verde); border-radius: 7px; padding: 2px 9px; font-size: 13px; }
+    h1 { font-size: clamp(42px, 7vw, 78px); line-height: 1.04; letter-spacing: -.045em; font-weight: 600; max-width: 12em; }
+    h1 .linha2 { display: block; }
+    .peca { display: inline-grid; place-items: center; width: .82em; height: .82em; border-radius: 26%; vertical-align: -.1em; margin: 0 .08em; background: linear-gradient(160deg, #19C97D, #067A47); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 14px 34px -6px rgba(11,163,96,.65), 0 0 0 .06em rgba(11,163,96,.14); animation: flutua 5s ease-in-out infinite; }
+    .peca svg { width: 52%; height: 52%; }
+    @keyframes flutua { 50% { transform: translateY(-6%) rotate(-2deg); } }
+    .abertura .duas { display: grid; gap: 28px; margin-top: 8px; }
+    .abertura .sub { font-size: 18.5px; color: var(--tinta-2); max-width: 31em; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .nota { margin-top: 16px; font-size: 14.5px; color: var(--tinta-3); }
+    .conversar { margin-top: 6px; font-size: 14.5px; color: var(--tinta-2); }
+    .conversar a { color: var(--verde-texto); text-underline-offset: 3px; font-weight: 600; }
 
-    /* iPhone 17 Pro prata desenhado (medidas reais: 71,9 x 150 mm): corpo de alumínio, borda preta fina,
-       ilha com a lente, botões laterais com volume e um reflexo leve no vidro */
-    .cena { display: flex; justify-content: center; }
-    .iphone {
-      --w: min(72vw, 290px);
-      position: relative; width: var(--w); aspect-ratio: 71.9 / 150;
-      border-radius: calc(var(--w) * .205);
-      padding: calc(var(--w) * .012);
-      background:
-        linear-gradient(90deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 3.5%, rgba(255,255,255,0) 96.5%, rgba(255,255,255,.7) 100%),
-        linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 2.5%, rgba(255,255,255,0) 97.5%, rgba(0,0,0,.08) 100%),
-        linear-gradient(160deg, #f2f3f4 0%, #d9dbde 35%, #c4c7cb 60%, #e1e3e5 100%);
-      box-shadow:
-        inset 0 0 0 calc(var(--w) * .002) rgba(0,0,0,.28),
-        inset 0 0 0 calc(var(--w) * .005) rgba(255,255,255,.55);
-    }
-    /* as faixas das antenas no aro */
-    .iphone::before, .iphone::after {
-      content: ""; position: absolute; z-index: 1; height: calc(var(--w) * .013); width: calc(var(--w) * .012);
-      background: rgba(120,124,130,.45);
-    }
-    .iphone::before { top: 11.5%; right: 0; }
-    .iphone::after { bottom: 11.5%; left: 0; }
-    .iphone .moldura {
-      position: relative; width: 100%; height: 100%;
-      border-radius: calc(var(--w) * .193);
-      background: #050505; padding: calc(var(--w) * .022);
-      box-shadow: inset 0 0 0 calc(var(--w) * .004) #2b2b2b;
-    }
-    .iphone .botao-lado {
-      position: absolute; width: calc(var(--w) * .014); border-radius: calc(var(--w) * .006);
-      background: linear-gradient(90deg, #b9bcc0, #f1f2f3 45%, #c8cbcf);
-      box-shadow: 0 0 0 .5px rgba(0,0,0,.25);
-    }
-    .iphone .b-acao { left: calc(var(--w) * -.011); top: 18.5%; height: 4.6%; }
-    .iphone .b-vol1 { left: calc(var(--w) * -.011); top: 26%; height: 8.2%; }
-    .iphone .b-vol2 { left: calc(var(--w) * -.011); top: 36%; height: 8.2%; }
-    .iphone .b-liga { right: calc(var(--w) * -.011); top: 29%; height: 12.5%; }
-    /* o botão da câmera (rente ao aro, com vidro) */
-    .iphone .b-camera { right: calc(var(--w) * -.006); top: 57%; height: 7.5%; width: calc(var(--w) * .009); background: linear-gradient(90deg, #9ea2a7, #6f7378); }
-    .iphone .tela {
-      position: relative; width: 100%; height: 100%; overflow: hidden;
-      border-radius: calc(var(--w) * .162);
-      background: #F7F6FA; color: #1d1a24;
-      font-size: calc(var(--w) * .043);
-      display: flex; flex-direction: column;
-    }
-    /* reflexo do vidro */
-    .iphone .tela::after {
-      content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit;
-      background: linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 28%, rgba(255,255,255,0) 42%);
-    }
-    .iphone .ilha {
-      position: absolute; z-index: 5; top: calc(var(--w) * .03); left: 50%; transform: translateX(-50%);
-      width: 30%; height: calc(var(--w) * .09); border-radius: 999px; background: #000;
-    }
-    /* a lente da câmera de selfie, à direita da ilha */
-    .iphone .ilha::after {
-      content: ""; position: absolute; top: 50%; right: 12%; transform: translateY(-50%);
-      width: calc(var(--w) * .036); height: calc(var(--w) * .036); border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #3a4a6a 0%, #121826 45%, #05070b 70%);
-      box-shadow: 0 0 0 calc(var(--w) * .004) #0d0d0d;
-    }
-    .barra-status {
-      position: absolute; top: 0; left: 0; right: 0; z-index: 4; display: flex; justify-content: space-between; align-items: center;
-      padding: calc(var(--w) * .052) calc(var(--w) * .085) 0 calc(var(--w) * .1);
-      height: calc(var(--w) * .155); font-weight: 600; font-size: calc(var(--w) * .047); color: #fff;
-    }
-    .barra-status .icones { display: flex; gap: calc(var(--w) * .017); align-items: center; }
-    .barra-status svg { height: calc(var(--w) * .038); width: auto; fill: #fff; }
-    /* foto de verdade do sistema dentro do iPhone (a barra de cima ganha a cor do alto da tela) */
-    .iphone .barra-status.escura { color: #141414; }
-    .iphone .barra-status.escura svg { fill: #141414; }
-    .iphone .barra-status.escura rect[fill="none"] { stroke: #141414; }
-    .iphone .foto { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top; }
-    .indicador { z-index: 5; position: absolute; bottom: calc(var(--w) * .022); left: 50%; transform: translateX(-50%); width: 36%; height: calc(var(--w) * .013); border-radius: 999px; background: #1d1a24; }
+    /* Faixa escura com pontilhado e a janela do produto */
+    .noite { padding: 0 0 80px; color: #fff; background: radial-gradient(90% 70% at 50% 100%, #0BA360 0%, #067445 28%, #053823 55%, #04110C 100%); overflow: hidden; }
+    .noite::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.34) 1px, transparent 1.4px); background-size: 7px 7px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 55%, transparent 100%); animation: pontos 14s linear infinite; }
+    @keyframes pontos { to { background-position: 14px 14px; } }
+    .noite::after { content: ""; position: absolute; left: 50%; bottom: -30%; width: 130%; height: 70%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(66,235,150,.55), transparent); filter: blur(30px); pointer-events: none; }
+    .noite > .w { position: relative; z-index: 1; }
+    .muesca { position: relative; z-index: 2; display: flex; justify-content: center; }
+    .muesca span { position: relative; display: inline-flex; align-items: center; gap: 10px; background: var(--fundo); color: var(--tinta); padding: 14px 30px 16px; border-radius: 0 0 26px 26px; font-weight: 700; font-size: 15.5px; }
+    .muesca span::before, .muesca span::after { content: ""; position: absolute; top: 0; width: 26px; height: 26px; }
+    .muesca span::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 25.5px, var(--fundo) 26px); }
+    .muesca span::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 25.5px, var(--fundo) 26px); }
+    .muesca svg { width: 20px; height: 20px; color: var(--verde); }
+    .produto { margin-top: 48px; border-radius: 28px; padding: 10px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+    .produto-in { background: #ECEFED; border-radius: 20px; overflow: hidden; color: var(--tinta); }
+    .abas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: #DDE2DF; }
+    .abas button { position: relative; padding: 16px 6px; font: 600 14px/1.25 inherit; color: var(--tinta-2); background: transparent; border: 0; border-right: 1px solid #C9D0CC; cursor: pointer; transition: background .2s, color .2s; }
+    .abas button:last-child { border-right: 0; }
+    .abas button:hover { background: rgba(255,255,255,.5); color: var(--tinta); }
+    .abas button[aria-selected="true"] { background: #F2F5F3; color: var(--tinta); }
+    .abas button::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--verde); transform: scaleX(0); transform-origin: left; }
+    .abas button[aria-selected="true"]::after { transform: scaleX(1); }
+    .abas.anda button[aria-selected="true"]::after { transform: scaleX(0); animation: enche var(--tempo, 7s) linear forwards; }
+    .abas.pausa button[aria-selected="true"]::after { animation: none; transform: scaleX(1); }
+    @keyframes enche { to { transform: scaleX(1); } }
+    .painel { display: grid; gap: 14px; padding: 14px; background: #F2F5F3; }
+    .painel[hidden] { display: none; }
+    .painel .cartao-escuro { background: linear-gradient(180deg, #1C2621, #121A16); color: #fff; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .painel .cartao-escuro h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; font-weight: 600; }
+    .painel .cartao-escuro li { position: relative; padding-left: 26px; font-size: 15px; color: rgba(255,255,255,.86); }
+    .painel .cartao-escuro li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: #0BA360 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+    .painel .cartao-escuro ul { display: grid; gap: 10px; }
+    .painel .cartao-escuro a { margin-top: auto; color: #7CF0B8; font-weight: 700; font-size: 15px; text-underline-offset: 4px; }
+    .vitrine { background: #fff; border-radius: 16px; overflow: hidden; display: grid; place-items: center; min-height: 260px; position: relative; border: 1px solid #E1E6E3; }
+    .vitrine img.larga { width: 100%; }
+    .fones { display: flex; gap: 16px; justify-content: center; align-items: flex-start; padding: 22px 16px 0; background: linear-gradient(180deg, #F7FAF8, #E8F0EC); width: 100%; height: 100%; overflow: hidden; }
+    .fone { width: min(46%, 220px); border: 5px solid #121A16; border-bottom: 0; border-radius: 26px 26px 0 0; overflow: hidden; background: #fff; box-shadow: 0 20px 40px -18px rgba(14,21,18,.45); flex: none; }
+    .fone.maior { width: min(56%, 250px); }
+    .fones .fone:nth-child(2) { margin-top: 22px; }
+    .com-fone { position: absolute; right: 4%; bottom: -2px; width: 22%; min-width: 96px; }
+    .com-fone .fone { width: 100%; }
 
-    /* Selos (fundo sólido, letra por contraste) */
-    .selo { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
-    .selo.verde { background: #067A48; color: #fff; }
-    .selo.amarelo { background: #FFC21A; color: #000; }
-    .selo.vermelho { background: #DC1F26; color: #fff; }
-    .selo.rosa { background: #DB0A7B; color: #fff; }
-    .selo.azul { background: #2563EB; color: #fff; }
-    .selo.cinza { background: #ECEBE7; color: #141414; }
+    /* Problema */
+    .problema .duas { display: grid; gap: 36px; align-items: center; }
+    .dores { display: grid; gap: 10px; }
+    .dores li { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 16px 18px; font-weight: 600; box-shadow: var(--sombra); }
+    .dores li::before { content: ""; flex: none; width: 26px; height: 26px; border-radius: 9px; background: #FDEBE8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M9 9l8 8M17 9l-8 8' stroke='%23C0392B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat; }
 
-    /* Seções */
-    section { padding: 72px 0; }
-    .divisa { border-top: 1px solid var(--linha); }
-    .rotulo { font-size: 14px; color: var(--tinta-3); margin: 0 0 14px; }
-    h2 { font-size: clamp(28px, 7.4vw, 44px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 16px; text-wrap: balance; max-width: 18em; }
-    .lead { font-size: 17.5px; color: var(--tinta-2); margin: 0; max-width: 34em; }
-    .cabeca-secao { margin-bottom: 40px; }
+    /* Carrossel de papéis */
+    .papeis-topo { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .setas { display: none; gap: 8px; }
+    .setas button { width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--linha); background: #fff; cursor: pointer; display: grid; place-items: center; transition: background .2s, transform .2s; }
+    .setas button:hover:not(:disabled) { background: var(--claro-verde); transform: translateY(-1px); }
+    .setas button:disabled { opacity: .4; cursor: default; }
+    .setas svg { width: 18px; height: 18px; }
+    .trilho { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 22px; margin: 0 calc(var(--lado) * -1); padding-inline: var(--lado); scrollbar-width: none; }
+    .trilho::-webkit-scrollbar { display: none; }
+    .papel { flex: 0 0 min(82%, 290px); scroll-snap-align: start; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px 14px 22px; box-shadow: var(--sombra); transition: transform .25s ease, box-shadow .25s ease; }
+    .papel:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(14,21,18,.28); }
+    .papel .arte { height: 190px; display: grid; place-items: center; }
+    .papel svg.iso { width: 80%; height: 100%; overflow: visible; }
+    .papel h3 { font-size: 19px; letter-spacing: -.02em; margin: 6px 10px 6px; font-weight: 700; }
+    .papel p { font-size: 14.5px; color: var(--tinta-2); margin: 0 10px; }
 
-    /* Lista com linhas finas */
-    /* O problema: cartão verde com balões de conversa de vários tamanhos, flutuando devagar */
-    .caixa-verde { --verde-fundo: #05603A; position: relative; overflow: hidden; border-radius: 32px; padding: 44px 24px; color: #fff;
-      background: radial-gradient(120% 90% at 85% 10%, #0A8F55 0%, transparent 60%), linear-gradient(150deg, #067A48 0%, #05603A 100%); }
-    .caixa-verde > .duas { position: relative; }
-    .caixa-verde .rotulo { color: rgba(255,255,255,.78); }
-    .caixa-verde h2 { color: #fff; }
-    .caixa-verde .lead { color: rgba(255,255,255,.88); }
-    .caixa-verde .linhas { border-top-color: rgba(255,255,255,.22); }
-    .caixa-verde .linhas li { border-bottom-color: rgba(255,255,255,.22); color: #fff; }
-    .baloes { position: absolute; inset: 0; pointer-events: none; }
-    .balao { position: absolute; color: rgba(255,255,255,.13); animation: flutuar 9s ease-in-out infinite; }
-    .balao svg { width: 100%; height: 100%; display: block; }
-    .balao.b1 { width: 120px; height: 120px; right: -24px; top: -20px; animation-duration: 11s; color: rgba(255,255,255,.16); }
-    .balao.b2 { width: 54px; height: 54px; right: 26%; top: 18px; animation-delay: -2s; }
-    .balao.b3 { width: 34px; height: 34px; left: 46%; top: 46%; animation-delay: -4s; color: rgba(255,255,255,.2); }
-    .balao.b4 { width: 88px; height: 88px; left: -18px; bottom: -14px; animation-duration: 12s; }
-    .balao.b5 { width: 26px; height: 26px; left: 30%; bottom: 22px; animation-delay: -6s; color: rgba(255,255,255,.22); }
-    .balao.b6 { width: 64px; height: 64px; right: 3%; bottom: 6%; animation-delay: -3s; color: rgba(255,255,255,.1); }
-    .balao.b7 { width: 40px; height: 40px; left: 8%; top: 22px; animation-delay: -5s; color: rgba(255,255,255,.18); }
-    .balao.b8 { width: 150px; height: 150px; right: 30%; bottom: -60px; animation-duration: 14s; color: rgba(255,255,255,.09); }
-    .balao.b9 { width: 22px; height: 22px; right: 18%; top: 44%; animation-delay: -7s; color: rgba(255,255,255,.24); }
-    @keyframes flutuar { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
-    @media (prefers-reduced-motion: reduce) { .balao { animation: none; } }
-    @media print { .caixa-verde { background: #fff; color: #141414; } .baloes { display: none; } }
-    .linhas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
-    .linhas li { padding: 18px 0; border-bottom: 1px solid var(--linha); font-size: 17px; }
-    .duas { display: grid; gap: 32px; }
+    /* Como funciona */
+    .passos { display: grid; gap: 14px; counter-reset: p; }
+    .passo { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 26px; box-shadow: var(--sombra); counter-increment: p; }
+    .passo::before { content: "0" counter(p); display: inline-block; font-weight: 800; font-size: 14px; color: var(--verde-texto); background: var(--claro-verde); padding: 4px 10px; border-radius: 8px; margin-bottom: 16px; }
+    .passo h3 { font-size: 20px; letter-spacing: -.02em; margin-bottom: 8px; }
+    .passo p { color: var(--tinta-2); font-size: 15.5px; }
+    .tela-video { position: relative; background: #FAFCFB; border-radius: 18px; overflow: hidden; border: 1px solid var(--linha); box-shadow: 0 30px 70px -34px rgba(14,21,18,.5); }
+    .video-moldura { margin-top: 28px; padding: 10px; border-radius: 28px; background: linear-gradient(180deg, #fff, #EEF3F0); border: 1px solid var(--linha); }
+    .tela-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; cursor: pointer; }
+    .progresso-video { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(14,21,18,.1); }
+    .progresso-video i { display: block; height: 100%; width: 0; background: var(--verde); }
+    .exemplo { margin-top: 12px; font-size: 13.5px; color: var(--tinta-3); text-align: center; }
 
-    /* Passos */
-    .passos { display: grid; gap: 0; border-top: 1px solid var(--linha); }
-    .passo { padding: 26px 0; border-bottom: 1px solid var(--linha); }
-    .passo .n { font-size: 14px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
-    .passo h3 { margin: 8px 0 6px; font-size: 20px; letter-spacing: -0.02em; font-weight: 600; }
-    .passo p { margin: 0; color: var(--tinta-2); }
+    /* Bento */
+    .bento { display: grid; gap: 14px; }
+    .cartao { position: relative; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 24px; box-shadow: var(--sombra); overflow: hidden; display: flex; flex-direction: column; gap: 10px; transition: transform .25s ease, box-shadow .25s ease; --x: 50%; --y: 0%; }
+    .cartao::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(260px circle at var(--x) var(--y), rgba(11,163,96,.14), transparent 70%); }
+    .cartao:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -22px rgba(14,21,18,.3); }
+    .cartao:hover::after { opacity: 1; }
+    .cartao h3 { font-size: 18.5px; letter-spacing: -.02em; line-height: 1.25; font-weight: 700; }
+    .cartao p { font-size: 15px; color: var(--tinta-2); }
+    .cartao .arte { min-height: 150px; margin: -4px -4px 8px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; }
+    .cartao.verde { color: #fff; border-color: transparent; background: radial-gradient(120% 90% at 20% 0%, #0BA360, #065B37 45%, #04110C 100%); }
+    .cartao.verde::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.3) 1px, transparent 1.3px); background-size: 6px 6px; -webkit-mask-image: linear-gradient(160deg, #000, transparent 60%); mask-image: linear-gradient(160deg, #000, transparent 60%); pointer-events: none; }
+    .cartao.verde p { color: rgba(255,255,255,.84); }
+    .cartao.verde > * { position: relative; }
+    .selo { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--claro-verde); color: var(--verde-texto); white-space: nowrap; }
+    .selo.novo { background: var(--claro-verde); }
+    .selo.breve { background: #E8EEFB; color: #2A4A9B; }
+    .selo.vermelho { background: #FDE7E4; color: #A12A1E; }
+    .selo.ambar { background: #FFF1CC; color: #7A5200; }
+    .selo.escuro { background: #121A16; color: #fff; }
+    .selo.verdao { background: #0BA360; color: #fff; }
+    .cartao.verde .selo { background: rgba(255,255,255,.16); color: #fff; }
+    .tit-novo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .barra-fake { height: 10px; border-radius: 6px; background: #E9EEEB; width: 100%; }
+    .barra-fake.b2 { width: 72%; } .barra-fake.b3 { width: 48%; }
+    .linha-fake { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 14px; border: 1px solid var(--linha); border-radius: 12px; font-size: 13.5px; font-weight: 600; background: #FBFCFB; }
+    .tudo-mais { margin-top: 28px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 900px) { .tudo-mais { grid-template-columns: 1fr 1fr; } }
+    .tudo-mais li { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #fff; border: 1px solid var(--linha); border-radius: 14px; font-size: 14.5px; font-weight: 600; }
+    .tudo-mais li svg { width: 20px; height: 20px; color: var(--verde-texto); flex: none; }
+    .tudo-mais li small { font-weight: 500; color: var(--tinta-3); font-size: 13px; display: block; line-height: 1.3; }
 
-    /* Quadro */
-    /* foto do quadro numa janela de navegador */
-    .janela { margin: 40px 0 0; background: var(--cartao); border: 1px solid var(--linha); border-radius: 24px; overflow: hidden; }
-    .janela .barra-janela { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--linha); }
-    .janela .barra-janela i { width: 10px; height: 10px; border-radius: 50%; background: var(--linha); }
-    .janela .barra-janela span { margin-left: 10px; font-size: 13px; color: var(--tinta-3); }
-    .janela .rolar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .tela-video { position: relative; background: #FAFCFB; }
-    .tela-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
-    /* barra de andamento do vídeo: anda rápido no começo e devagar no fim */
-    .progresso-video { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(20,20,20,.12); }
-    .progresso-video i { display: block; height: 100%; width: 0; background: #0BA360; border-radius: 0 999px 999px 0; }
-    .video-janela .barra-janela { padding: 6px 6px 6px 16px; }
-    .video-janela .barra-janela span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .controles-video { display: flex; gap: 6px; margin-left: auto; }
-    .botao-video { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; min-width: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linha); background: #fff; color: var(--tinta); font: 600 14.5px/1 inherit; cursor: pointer; }
-    .botao-video svg { width: 16px; height: 16px; }
-    .botao-video.so-icone { padding: 0; width: 44px; }
-    @media (min-width: 900px) { .so-celular { display: none; } }
-    @media (max-width: 599px) { .botao-video span { display: none; } .botao-video { padding: 0; width: 44px; } }
-    .janela img { display: block; width: 100%; min-width: 760px; height: auto; }
-    .janela img.inteira { min-width: 0; }
-    .dica-arrastar { font-size: 13.5px; color: var(--tinta-3); margin: 10px 0 0; }
+    /* Escala (números) */
+    .escuro { color: #fff; background: radial-gradient(70% 60% at 80% 0%, #0A7C4A 0%, transparent 60%), radial-gradient(60% 60% at 10% 100%, #07502F 0%, transparent 65%), #04110C; overflow: hidden; }
+    .escuro::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.3px); background-size: 8px 8px; -webkit-mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent); mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent); }
+    .escuro > .w { position: relative; }
+    .escuro .lead { color: rgba(255,255,255,.78); }
+    .centro { text-align: center; }
+    .centro .lead { margin-inline: auto; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 560px; margin: 40px auto 0; perspective: 800px; }
+    .tile { aspect-ratio: 1; border-radius: 22%; display: grid; place-items: center; background: linear-gradient(160deg, rgba(255,255,255,.18), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 30px -14px rgba(0,0,0,.6); backdrop-filter: blur(6px); animation: tile 6s ease-in-out infinite; animation-delay: calc(var(--i) * -.7s); }
+    .tile svg { width: 42%; height: 42%; color: #fff; }
+    .tile.destaque { background: linear-gradient(160deg, #3EE39A, #0BA360); box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 0 40px rgba(62,227,154,.55); }
+    @keyframes tile { 50% { transform: translateY(-7px); } }
+    .numeros { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
+    .numero { padding: 22px 12px; text-align: center; border-top: 1px dashed rgba(255,255,255,.22); }
+    .numero:nth-child(odd) { border-right: 1px dashed rgba(255,255,255,.22); }
+    .numero b { display: block; font-size: clamp(38px, 7vw, 60px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
+    .numero > span { font-size: 14.5px; color: rgba(255,255,255,.78); }
 
-    /* Sua marca: três telas de verdade, cada uma com uma escolha diferente */
-    /* vitrine: um celular grande; com várias telas, vira carrossel (arrastar, setas e pontinhos) */
-    .vitrine { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
-    .vitrine figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .vitrine figcaption { font-size: 14px; color: var(--tinta-3); text-align: center; }
-    .vitrine .iphone { --w: min(70vw, 280px); }
-    .carrossel { display: flex; width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .carrossel::-webkit-scrollbar { display: none; }
-    .carrossel figure { flex: 0 0 100%; scroll-snap-align: center; padding: 2px 0; }
-    .controles { display: flex; align-items: center; gap: 8px; }
-    .controles .seta { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--linha); background: #fff; color: var(--tinta); display: grid; place-items: center; cursor: pointer; }
-    .controles .seta svg { width: 20px; height: 20px; }
-    .pontos { display: flex; }
-    .pontos button { width: 26px; height: 48px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; }
-    .pontos button::after { content: ""; width: 8px; height: 8px; border-radius: 999px; background: #CFCCC4; transition: width .2s ease, background .2s ease; }
-    .pontos button[aria-current="true"]::after { width: 20px; background: var(--tinta); }
-    @media (prefers-reduced-motion: reduce) { .carrossel { scroll-behavior: auto; } .pontos button::after { transition: none; } }
-    .escolhas { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--linha); }
-    .escolhas li { padding: 13px 0; border-bottom: 1px solid var(--linha); font-size: 16px; color: var(--tinta-2); }
-    .escolhas li strong { color: var(--tinta); font-weight: 600; }
+    /* Linhas de recurso (anamnese, agenda) */
+    .recurso { display: grid; gap: 28px; align-items: center; }
+    .recurso + .recurso { margin-top: 72px; }
+    .recurso .texto h2 { margin-bottom: 14px; }
+    .checks { display: grid; gap: 12px; margin-top: 22px; }
+    .checks li { position: relative; padding-left: 32px; font-size: 16px; color: var(--tinta-2); }
+    .checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 8px; background: var(--claro-verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 7.5' fill='none' stroke='%2305603A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+    .escuro .checks li { color: rgba(255,255,255,.84); }
+    .escuro .checks li::before { background-color: rgba(255,255,255,.14); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 7.5' fill='none' stroke='%237CF0B8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    .palco { position: relative; border-radius: 28px; padding: 28px 18px 0; background: radial-gradient(90% 70% at 50% 100%, #CBEBDB, #EAF3EE 70%); border: 1px solid #D8E8DF; display: flex; gap: 16px; justify-content: center; align-items: flex-start; overflow: hidden; min-height: 360px; }
+    .escuro .palco { background: radial-gradient(90% 70% at 50% 100%, rgba(11,163,96,.55), rgba(255,255,255,.04) 75%); border-color: rgba(255,255,255,.18); }
+    .palco .fone { width: min(62%, 250px); }
+    .palco.dupla .fone { width: min(44%, 200px); }
+    .palco.dupla .fone:nth-child(2) { margin-top: 26px; }
+    .palco .fone, .palco img.larga { transition: transform .5s ease; }
+    .palco:hover .fone:first-child { transform: translateY(-6px) rotate(-1deg); }
+    .palco:hover .fone:nth-child(2) { transform: translateY(-10px) rotate(1deg); }
+    .baloes-demo { display: grid; gap: 10px; margin-top: 22px; max-width: 420px; }
+    .balao { max-width: 82%; padding: 11px 15px; border-radius: 18px; font-size: 14.5px; font-weight: 500; opacity: 1; }
+    .balao.eles { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); border-bottom-left-radius: 6px; }
+    .balao.eu { background: #fff; color: var(--tinta); margin-left: auto; border-bottom-right-radius: 6px; }
+    .balao small { display: block; font-size: 12px; opacity: .7; margin-bottom: 2px; font-weight: 700; }
+    .js .baloes-demo .balao { opacity: 0; transform: translateY(10px) scale(.98); }
+    .js .baloes-demo.vis .balao { animation: balao .5s ease forwards; animation-delay: calc(var(--n) * .55s); }
+    @keyframes balao { to { opacity: 1; transform: none; } }
+
+    /* Dois cartões (marca e cobrança) */
+    .dois { display: grid; gap: 14px; }
+    .dois .cartao { padding: 30px; gap: 14px; }
+    .dois .cartao h3 { font-size: 26px; letter-spacing: -.03em; }
+    .dois .cartao p { font-size: 16px; }
+    .pedidos-cobrar { display: grid; gap: 10px; margin-top: 8px; }
+    .pedidos-cobrar li { display: flex; gap: 12px; align-items: baseline; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 14px; background: #FBFCFB; }
+    .pedidos-cobrar strong { font-size: 15px; white-space: nowrap; }
+    .pedidos-cobrar span { font-size: 14px; color: var(--tinta-2); }
+    .nota-cobrar { font-size: 14.5px; color: var(--tinta-2); margin-top: 8px; }
 
     /* Segurança */
-    .grade-texto { display: grid; gap: 0; border-top: 1px solid var(--linha); }
-    .grade-texto > div { padding: 24px 0; border-bottom: 1px solid var(--linha); }
-    .grade-texto h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
-    .grade-texto p { margin: 0; color: var(--tinta-2); }
-    .rotulo .selo, .grade-texto h3 .selo { margin-left: 6px; vertical-align: 1px; letter-spacing: 0; text-transform: none; }
-    .testar { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--tinta-2); text-decoration: underline; text-underline-offset: 3px; }
-    .nota-cobrar { margin: 28px 0 0; max-width: 46em; font-size: 15px; color: var(--tinta-2); }
+    .seguranca { background: #04110C; color: #fff; overflow: hidden; padding-bottom: 88px; }
+    .arco { position: relative; max-width: 780px; margin: 10px auto 0; aspect-ratio: 2 / 1; overflow: hidden; }
+    .arco::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 200deg at 50% 50%, #04110C, #0BA360, #3EE39A, #0BA360, #04301D, #04110C 60%); box-shadow: 0 0 90px rgba(62,227,154,.45), inset 0 0 60px rgba(0,0,0,.6); animation: gira 18s linear infinite; }
+    .arco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, #04110C 98%); }
+    @keyframes gira { to { transform: rotate(360deg); } }
+    .arco .dentro { position: absolute; inset: auto 0 14% 0; z-index: 2; text-align: center; }
+    .arco .dentro b { display: block; font-size: clamp(34px, 6vw, 62px); letter-spacing: -.04em; font-weight: 700; line-height: 1.1; }
+    .arco .dentro span { color: rgba(255,255,255,.7); font-size: 15px; }
+    .selos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 12px; margin-top: 8px; }
+    .selo-c { text-align: center; padding: 8px; }
+    .selo-c .bola { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%, #1CBB74, #06512F 70%); box-shadow: 0 0 0 8px rgba(11,163,96,.14), 0 0 36px rgba(11,163,96,.4); }
+    .selo-c .bola svg { width: 34px; height: 34px; color: #fff; }
+    .selo-c h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; letter-spacing: -.01em; }
+    .selo-c p { font-size: 14px; color: rgba(255,255,255,.72); }
+    .mais-seguranca { margin-top: 44px; display: grid; gap: 12px; }
+    .mais-seguranca div { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); border-radius: 18px; padding: 20px; }
+    .mais-seguranca h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+    .mais-seguranca p { font-size: 14.5px; color: rgba(255,255,255,.74); }
 
-    .especialidades { margin: 0; color: var(--tinta-2); font-size: 18px; line-height: 1.9; max-width: 40em; }
-
-    /* Acessibilidade: pular para o conteúdo e foco sempre visível */
-    .pular { position: absolute; left: 12px; top: -64px; z-index: 100; background: var(--tinta); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; }
-    .pular:focus { top: 12px; }
-    :focus-visible { outline: 3px solid var(--verde-texto); outline-offset: 3px; border-radius: 6px; }
-    .caixa-verde :focus-visible { outline-color: #fff; }
-    main:focus { outline: none; }
-    .especialidades a { color: var(--verde-texto); text-underline-offset: 4px; }
-    .leia-mais { margin: 18px 0 0; font-size: 15.5px; }
-    .leia-mais a { color: var(--verde-texto); text-underline-offset: 3px; }
-    .caixa-verde .leia-mais a { color: #fff; }
-    .conversar { margin: 8px 0 0; font-size: 14.5px; color: var(--tinta-2); }
-    .conversar a { color: var(--verde-texto); text-underline-offset: 3px; }
+    /* Integrações e especialidades */
+    .fontes { display: grid; gap: 12px; }
+    .fonte { background: #fff; border: 1px solid var(--linha); border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: center; box-shadow: var(--sombra); transition: transform .25s; }
+    .fonte:hover { transform: translateY(-3px); }
+    .fonte .ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(160deg, #E9F8F0, #D4EFE1); color: var(--verde-texto); }
+    .fonte .ic svg { width: 22px; height: 22px; }
+    .fonte b { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 16px; }
+    .fonte span.d { display: block; font-size: 14px; color: var(--tinta-2); }
+    .esp { overflow: hidden; padding: 40px 0 0; }
+    .esp .rotulo { text-align: center; }
+    .marquee { display: flex; gap: 12px; width: max-content; animation: corre 40s linear infinite; padding: 6px 0 14px; }
+    .marquee:hover { animation-play-state: paused; }
+    .marquee a, .marquee span.p { flex: none; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--linha); background: #fff; font-weight: 700; font-size: 15.5px; text-decoration: none; }
+    .marquee a { color: var(--verde-texto); }
+    .marquee span.p { color: var(--tinta-2); }
+    .marquee a:hover { background: var(--claro-verde); }
+    @keyframes corre { to { transform: translateX(-50%); } }
 
     /* Planos */
-    .planos { display: grid; gap: 16px; }
-    .plano { background: var(--cartao); border: 1px solid var(--linha); border-radius: 28px; padding: 30px 26px; display: flex; flex-direction: column; }
-    .plano.destaque { border-color: var(--tinta); }
-    .plano .topo-plano { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .plano h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
-    .plano .tag { font-size: 12.5px; font-weight: 600; color: var(--verde-texto); background: #E9F6EF; padding: 4px 10px; border-radius: 999px; }
-    .plano .para { margin: 6px 0 0; color: var(--tinta-2); font-size: 15px; }
-    .periodo { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 24px; border: 1px solid var(--linha); border-radius: 999px; background: var(--cartao); }
-    .periodo button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--tinta-2); cursor: pointer; }
-    .periodo button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
-    .periodo button { line-height: 1.15; }
-    .periodo button small { display: block; font-size: 12px; font-weight: 500; opacity: .75; }
-    .plano .lancamento { margin: 24px 0 0; font-size: 13.5px; color: var(--tinta-3); }
-    .plano .lancamento s { color: var(--tinta-3); }
-    .plano .valor { display: flex; align-items: baseline; gap: 6px; margin: 6px 0 4px; }
-    .plano .valor .n { font-size: 48px; font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
-    .plano .valor .m { font-size: 15px; color: var(--tinta-3); }
-    .plano .detalhe { color: var(--tinta-3); font-size: 14px; margin: 0 0 22px; }
-    .plano ul { list-style: none; padding: 0; margin: 0 0 28px; border-top: 1px solid var(--linha); }
-    .plano li { padding: 12px 0; border-bottom: 1px solid var(--linha); font-size: 15.5px; color: var(--tinta-2); }
-    .plano li strong { color: var(--tinta); font-weight: 600; }
-    .plano .botao { margin-top: auto; }
-    .nos-dois { margin-top: 28px; color: var(--tinta-2); font-size: 15.5px; max-width: 46em; }
-    .nos-dois strong { color: var(--tinta); font-weight: 600; }
+    .periodo { display: inline-flex; padding: 5px; border-radius: 16px; background: #E9ECEA; margin: 0 0 28px; }
+    .periodo button { border: 0; background: transparent; padding: 10px 20px; border-radius: 12px; font: 700 15px/1 inherit; color: var(--tinta-2); cursor: pointer; }
+    .periodo button small { margin-left: 6px; color: var(--verde-texto); font-weight: 700; }
+    .periodo button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 8px -2px rgba(14,21,18,.2); }
+    .planos { display: grid; gap: 14px; }
+    .plano { position: relative; background: #fff; border: 1px solid var(--linha); border-radius: 26px; padding: 32px 28px; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 4px; }
+    .plano.destaque { color: #fff; border-color: transparent; background: radial-gradient(120% 80% at 80% 0%, #0A9A5C, #065B37 45%, #04110C 100%); box-shadow: 0 40px 70px -34px rgba(5,96,58,.8); }
+    .plano.destaque::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.3px); background-size: 7px 7px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 55%); mask-image: linear-gradient(200deg, #000, transparent 55%); pointer-events: none; }
+    .plano > * { position: relative; }
+    .topo-plano { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .plano h3 { font-size: 24px; letter-spacing: -.03em; }
+    .tag { font-size: 12.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); }
+    .para { color: var(--tinta-2); font-size: 15.5px; }
+    .plano.destaque .para, .plano.destaque .lancamento, .plano.destaque .detalhe { color: rgba(255,255,255,.8); }
+    .lancamento { margin-top: 18px; font-size: 14px; color: var(--tinta-3); }
+    .valor { display: flex; align-items: baseline; gap: 6px; }
+    .valor .n { font-size: 54px; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
+    .valor .m { font-size: 17px; color: var(--tinta-2); font-weight: 600; }
+    .plano.destaque .valor .m { color: rgba(255,255,255,.8); }
+    .detalhe { font-size: 14px; color: var(--tinta-3); margin-bottom: 18px; }
+    .plano ul { display: grid; gap: 10px; margin: 8px 0 26px; }
+    .plano li { position: relative; padding-left: 28px; font-size: 15.5px; }
+    .plano li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 7px; background: var(--claro-verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.7 2.6L13 6.3' fill='none' stroke='%2305603A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+    .plano.destaque li::before { background-color: rgba(255,255,255,.18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.7 2.6L13 6.3' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    .plano .btn { margin-top: auto; }
+    .plano.destaque .btn { background: #fff; color: var(--verde-escuro); border-color: #fff; box-shadow: 0 10px 24px -10px rgba(0,0,0,.6); }
+    .testar { display: flex; justify-content: center; align-items: center; min-height: 44px; font-size: 14.5px; font-weight: 700; color: var(--tinta-2); text-underline-offset: 4px; }
+    .plano.destaque .testar { color: rgba(255,255,255,.9); }
+    .nos-dois { margin-top: 22px; max-width: 52em; font-size: 15px; color: var(--tinta-2); }
+    .nos-dois a { color: var(--verde-texto); font-weight: 700; text-underline-offset: 3px; }
+    .nos-dois .selo { margin-right: 6px; }
 
     /* Perguntas */
-    .perguntas { border-top: 1px solid var(--linha); }
-    details { border-bottom: 1px solid var(--linha); }
-    summary { cursor: pointer; font-weight: 500; font-size: 17px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; min-height: 56px; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; font-size: 22px; font-weight: 300; color: var(--tinta-3); line-height: 1; transition: transform .2s ease; }
-    details[open] summary::after { transform: rotate(45deg); }
-    details p { color: var(--tinta-2); margin: 0; padding: 0 0 22px; max-width: 40em; }
+    .faq { display: grid; gap: 10px; }
+    .faq details { background: #fff; border: 1px solid var(--linha); border-radius: 18px; padding: 0 22px; transition: box-shadow .2s, border-color .2s; }
+    .faq details[open] { border-color: #BFE3CF; box-shadow: var(--sombra); }
+    .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 700; font-size: 16.5px; min-height: 56px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 10px; background: var(--claro-verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8 14h12M14 8v12' stroke='%2305603A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat; transition: transform .25s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { padding: 0 0 22px; color: var(--tinta-2); font-size: 16px; max-width: 46em; }
 
-    /* Fim */
-    .fim { text-align: center; padding: 96px 0; }
-    .fim h2 { margin-left: auto; margin-right: auto; }
-    .fim .lead { margin: 0 auto 32px; }
-    .fim .acoes { max-width: 380px; margin: 0 auto; }
+    /* Fecho com anéis */
+    .fecho { padding: 0; background: linear-gradient(180deg, var(--fundo) 0, #B8EDD3 18%, #0BA360 52%, #04110C 100%); }
+    .fecho .w { padding-top: 90px; padding-bottom: 120px; }
+    .cartao-fecho { position: relative; overflow: hidden; border-radius: 28px; background: var(--fundo); padding: 64px 24px; text-align: center; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.6); }
+    .cartao-fecho::before, .cartao-fecho::after { content: ""; position: absolute; top: 50%; width: 520px; height: 520px; border-radius: 50%; transform: translateY(-50%); background: repeating-conic-gradient(rgba(11,163,96,.7) 0 .8deg, transparent .8deg 3deg); -webkit-mask-image: radial-gradient(circle, transparent 66%, #000 67%, #000 74%, transparent 75%); mask-image: radial-gradient(circle, transparent 66%, #000 67%, #000 74%, transparent 75%); animation: anel 40s linear infinite; pointer-events: none; }
+    .cartao-fecho::before { left: -470px; }
+    .cartao-fecho::after { right: -470px; animation-direction: reverse; }
+    @keyframes anel { to { transform: translateY(-50%) rotate(360deg); } }
+    .cartao-fecho > * { position: relative; z-index: 1; }
+    .cartao-fecho .peca { width: 64px; height: 64px; font-size: 64px; margin: 0 auto 22px; display: grid; }
+    .cartao-fecho h2 { max-width: 13em; margin: 0 auto; }
+    .cartao-fecho .lead { margin: 16px auto 0; max-width: 30em; }
+    .cartao-fecho .acoes { justify-content: center; }
 
-    footer { padding: 48px 0 calc(104px + env(safe-area-inset-bottom)); color: var(--tinta-2); font-size: 14.5px; border-top: 1px solid var(--linha); }
-    footer .rodape-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
-    footer .rodape-marca { grid-column: 1 / -1; }
-    footer .rodape-marca strong { display: block; color: var(--tinta); font-size: 17px; margin-bottom: 6px; }
-    footer .rodape-marca p { margin: 0 0 6px; max-width: 30em; }
-    footer .rodape-titulo { margin: 0 0 10px; color: var(--tinta); font-weight: 600; }
-    footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-    footer li a { display: inline-block; padding: 5px 0; }
-    footer a { text-underline-offset: 3px; }
-    footer .rodape-fim { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--linha); color: var(--tinta-3); }
+    /* Rodapé */
+    footer { background: #04110C; color: rgba(255,255,255,.76); font-size: 14.5px; padding: 56px 0 0; overflow: hidden; }
+    footer .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 24px; padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    footer .marca { grid-column: 1 / -1; }
+    footer .marca .logo { color: #fff; }
+    footer .marca p { margin-top: 12px; max-width: 28em; }
+    footer .t { color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+    footer ul { display: grid; gap: 2px; }
+    footer li a { display: inline-block; padding: 6px 0; text-decoration: none; }
+    footer li a:hover, footer .marca a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+    footer .fim { padding: 22px 0; color: rgba(255,255,255,.62); }
+    .gigante { display: block; text-align: center; font-weight: 800; font-size: clamp(84px, 24vw, 340px); line-height: .82; letter-spacing: -.06em; margin: 0 0 -.1em; user-select: none;
+      background: radial-gradient(rgba(4,17,12,.5) 1px, transparent 1.7px) 0 0 / 6px 6px, linear-gradient(180deg, #3EE39A 0%, #0BA360 45%, #04301D 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-    /* Celular: ações fixas no rodapé, ao alcance do polegar */
-    .barra-celular {
-      position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; gap: 8px;
-      padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-      background: rgba(248, 247, 244, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--linha);
-      transform: translateY(110%); transition: transform .25s ease;
-    }
+    /* Barra do celular */
+    .barra-celular { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: rgba(248,247,244,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--linha); transform: translateY(110%); transition: transform .25s ease; }
     .barra-celular.visivel { transform: none; }
-    .barra-celular .botao { flex: 1; }
+    .barra-celular .btn { flex: 1; }
 
-    @media (min-width: 600px) {
-      .acoes { display: flex; flex-wrap: wrap; }
+    /* Entrada ao rolar */
+    .js [data-r] { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .js [data-r].vis { opacity: 1; transform: none; }
+
+    @media (min-width: 640px) {
+      .passos { grid-template-columns: repeat(3, 1fr); }
+      .papel { flex-basis: 290px; }
+      .selos { grid-template-columns: repeat(4, 1fr); }
+      .mais-seguranca { grid-template-columns: repeat(3, 1fr); }
+      .fontes { grid-template-columns: 1fr 1fr; }
+      .numeros { grid-template-columns: repeat(4, 1fr); }
+      .numero { border-top: 0; border-right: 1px dashed rgba(255,255,255,.22); }
+      .numero:nth-child(odd) { border-right: 1px dashed rgba(255,255,255,.22); }
+      .numero:last-child { border-right: 0; }
     }
     @media (min-width: 900px) {
       :root { --lado: 32px; }
-      nav.links { display: flex; }
-      .so-computador { display: inline-flex !important; }
-      .abertura { padding: 88px 0 72px; }
-      .abertura .envoltorio { grid-template-columns: 1.15fr .85fr; gap: 64px; }
-      .abertura p.sub { font-size: 19px; }
-      .iphone { --w: 300px; }
       section { padding: 112px 0; }
-      .duas { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
-      .caixa-verde { padding: 72px 64px; }
-      .passos { grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 0; }
-      .passo { border-bottom: 0; border-top: 1px solid var(--linha); }
-      .janela { margin-top: 64px; }
-      .janela img { min-width: 0; }
-      .dica-arrastar { display: block; }
-      .vitrine .iphone { --w: 300px; }
-      /* o celular acompanha o texto enquanto a página rola */
-      .duas > .vitrine { position: sticky; top: 112px; }
-      .grade-texto { grid-template-columns: 1fr 1fr; column-gap: 64px; }
-      .planos { grid-template-columns: 1fr 1fr; gap: 20px; }
-      .plano { padding: 38px 36px; }
-      .fim { padding: 140px 0; }
-      footer { padding-bottom: 48px; }
-      footer .rodape-grade { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
-      footer .rodape-marca { grid-column: auto; }
+      nav.links { display: flex; }
+      .so-pc { display: inline-flex !important; }
       .barra-celular { display: none; }
+      .abertura { padding: 72px 0 120px; }
+      .abertura .duas { grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: end; margin-top: 12px; }
+      .cabeca { grid-template-columns: 1.1fr .9fr; gap: 60px; }
+      .setas { display: flex; }
+      .painel { grid-template-columns: .8fr 1.7fr; padding: 16px; gap: 16px; }
+      .painel.inverso { grid-template-columns: .8fr 1.7fr; }
+      .abas button { font-size: 15.5px; padding: 20px 10px; }
+      .problema .duas { grid-template-columns: 1fr 1fr; gap: 80px; }
+      .bento { grid-template-columns: repeat(6, 1fr); }
+      .bento .c2 { grid-column: span 2; } .bento .c3 { grid-column: span 3; } .bento .c4 { grid-column: span 4; }
+      .recurso { grid-template-columns: 1fr 1fr; gap: 80px; }
+      .recurso.inverso .palco { order: -1; }
+      .dois { grid-template-columns: 1fr 1fr; }
+      .planos { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .plano { padding: 40px 38px; }
+      .faq-grade { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+      .fontes { grid-template-columns: repeat(3, 1fr); }
+      .tiles { gap: 16px; }
+      footer .grade { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+      footer .marca { grid-column: auto; }
+      .cartao-fecho { padding: 96px 24px; }
+      .cartao-fecho::before { left: -260px; } .cartao-fecho::after { right: -260px; }
     }
-    @media (orientation: landscape) and (max-height: 500px) {
-      .abertura .envoltorio { grid-template-columns: 1.2fr .8fr; gap: 24px; }
-      h1 { font-size: 38px; }
-      .iphone { --w: 220px; }
+    @media (min-width: 1100px) {
+      .papel { flex-basis: 268px; }
+      .trilho { margin: 0; padding-inline: 2px; }
+    }
+    @media (max-width: 639px) {
+      .abas { grid-template-columns: none; display: flex; overflow-x: auto; scrollbar-width: none; }
+      .abas::-webkit-scrollbar { display: none; }
+      .abas button { flex: 0 0 auto; padding: 16px 18px; white-space: nowrap; }
+      .noite { padding-bottom: 64px; }
+      .cartao-fecho::before, .cartao-fecho::after { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js [data-r], .js .baloes-demo .balao { opacity: 1 !important; transform: none !important; }
+      .marquee { width: auto; flex-wrap: wrap; justify-content: center; }
+      .marquee [aria-hidden="true"] { display: none; }
     }
-</style>
+  </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="cubo" viewBox="0 0 160 92"><polygon points="0,40 80,80 80,92 0,52" fill="#EDF2EF"/><polygon points="80,80 160,40 160,52 80,92" fill="#D9E3DE"/><polygon points="80,0 160,40 80,80 0,40" fill="#fff" stroke="#C5D1CB" stroke-width="1.5"/><polygon points="80,16 128,40 80,64 32,40" fill="none" stroke="#DCE5E0" stroke-width="1.5"/></symbol>
+    <symbol id="cubo-v" viewBox="0 0 160 92"><polygon points="0,40 80,80 80,92 0,52" fill="#067A47"/><polygon points="80,80 160,40 160,52 80,92" fill="#05603A"/><polygon points="80,0 160,40 80,80 0,40" fill="#0BA360"/><polygon points="80,16 128,40 80,64 32,40" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/><circle cx="80" cy="40" r="5" fill="#fff"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M8 4h8v3H8zM6 5H5v16h14V5h-1M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pal" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l9-9a5 5 0 0 1 7 7zM8.5 8.5l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17h12l-1.5-2v-4a4.5 4.5 0 0 0-9 0v4zM10 20h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" id="topo">
-  <div class="envoltorio">
+  <div class="w">
     <a class="logo" href="/" aria-label="Docpede, início">
       <svg viewBox="3.6 4.5 37 39" aria-hidden="true"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#0BA360" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#0BA360"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#D3F2E3"/></svg>
       docpede
@@ -482,462 +544,422 @@
       <a href="/blog/">Blog</a>
     </nav>
     <div class="topo-acoes">
-      <a class="botao texto pequeno" href="/app/entrar">Entrar</a>
-      <a class="botao pequeno so-computador" href="/app/criar-conta">Testar 14 dias grátis</a>
+      <a class="btn texto pequeno" href="/app/entrar">Entrar</a>
+      <a class="btn pequeno so-pc" href="/app/criar-conta">Testar 14 dias grátis</a>
     </div>
   </div>
 </header>
 
 <main id="conteudo" tabindex="-1">
-  <section class="abertura">
-    <div class="envoltorio">
-      <div>
-        <p class="sobre">Para médicos e secretárias</p>
-        <h1>Os pedidos dos seus pacientes, <span>fora do seu WhatsApp.</span></h1>
-        <p class="sub">Receita, atestado, laudo e pedido de exame chegam pelo celular do paciente, organizados num quadro só seu. Você decide cada pedido e o paciente recebe o documento com segurança, com a sua marca. E agora ele também se cadastra e marca a consulta sozinho.</p>
-        <div class="acoes" id="acoes-abertura">
-          <a class="botao" href="/app/criar-conta">Testar 14 dias grátis</a>
-          <a class="botao vazio" href="#planos">Ver planos</a>
-        </div>
-        <p class="nota">14 dias grátis, sem cartão. Depois, a partir de R$ 97 por mês. Sem fidelidade.</p>
-        <p class="conversar">Prefere ver antes de testar? <a href="#como-funciona">Veja como funciona</a> ou <a href="https://ig.me/m/doc.pede" rel="noopener">chame o Docpede no Instagram</a>.</p>
-      </div>
 
-      <div class="cena" role="img" aria-label="Tela do app do paciente no Docpede, com a marca do consultório: ele escolhe o tipo de pedido pelo celular">
-        <div class="iphone" aria-hidden="true">
-          <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
-          <div class="moldura">
-            <div class="tela">
-              <div class="ilha"></div>
-              <div class="barra-status escura">
-                <span>9:41</span>
-                <span class="icones">
-                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
-                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
-                </span>
-              </div>
-              <img class="foto" src="/img/paciente-inicio.webp" width="640" height="1385" alt="" fetchpriority="high">
-              <div class="indicador"></div>
+  <section class="abertura">
+    <div class="w">
+      <div class="duas">
+        <div class="esq">
+          <a class="chip-novo" href="#agenda"><b>Novo</b> Agenda e evolução da consulta <svg width="14" height="14" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <h1>Os pedidos dos seus pacientes, <span class="linha2 grad">fora do seu <span class="peca" aria-hidden="true"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#BFEBD6"/></svg></span> WhatsApp.</span></h1>
+        </div>
+        <div class="dir">
+          <p class="sub">Receita, atestado, laudo e pedido de exame chegam pelo celular do paciente, organizados num quadro só seu. Você decide cada pedido e o paciente recebe o documento com segurança, com a sua marca. E agora ele também se cadastra e marca a consulta sozinho.</p>
+          <div class="acoes" id="acoes-abertura">
+            <a class="btn" href="/app/criar-conta">Testar 14 dias grátis</a>
+            <a class="btn claro" href="#planos">Ver planos</a>
+          </div>
+          <p class="nota">14 dias grátis, sem cartão. Depois, a partir de R$ 97 por mês. Sem fidelidade.</p>
+          <p class="conversar">Prefere ver antes de testar? <a href="#como-funciona">Veja como funciona</a> ou <a href="https://ig.me/m/doc.pede" rel="noopener">chame o Docpede no Instagram</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="noite" aria-labelledby="produto-titulo">
+    <div class="w">
+      <div class="muesca"><span><svg aria-hidden="true"><use href="#i-spark"/></svg> Feito para médicos e secretárias</span></div>
+      <h2 class="sr" id="produto-titulo">O Docpede por dentro: pedidos, agenda, anamnese, evolução e a sua marca</h2>
+      <div class="produto" data-r>
+        <div class="produto-in">
+          <div class="abas anda" role="tablist" aria-label="O que o Docpede faz" id="abas">
+            <button type="button" role="tab" id="aba-1" aria-controls="p-1" aria-selected="true">Pedidos</button>
+            <button type="button" role="tab" id="aba-2" aria-controls="p-2" aria-selected="false" tabindex="-1">Agenda</button>
+            <button type="button" role="tab" id="aba-3" aria-controls="p-3" aria-selected="false" tabindex="-1">Anamnese</button>
+            <button type="button" role="tab" id="aba-4" aria-controls="p-4" aria-selected="false" tabindex="-1">Evolução</button>
+            <button type="button" role="tab" id="aba-5" aria-controls="p-5" aria-selected="false" tabindex="-1">Sua marca</button>
+          </div>
+
+          <div class="painel" role="tabpanel" id="p-1" aria-labelledby="aba-1">
+            <div class="cartao-escuro">
+              <h3>Todos os pedidos num quadro só seu</h3>
+              <ul>
+                <li>Pedidos da mesma pessoa ficam juntos</li>
+                <li>Se ela foi atendida há poucos dias, o quadro avisa</li>
+                <li>Precisa ver o paciente? Um toque em "precisa de consulta"</li>
+              </ul>
+              <a href="#como-funciona">Ver o passo a passo</a>
+            </div>
+            <div class="vitrine"><img class="larga" src="/img/quadro.webp" width="1440" height="740" alt="Quadro de pedidos do Docpede com receitas, atestados, laudos e exames organizados por etapa, com pacientes de exemplo" fetchpriority="high"></div>
+          </div>
+
+          <div class="painel" role="tabpanel" id="p-2" aria-labelledby="aba-2" hidden>
+            <div class="cartao-escuro">
+              <h3>A agenda que o paciente preenche sozinho</h3>
+              <ul>
+                <li>Cadastro completo pelo link, e o CEP preenche a rua sozinho</li>
+                <li>Ele marca só nos horários livres, com a antecedência que você define</li>
+                <li>Férias, feriado ou congresso somem do link com um toque</li>
+              </ul>
+              <a href="#agenda">Conhecer a agenda</a>
+            </div>
+            <div class="vitrine">
+              <img class="larga" src="/img/agenda.webp" width="1440" height="740" alt="Agenda semanal do Docpede no computador, com consultas de pacientes de exemplo" loading="lazy">
+              <div class="com-fone"><div class="fone"><img src="/img/agenda-paciente.webp" width="480" height="1039" alt="Paciente de exemplo escolhendo um horário livre pelo celular" loading="lazy"></div></div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="divisa problema">
-    <div class="envoltorio">
-      <div class="caixa-verde">
-        <div class="baloes" aria-hidden="true"><span class="balao b1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="balao b9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/><path d="M8.6 10.2h6.8M8.6 13.6h4.4" stroke="var(--verde-fundo)" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
-        <div class="duas">
-          <div>
-            <p class="rotulo">O problema</p>
-            <h2>O WhatsApp do consultório virou balcão de receitas.</h2>
-            <p class="lead">E quem paga a conta é o seu tempo, a sua secretária e o seu descanso.</p>
-            <p class="leia-mais"><a href="/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/">O que o CFM diz sobre o WhatsApp no consultório</a></p>
+          <div class="painel" role="tabpanel" id="p-3" aria-labelledby="aba-3" hidden>
+            <div class="cartao-escuro">
+              <h3>O paciente chega com a história já contada</h3>
+              <ul>
+                <li>Você monta as perguntas uma vez e manda o link</li>
+                <li>Modelos prontos de Psiquiatria, Clínica geral, Psicologia e Endocrinologia</li>
+                <li>Sigilo: só o médico lê as respostas</li>
+              </ul>
+              <a href="#anamnese">Ver a anamnese</a>
+            </div>
+            <div class="vitrine"><div class="fones"><div class="fone maior"><img src="/img/anamnese.webp" width="480" height="1039" alt="Anamnese no celular do paciente, com perguntas respondidas com calma antes da consulta" loading="lazy"></div></div></div>
           </div>
-          <ul class="linhas">
-            <li>Pedido perdido no meio de áudios e figurinhas</li>
-            <li>Foto da caixa do remédio às 23h</li>
-            <li>Secretária copiando pedido de um lugar para outro</li>
-            <li>Paciente perguntando "e a minha receita?"</li>
-            <li>Documento mandado para o número errado</li>
-          </ul>
+
+          <div class="painel" role="tabpanel" id="p-4" aria-labelledby="aba-4" hidden>
+            <div class="cartao-escuro">
+              <h3>A consulta vira evolução, sem digitar</h3>
+              <ul>
+                <li>Com o sim do paciente, toque em gravar</li>
+                <li>A conversa aparece em balões, com quem falou cada frase</li>
+                <li>A transcrição é feita no seu celular: o som não sai do aparelho</li>
+              </ul>
+              <a href="#evolucao">Ver a evolução</a>
+            </div>
+            <div class="vitrine"><div class="fones"><div class="fone maior"><img src="/img/evolucao.webp" width="480" height="1039" alt="Consulta gravada e transcrita em balões de conversa, com a paciente de exemplo e o médico" loading="lazy"></div></div></div>
+          </div>
+
+          <div class="painel" role="tabpanel" id="p-5" aria-labelledby="aba-5" hidden>
+            <div class="cartao-escuro">
+              <h3>O paciente vê o seu consultório, não o nosso</h3>
+              <ul>
+                <li>Seu logo, sua foto e sua cor em todas as telas</li>
+                <li>Botões do seu jeito, na ordem e com o nome que você quiser</li>
+                <li>Link na bio para o Instagram, com relatório de visitas</li>
+              </ul>
+              <a href="#sua-marca">Ver a sua marca</a>
+            </div>
+            <div class="vitrine"><div class="fones"><div class="fone"><img src="/img/paciente-cor.webp" width="480" height="1039" alt="Tela do paciente com a cor do consultório, em quadrados" loading="lazy"></div><div class="fone"><img src="/img/paciente-simples.webp" width="480" height="1039" alt="Tela do paciente em visual simples, com o nome do consultório" loading="lazy"></div><div class="fone"><img src="/img/paciente-pedido.webp" width="480" height="1039" alt="Paciente acompanhando o andamento de um pedido" loading="lazy"></div></div></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="como-funciona" class="divisa">
-    <div class="envoltorio">
-      <div class="cabeca-secao">
-        <p class="rotulo">Como funciona</p>
-        <h2>Do pedido ao documento entregue, em três passos.</h2>
-        <p class="leia-mais"><a href="/blog/como-organizar-pedidos-de-receita-no-consultorio/">Guia: como organizar os pedidos sem depender do WhatsApp</a></p>
+  <section class="problema" id="problema">
+    <div class="w duas">
+      <div data-r>
+        <p class="rotulo">O problema</p>
+        <h2>O WhatsApp do consultório virou balcão de receitas.</h2>
+        <p class="lead" style="margin-top:18px">E quem paga a conta é o seu tempo, a sua secretária e o seu descanso.</p>
+        <p class="leia-mais"><a href="/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/">O que o CFM diz sobre o WhatsApp no consultório</a></p>
+      </div>
+      <ul class="dores">
+        <li data-r style="--d:.05s">Pedido perdido no meio de áudios e figurinhas</li>
+        <li data-r style="--d:.12s">Foto da caixa do remédio às 23h</li>
+        <li data-r style="--d:.19s">Secretária copiando pedido de um lugar para outro</li>
+        <li data-r style="--d:.26s">Paciente perguntando "e a minha receita?"</li>
+        <li data-r style="--d:.33s">Documento mandado para o número errado</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="papeis" style="padding-top:0">
+    <div class="w">
+      <div class="papeis-topo" data-r>
+        <div>
+          <p class="rotulo">Para cada pessoa do consultório</p>
+          <h2>Cada um no seu lugar, <br class="so-pc">sem ruído.</h2>
+        </div>
+        <div class="setas" aria-label="Navegar pelos papéis">
+          <button type="button" id="papel-ant" aria-label="Anterior"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button type="button" id="papel-prox" aria-label="Próximo"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+      <div class="trilho" id="trilho-papeis" style="margin-top:36px" tabindex="0" role="group" aria-label="Papéis no consultório" data-r>
+        <article class="papel">
+          <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="20" y="92" width="160" height="92"/><use href="#cubo" x="20" y="62" width="160" height="92"/><use href="#cubo-v" x="20" y="32" width="160" height="92"/></svg></div>
+          <h3>Médico</h3>
+          <p>Você decide cada pedido. Prescrever, concluir como emitido e ler a anamnese ficam só com você.</p>
+        </article>
+        <article class="papel">
+          <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="0" y="70" width="100" height="57"/><use href="#cubo" x="100" y="70" width="100" height="57"/><use href="#cubo-v" x="50" y="40" width="100" height="57"/><use href="#cubo" x="50" y="100" width="100" height="57"/></svg></div>
+          <h3>Secretária</h3>
+          <p>Organiza os pedidos e conversa com o paciente, sem pagar à parte. A decisão fica com o médico.</p>
+        </article>
+        <article class="papel">
+          <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><rect x="30" y="30" width="86" height="140" rx="14" fill="#fff" stroke="#C5D1CB" stroke-width="2"/><rect x="50" y="22" width="86" height="140" rx="14" fill="#fff" stroke="#C5D1CB" stroke-width="2"/><rect x="70" y="14" width="86" height="140" rx="14" fill="#0BA360"/><rect x="86" y="40" width="40" height="8" rx="4" fill="rgba(255,255,255,.9)"/><rect x="86" y="58" width="54" height="6" rx="3" fill="rgba(255,255,255,.5)"/><rect x="86" y="72" width="46" height="6" rx="3" fill="rgba(255,255,255,.5)"/><rect x="86" y="118" width="54" height="22" rx="8" fill="#fff"/></svg></div>
+          <h3>Paciente</h3>
+          <p>Pede pelo seu link, sem instalar nada. Se cadastra, marca a consulta e abre o documento com CPF e data de nascimento.</p>
+        </article>
+        <article class="papel">
+          <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="20" y="82" width="160" height="92"/><use href="#cubo-v" x="20" y="48" width="160" height="92"/><circle cx="52" cy="30" r="9" fill="#0BA360"/><circle cx="82" cy="22" r="9" fill="#F2B544"/><circle cx="112" cy="22" r="9" fill="#2A4A9B"/><circle cx="142" cy="30" r="9" fill="#E04E8B"/></svg></div>
+          <h3>Sua marca</h3>
+          <p>Logo, foto, cor, capa e botões do seu jeito, e uma página para o Instagram só sua.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="w">
+      <div class="cabeca" data-r>
+        <div><p class="rotulo">Como funciona</p><h2>Do pedido ao documento entregue, em três passos.</h2>
+          <p class="leia-mais"><a href="/blog/como-organizar-pedidos-de-receita-no-consultorio/">Guia: como organizar os pedidos sem depender do WhatsApp</a></p></div>
       </div>
       <div class="passos">
-        <div class="passo">
-          <span class="n">01</span>
-          <h3>O paciente pede pelo seu link</h3>
-          <p>Escolhe o que precisa, conta o motivo e manda foto da receita antiga ou do exame. Sem instalar nada.</p>
-        </div>
-        <div class="passo">
-          <span class="n">02</span>
-          <h3>Você vê tudo num quadro</h3>
-          <p>Pedidos da mesma pessoa ficam juntos. Se ela foi atendida há poucos dias, o quadro avisa. Precisa ver o paciente? Um toque em "precisa de consulta".</p>
-        </div>
-        <div class="passo">
-          <span class="n">03</span>
-          <h3>Você decide e entrega</h3>
-          <p>Você anexa o documento no próprio pedido (em breve, prescreve pelo Memed ali mesmo). O paciente recebe um aviso no celular e abre o documento com o CPF e a data de nascimento, sem código nenhum para esperar.</p>
-        </div>
+        <div class="passo" data-r><h3>O paciente pede pelo seu link</h3><p>Escolhe o que precisa, conta o motivo e manda foto da receita antiga ou do exame. Sem instalar nada.</p></div>
+        <div class="passo" data-r style="--d:.08s"><h3>Você vê tudo num quadro</h3><p>Pedidos da mesma pessoa ficam juntos. Se ela foi atendida há poucos dias, o quadro avisa. Precisa ver o paciente? Um toque em "precisa de consulta".</p></div>
+        <div class="passo" data-r style="--d:.16s"><h3>Você decide e entrega</h3><p>Você anexa o documento no próprio pedido (em breve, prescreve pelo Memed ali mesmo). O paciente recebe um aviso no celular e abre o documento com o CPF e a data de nascimento, sem código nenhum para esperar.</p></div>
       </div>
-
-      <figure class="janela video-janela">
+      <figure class="video-moldura" style="margin-bottom:0" data-r>
         <div class="tela-video">
           <video id="video-sistema" muted loop playsinline preload="metadata" poster="/img/video-capa.webp" width="1600" height="1000" title="Toque para pausar" aria-label="Vídeo do Docpede funcionando (toque para pausar): o quadro de pedidos, a ficha do paciente, anexar e concluir, a sua marca e a anamnese. Pacientes de exemplo.">
             <source src="/video/docpede.mp4" type="video/mp4">
             <source src="/video/docpede.webm" type="video/webm">
           </video>
           <div class="progresso-video" aria-hidden="true"><i id="video-barra"></i></div>
-
         </div>
       </figure>
-      <p class="dica-arrastar">Os pacientes do vídeo são de exemplo.</p>
+      <p class="exemplo">Os pacientes do vídeo são de exemplo.</p>
     </div>
   </section>
 
-  <section id="anamnese" class="divisa">
-    <div class="envoltorio duas">
-      <div>
-        <p class="rotulo">Anamnese · nos dois planos</p>
-        <h2>O paciente chega à consulta com a história já contada.</h2>
-        <p class="lead">Você monta as perguntas uma vez e manda o link junto com a confirmação da consulta. O paciente responde pelo celular, com calma, e as respostas caem na ficha dele antes de ele entrar no consultório.</p>
-        <ul class="escolhas">
-          <li><strong>Modelos prontos</strong> de Psiquiatria, Clínica geral, Psicologia e Endocrinologia, ou do zero</li>
-          <li><strong>Do seu jeito:</strong> texto livre, sim ou não, múltipla escolha, ordem e o que é obrigatório</li>
-          <li><strong>Um link para todos</strong> os pacientes, até quem nunca fez pedido, ou um link só de uma pessoa</li>
-          <li><strong>Direto na ficha:</strong> as respostas entram na linha do tempo do paciente e na ficha exportada</li>
-          <li><strong>Sigilo:</strong> só o médico lê. A secretária não vê as respostas</li>
-        </ul>
+  <section id="tudo" style="padding-top:0">
+    <div class="w">
+      <div class="cabeca" data-r>
+        <div><p class="rotulo">Tudo o que vem junto</p><h2>Um consultório inteiro cabe no seu celular.</h2>
+          <p class="leia-mais"><a href="/blog/renovacao-de-receita-regras-para-pacientes-cronicos/">Guia: regras claras para renovar receita de pacientes crônicos</a></p></div>
       </div>
-      <div class="vitrine" role="img" aria-label="Tela de verdade do Docpede: a anamnese que o paciente responde pelo celular antes da consulta">
-        <figure>
-          <div class="iphone" aria-hidden="true">
-            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
-            <div class="moldura"><div class="tela"><div class="ilha"></div>
-              <div class="barra-status escura">
-                <span>9:41</span>
-                <span class="icones">
-                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
-                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
-                </span>
-              </div>
-              <img class="foto" src="/img/anamnese.webp" width="480" height="1039" loading="lazy" alt="">
-              <div class="indicador"></div>
-            </div></div>
-          </div>
-          <figcaption>A anamnese no celular do paciente</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="agenda" class="divisa">
-    <div class="envoltorio duas">
-      <div>
-        <p class="rotulo">Agenda · nova · nos dois planos</p>
-        <h2>A agenda que o paciente preenche sozinho.</h2>
-        <p class="lead">Você manda um link pelo WhatsApp. O paciente faz o cadastro completo, responde a anamnese e escolhe um horário livre. Você abre a agenda e a consulta já está lá, com tudo o que precisa.</p>
-        <ul class="escolhas">
-          <li><strong>Cadastro completo pelo link:</strong> nome, CPF, nascimento, WhatsApp e endereço (o CEP preenche a rua sozinho)</li>
-          <li><strong>O paciente marca sozinho</strong> só nos horários livres, com a antecedência que você define, e troca até 24 horas antes</li>
-          <li><strong>Semana no computador, dia no celular:</strong> confirmar, remarcar, cancelar, atendida ou faltou, com um toque</li>
-          <li><strong>Fechar um dia com um toque:</strong> férias, feriado ou congresso somem do link na hora</li>
-          <li><strong>Nada se perde:</strong> se a pessoa já tem ficha, os dados novos não apagam os antigos. O que vier diferente ganha o selo <span class="selo rosa">Conferir</span></li>
-          <li><strong>Encaixe</strong> que não ocupa o horário, primeira consulta e retorno separados</li>
-        </ul>
-      </div>
-      <div class="vitrine" role="img" aria-label="Tela de verdade do Docpede: o paciente escolhe o horário da consulta pelo celular">
-        <figure>
-          <div class="iphone" aria-hidden="true">
-            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
-            <div class="moldura"><div class="tela"><div class="ilha"></div>
-              <div class="barra-status escura">
-                <span>9:41</span>
-                <span class="icones">
-                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
-                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
-                </span>
-              </div>
-              <img class="foto" src="/img/agenda-paciente.webp" width="480" height="1039" loading="lazy" alt="">
-              <div class="indicador"></div>
-            </div></div>
-          </div>
-          <figcaption>O paciente escolhe o horário pelo seu link</figcaption>
-        </figure>
-      </div>
-    </div>
-    <div class="envoltorio">
-      <figure class="janela">
-        <div class="barra-janela" aria-hidden="true"><i></i><i></i><i></i><span>Agenda</span></div>
-        <img class="inteira" src="/img/agenda.webp" width="1440" height="740" loading="lazy" alt="Tela de verdade do Docpede: a agenda da semana no computador, com o cartão da paciente ao lado, o selo Conferir e o botão Confirmar">
-      </figure>
-      <p class="dica-arrastar">Os pacientes da imagem são de exemplo.</p>
-    </div>
-  </section>
-
-  <section id="evolucao" class="divisa">
-    <div class="envoltorio duas">
-      <div>
-        <p class="rotulo">Evolução · nova · nos dois planos</p>
-        <h2>Você conversa com o paciente. A evolução se escreve sozinha.</h2>
-        <p class="lead">Com o sim do paciente, toque em gravar e esqueça o celular na mesa. A consulta vira uma conversa em balões, com quem falou cada frase, e você monta o SOAP com um toque em cada fala. Sem digitar com o paciente na sua frente.</p>
-        <ul class="escolhas">
-          <li><strong>Reconhece quem fala pela voz:</strong> você, o paciente e o acompanhante, cada um no seu balão. Quando não tem certeza, o balão pede para você conferir</li>
-          <li><strong>A transcrição é feita no seu celular:</strong> o som da consulta não sai do aparelho para nenhuma outra empresa</li>
-          <li><strong>Aprende as suas palavras:</strong> corrigiu "escitalopram" uma vez, ele acerta dali em diante</li>
-          <li><strong>Nada se perde:</strong> fechou a página, acabou a bateria ou entrou uma ligação, a consulta volta inteira de onde parou</li>
-          <li><strong>Ouça de novo:</strong> a gravação fica na ficha, só para você, e cada balão toca o trecho daquela fala</li>
-          <li><strong>Sem custo por minuto:</strong> a transcrição vem incluída no plano, sem limite de consultas</li>
-        </ul>
-      </div>
-      <div class="vitrine" role="img" aria-label="Tela de verdade do Docpede: a consulta gravada vira uma conversa em balões, com o médico à direita e o paciente e o acompanhante à esquerda">
-        <figure>
-          <div class="iphone" aria-hidden="true">
-            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
-            <div class="moldura"><div class="tela"><div class="ilha"></div>
-              <div class="barra-status escura">
-                <span>9:41</span>
-                <span class="icones">
-                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
-                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
-                </span>
-              </div>
-              <img class="foto" src="/img/evolucao.webp" width="480" height="1039" loading="lazy" alt="">
-              <div class="indicador"></div>
-            </div></div>
-          </div>
-          <figcaption>A consulta em balões, enquanto você atende</figcaption>
-        </figure>
-      </div>
-    </div>
-    <div class="envoltorio">
-      <p class="dica-arrastar">A paciente da imagem é de exemplo.</p>
-    </div>
-  </section>
-
-  <section id="tudo" class="divisa">
-    <div class="envoltorio">
-      <div class="cabeca-secao">
-        <p class="rotulo">Tudo o que vem junto</p>
-        <h2>Um consultório inteiro cabe no seu celular.</h2>
-        <p class="leia-mais"><a href="/blog/renovacao-de-receita-regras-para-pacientes-cronicos/">Guia: regras claras para renovar receita de pacientes crônicos</a></p>
-      </div>
-      <div class="grade-texto">
-        <div>
-          <h3>Prescrição pelo Memed <span class="selo azul">Em breve</span></h3>
-          <p>A receita digital sai de dentro do pedido, com o seu CRM e o seu local de atendimento, e o PDF vai direto para o paciente.</p>
-        </div>
-        <div>
-          <h3>Ficha do paciente</h3>
-          <p>Todos os pedidos, documentos, anamneses e anotações da pessoa numa linha do tempo, com alergias sempre à vista.</p>
-        </div>
-        <div>
-          <h3>Renovação com as suas regras <span class="selo verde">Novo</span></h3>
+      <div class="bento">
+        <article class="cartao verde c3" data-r>
+          <div class="arte" aria-hidden="true"><span class="selo vermelho">Consulta vencida</span><span class="selo ambar">Limite de renovações</span><span class="selo verdao">Pode renovar</span></div>
+          <h3 class="tit-novo">Renovação com as suas regras <span class="selo novo">Novo</span></h3>
           <p>Você diz quantos meses a consulta vale e quantas receitas saem sem ver o paciente. O quadro marca "Consulta vencida" e "Limite de renovações" antes de você decidir.</p>
-        </div>
-        <div>
-          <h3>Selo de controlado <span class="selo verde">Novo</span></h3>
+        </article>
+        <article class="cartao c3" data-r style="--d:.06s">
+          <div class="arte" aria-hidden="true"><span class="selo escuro">Controlado</span><span class="selo ambar">Retém receita</span><span class="selo">Antibiótico</span></div>
+          <h3 class="tit-novo">Selo de controlado <span class="selo novo">Novo</span></h3>
           <p>Clonazepam, sertralina, antibiótico: o pedido ganha o selo "Controlado" ou "Retém receita", pelo princípio ativo da lista da Anvisa, até quando o paciente escreve o nome comercial.</p>
-        </div>
-        <div>
-          <h3>Triagem de um toque <span class="selo verde">Novo</span></h3>
-          <p>Perguntas rápidas no pedido de renovação ("melhorou, igual ou piorou?"). Você marca as respostas que pedem atenção e o pedido já chega sinalizado.</p>
-        </div>
-        <div>
-          <h3>Quanto o remédio custa <span class="selo verde">Novo</span></h3>
+        </article>
+        <article class="cartao c2" data-r>
+          <div class="arte" aria-hidden="true"><div class="linha-fake"><span>Preço máximo (Anvisa)</span><span class="barra-fake b3" style="width:40px"></span></div><div class="linha-fake"><span>Genérico mais barato</span><span class="barra-fake b3" style="width:40px"></span></div><div class="linha-fake"><span>Gasto por mês</span><span class="barra-fake b3" style="width:40px"></span></div></div>
+          <h3 class="tit-novo">Quanto o remédio custa <span class="selo novo">Novo</span></h3>
           <p>Ao pedir a receita, o paciente vê o preço máximo permitido pela Anvisa no estado dele, o genérico mais barato e quanto vai gastar por mês. Se a farmácia cobrar acima, ele sabe que pode reclamar.</p>
-        </div>
-        <div>
-          <h3>Grátis na Farmácia Popular <span class="selo verde">Novo</span></h3>
+        </article>
+        <article class="cartao c2" data-r style="--d:.06s">
+          <div class="arte" aria-hidden="true"><span class="selo verdao">Grátis na Farmácia Popular</span><span class="selo">Dose indicada</span></div>
+          <h3 class="tit-novo">Grátis na Farmácia Popular <span class="selo novo">Novo</span></h3>
           <p>O pedido avisa quando o remédio sai de graça pelo programa e em qual dose. Se servir para o paciente, você prescreve a dose gratuita e ele não deixa de tratar por causa do preço.</p>
-        </div>
-        <div>
-          <h3>Pronto para a farmácia <span class="selo verde">Novo</span></h3>
-          <p>Junto do documento, o paciente vê como usar na farmácia e o validador oficial do governo (ITI). Menos receita recusada no balcão.</p>
-        </div>
-        <div>
-          <h3>Resumo do mês <span class="selo verde">Novo</span></h3>
-          <p>Quantos pedidos o Docpede resolveu e uma estimativa do tempo de WhatsApp que você deixou de gastar.</p>
-        </div>
-        <div>
-          <h3>Respostas prontas</h3>
-          <p>As mensagens que você manda todo dia, salvas uma vez e usadas com um toque.</p>
-        </div>
-        <div>
-          <h3>Consulta à CID-10</h3>
-          <p>A tabela oficial do DATASUS, por código ou por nome, para copiar no laudo. Com o lembrete do CFM sobre o CID no atestado.</p>
-        </div>
-        <div>
-          <h3>Avisos no celular</h3>
-          <p>Você fica sabendo quando chega pedido novo. O paciente, quando o dele anda.</p>
-        </div>
-        <div>
-          <h3>Secretária no lugar certo</h3>
-          <p>Ela organiza os pedidos e fala com o paciente. Prescrever, concluir como emitido e ler a anamnese ficam só com você.</p>
-        </div>
-        <div>
-          <h3>Prazo que você define</h3>
-          <p>Resposta em dias úteis para cada tipo de pedido, contando os feriados nacionais. O quadro avisa o que está atrasando.</p>
-        </div>
-        <div>
-          <h3>Seus dados são seus</h3>
-          <p>Exporte tudo quando quiser: pacientes, pedidos e documentos.</p>
-        </div>
+        </article>
+        <article class="cartao c2" data-r style="--d:.12s">
+          <div class="arte" aria-hidden="true"><span class="selo">Melhorou</span><span class="selo ambar">Igual</span><span class="selo vermelho">Piorou</span></div>
+          <h3 class="tit-novo">Triagem de um toque <span class="selo novo">Novo</span></h3>
+          <p>Perguntas rápidas no pedido de renovação ("melhorou, igual ou piorou?"). Você marca as respostas que pedem atenção e o pedido já chega sinalizado.</p>
+        </article>
+      </div>
+      <ul class="tudo-mais" data-r>
+        <li><svg aria-hidden="true"><use href="#i-pill"/></svg><span>Prescrição pelo Memed <span class="selo breve">Em breve</span><small>A receita digital sai de dentro do pedido, com o seu CRM e o seu local de atendimento.</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-user"/></svg><span>Ficha do paciente<small>Linha do tempo de pedidos, documentos, anamneses e anotações, com alergias à vista.</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pronto para a farmácia <span class="selo novo">Novo</span><small>Como usar na farmácia e o validador oficial do governo (ITI).</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-inbox"/></svg><span>Resumo do mês <span class="selo novo">Novo</span><small>Pedidos resolvidos e a estimativa do tempo de WhatsApp que você deixou de gastar.</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Respostas prontas<small>As mensagens de todo dia, salvas uma vez e usadas com um toque.</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-db"/></svg><span>Consulta à CID-10<small>Tabela oficial do DATASUS, com o lembrete do CFM sobre o CID no atestado.</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-bell"/></svg><span>Avisos no celular<small>Você sabe quando chega pedido novo. O paciente, quando o dele anda.</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-user"/></svg><span>Secretária no lugar certo<small>Organiza e fala com o paciente. Prescrever, concluir e ler a anamnese ficam só com você.</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-cal"/></svg><span>Prazo que você define<small>Dias úteis por tipo de pedido, contando feriados. O quadro avisa o que atrasa.</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-down"/></svg><span>Seus dados são seus<small>Exporte pacientes, pedidos e documentos quando quiser.</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="escuro" id="numeros" aria-labelledby="num-titulo">
+    <div class="w centro">
+      <p class="rotulo" data-r>Sem risco para começar</p>
+      <h2 id="num-titulo" data-r>Comece hoje, no seu ritmo.</h2>
+      <p class="lead" data-r>Um sistema simples de começar e fácil de sair: sem cartão para testar, sem fidelidade e com todos os seus dados exportáveis.</p>
+      <div class="tiles" aria-hidden="true" data-r>
+        <div class="tile" style="--i:0"><svg><use href="#i-inbox"/></svg></div>
+        <div class="tile" style="--i:1"><svg><use href="#i-cal"/></svg></div>
+        <div class="tile" style="--i:2"><svg><use href="#i-clip"/></svg></div>
+        <div class="tile" style="--i:3"><svg><use href="#i-mic"/></svg></div>
+        <div class="tile" style="--i:4"><svg><use href="#i-user"/></svg></div>
+        <div class="tile destaque" style="--i:5"><svg><use href="#i-pill"/></svg></div>
+        <div class="tile" style="--i:6"><svg><use href="#i-pal"/></svg></div>
+        <div class="tile" style="--i:7"><svg><use href="#i-card"/></svg></div>
+      </div>
+      <div class="numeros" data-r>
+        <div class="numero"><b data-conta="14">14</b><span>dias de teste grátis, sem cartão</span></div>
+        <div class="numero"><b>R$ <span data-conta="97">97</span></b><span>por mês no plano Essencial</span></div>
+        <div class="numero"><b data-conta="0">0</b><span>apps para o paciente instalar</span></div>
+        <div class="numero"><b><span data-conta="5">5</span>%</b><span>só sobre os pagamentos que você cobrar pelo app</span></div>
       </div>
     </div>
   </section>
 
-  <section id="sua-marca" class="divisa">
-    <div class="envoltorio duas">
-      <div>
-        <p class="rotulo">Sua marca · plano Personalizado</p>
-        <h2>O paciente vê o seu consultório, não o nosso.</h2>
+  <section id="anamnese">
+    <div class="w">
+      <div class="recurso">
+        <div class="texto" data-r>
+          <p class="rotulo">Anamnese · nos dois planos</p>
+          <h2>O paciente chega à consulta com a história já contada.</h2>
+          <p class="lead" style="margin-top:14px">Você monta as perguntas uma vez e manda o link junto com a confirmação da consulta. O paciente responde pelo celular, com calma, e as respostas caem na ficha dele antes de ele entrar no consultório.</p>
+          <ul class="checks">
+            <li>Modelos prontos de Psiquiatria, Clínica geral, Psicologia e Endocrinologia, ou do zero</li>
+            <li>Do seu jeito: texto livre, sim ou não, múltipla escolha, ordem e o que é obrigatório</li>
+            <li>Um link para todos os pacientes, até quem nunca fez pedido, ou um link só de uma pessoa</li>
+            <li>Direto na ficha: as respostas entram na linha do tempo do paciente e na ficha exportada</li>
+            <li>Sigilo: só o médico lê. A secretária não vê as respostas</li>
+          </ul>
+        </div>
+        <div class="palco" data-r><div class="fone"><img src="/img/anamnese.webp" width="480" height="1039" alt="A anamnese no celular do paciente" loading="lazy"></div></div>
+      </div>
+
+      <div class="recurso inverso" id="agenda">
+        <div class="texto" data-r>
+          <p class="rotulo">Agenda · nova · nos dois planos</p>
+          <h2>A agenda que o paciente preenche sozinho.</h2>
+          <p class="lead" style="margin-top:14px">Você manda um link pelo WhatsApp. O paciente faz o cadastro completo, responde a anamnese e escolhe um horário livre. Você abre a agenda e a consulta já está lá, com tudo o que precisa.</p>
+          <ul class="checks">
+            <li>Cadastro completo pelo link: nome, CPF, nascimento, WhatsApp e endereço (o CEP preenche a rua sozinho)</li>
+            <li>O paciente marca sozinho só nos horários livres, com a antecedência que você define, e troca até 24 horas antes</li>
+            <li>Semana no computador, dia no celular: confirmar, remarcar, cancelar, atendida ou faltou, com um toque</li>
+            <li>Fechar um dia com um toque: férias, feriado ou congresso somem do link na hora</li>
+            <li>Nada se perde: se a pessoa já tem ficha, os dados novos não apagam os antigos. O que vier diferente ganha o selo Conferir</li>
+            <li>Encaixe que não ocupa o horário, primeira consulta e retorno separados</li>
+          </ul>
+        </div>
+        <div class="palco dupla" data-r><div class="fone"><img src="/img/agenda-paciente.webp" width="480" height="1039" alt="O paciente escolhe o horário pelo seu link" loading="lazy"></div><div class="fone"><img src="/img/paciente-pedido.webp" width="480" height="1039" alt="Acompanhar o pedido pelo celular" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escuro" id="evolucao">
+    <div class="w">
+      <div class="recurso">
+        <div class="texto" data-r>
+          <p class="rotulo">Evolução · nova · nos dois planos</p>
+          <h2>Você conversa com o paciente. A evolução se escreve sozinha.</h2>
+          <p class="lead" style="margin-top:14px">Com o sim do paciente, toque em gravar e esqueça o celular na mesa. A consulta vira uma conversa em balões, com quem falou cada frase, e você monta o SOAP com um toque em cada fala. Sem digitar com o paciente na sua frente.</p>
+          <ul class="checks">
+            <li>Reconhece quem fala pela voz: você, o paciente e o acompanhante, cada um no seu balão. Quando não tem certeza, o balão pede para você conferir</li>
+            <li>A transcrição é feita no seu celular: o som da consulta não sai do aparelho para nenhuma outra empresa</li>
+            <li>Aprende as suas palavras: corrigiu "escitalopram" uma vez, ele acerta dali em diante</li>
+            <li>Nada se perde: fechou a página, acabou a bateria ou entrou uma ligação, a consulta volta inteira de onde parou</li>
+            <li>Ouça de novo: a gravação fica na ficha, só para você, e cada balão toca o trecho daquela fala</li>
+            <li>Sem custo por minuto: a transcrição vem incluída no plano, sem limite de consultas</li>
+          </ul>
+        </div>
+        <div class="palco" data-r><div class="fone"><img src="/img/evolucao.webp" width="480" height="1039" alt="A consulta em balões, enquanto você atende. A paciente da imagem é de exemplo" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sua-marca">
+    <div class="w">
+      <div class="cabeca" data-r>
+        <div><p class="rotulo">Sua marca · plano Personalizado</p><h2>O paciente vê o seu consultório, não o nosso.</h2></div>
         <p class="lead">Você monta a tela do paciente do seu jeito, sozinho, e vê o resultado na hora. O paciente ainda pode pôr o ícone do seu consultório na tela do celular, como um app.</p>
-        <ul class="escolhas">
-          <li><strong>Seu logo, sua foto e sua cor</strong> em todas as telas</li>
-          <li><strong>O alto da tela:</strong> brilho pérola, a sua cor, uma foto de capa ou simples</li>
-          <li><strong>Os botões:</strong> em lista ou em quadrados, na ordem e com o nome que você quiser</li>
-          <li><strong>Link na bio:</strong> uma página só sua para o Instagram, separada dos pedidos: botão de agendar, até 8 links, sobre você, horários, convênios e endereço com mapa</li>
-          <li><strong>Seu CRM e RQE</strong> embaixo do nome, como pede o CFM</li>
-          <li><strong>Relatório:</strong> quantas visitas a página teve e quantos toques em cada link</li>
-        </ul>
       </div>
-      <div class="vitrine" data-carrossel>
-        <div class="carrossel" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Telas de verdade do Docpede, cada uma com escolhas diferentes do médico">
-        <figure>
-          <div class="iphone">
-            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
-            <div class="moldura"><div class="tela"><div class="ilha"></div>
-              <div class="barra-status">
-                <span>9:41</span>
-                <span class="icones">
-                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
-                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
-                </span>
-              </div>
-              <img class="foto" src="/img/paciente-cor.webp" width="480" height="1039" loading="lazy" alt="Tela de verdade: o consultório com a cor do médico e os botões em quadrados">
-              <div class="indicador"></div>
-            </div></div>
-          </div>
-          <figcaption>Sua cor, em quadrados</figcaption>
-        </figure>
-        <figure>
-          <div class="iphone">
-            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
-            <div class="moldura"><div class="tela"><div class="ilha"></div>
-              <div class="barra-status escura">
-                <span>9:41</span>
-                <span class="icones">
-                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
-                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
-                </span>
-              </div>
-              <img class="foto" src="/img/paciente-simples.webp" width="480" height="1039" loading="lazy" alt="Tela de verdade: o alto simples e os nomes dos pedidos escolhidos pelo médico">
-              <div class="indicador"></div>
-            </div></div>
-          </div>
-          <figcaption>Simples, nome próprio</figcaption>
-        </figure>
-        <figure>
-          <div class="iphone">
-            <span class="botao-lado b-acao"></span><span class="botao-lado b-vol1"></span><span class="botao-lado b-vol2"></span><span class="botao-lado b-liga"></span><span class="botao-lado b-camera"></span>
-            <div class="moldura"><div class="tela"><div class="ilha"></div>
-              <div class="barra-status escura">
-                <span>9:41</span>
-                <span class="icones">
-                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .8 10.2 10.2 0 0 0 .8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 12l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg>
-                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" fill-opacity=".5"/></svg>
-                </span>
-              </div>
-              <img class="foto" src="/img/paciente-pedido.webp" width="480" height="1039" loading="lazy" alt="Tela de verdade: o paciente acompanha o pedido">
-              <div class="indicador"></div>
-            </div></div>
-          </div>
-          <figcaption>Acompanhar o pedido</figcaption>
-        </figure>
-        </div>
-        <div class="controles">
-          <button type="button" class="seta" data-anterior aria-label="Tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-          <div class="pontos" data-pontos></div>
-          <button type="button" class="seta" data-proxima aria-label="Próxima tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
+      <div class="dois">
+        <article class="cartao" data-r>
+          <h3>Tela do paciente</h3>
+          <ul class="checks">
+            <li>Seu logo, sua foto e sua cor em todas as telas</li>
+            <li>O alto da tela: brilho pérola, a sua cor, uma foto de capa ou simples</li>
+            <li>Os botões: em lista ou em quadrados, na ordem e com o nome que você quiser</li>
+            <li>Seu CRM e RQE embaixo do nome, como pede o CFM</li>
+          </ul>
+        </article>
+        <article class="cartao" data-r style="--d:.08s">
+          <h3>Link na bio para o Instagram</h3>
+          <ul class="checks">
+            <li>Uma página só sua, separada dos pedidos: botão de agendar, até 8 links, sobre você, horários, convênios e endereço com mapa</li>
+            <li>Relatório: quantas visitas a página teve e quantos toques em cada link</li>
+          </ul>
+        </article>
       </div>
+      <div class="palco dupla" style="margin-top:14px" data-r><div class="fone"><img src="/img/paciente-cor.webp" width="480" height="1039" alt="Sua cor, em quadrados" loading="lazy"></div><div class="fone"><img src="/img/paciente-simples.webp" width="480" height="1039" alt="Simples, nome próprio" loading="lazy"></div></div>
     </div>
   </section>
 
-  <section id="cobrar" class="divisa">
-    <div class="envoltorio">
-      <div class="cabeca-secao">
-        <p class="rotulo">Receba pelo app <span class="selo verde">Novo</span></p>
-        <h2>Cobre pelo trabalho que hoje sai de graça.</h2>
+  <section id="cobrar" style="padding-top:0">
+    <div class="w">
+      <div class="cabeca" data-r>
+        <div><p class="rotulo">Receba pelo app <span class="selo novo" style="margin-left:6px">Novo</span></p><h2>Cobre pelo trabalho que hoje sai de graça.</h2></div>
         <p class="lead">Muita coisa é feita entre uma consulta e outra e nunca é cobrada. No Docpede, você define o preço de cada tipo de pedido, o paciente paga por Pix ou cartão pela tela do pedido e o dinheiro cai na sua conta. Sem precisar cobrar ninguém.</p>
       </div>
-      <div class="grade-texto">
-        <div>
-          <h3>Renovação de receita</h3>
-          <p>Para quem já é seu paciente, sempre com a sua avaliação.</p>
-        </div>
-        <div>
-          <h3>Laudos e relatórios</h3>
-          <p>Para INSS, perícia, escola, trabalho, concurso ou CNH.</p>
-        </div>
-        <div>
-          <h3>Atestados</h3>
-          <p>Para trabalho, escola ou academia, sem ocupar um horário da agenda.</p>
-        </div>
-        <div>
-          <h3>Pedido de exames</h3>
-          <p>Exames de rotina e de acompanhamento, sem ocupar um horário da agenda.</p>
-        </div>
-      </div>
+      <ul class="bento" style="grid-auto-rows:auto">
+        <li class="cartao c3" data-r><h3>Renovação de receita</h3><p>Para quem já é seu paciente, sempre com a sua avaliação.</p></li>
+        <li class="cartao c3" data-r style="--d:.05s"><h3>Laudos e relatórios</h3><p>Para INSS, perícia, escola, trabalho, concurso ou CNH.</p></li>
+        <li class="cartao c3" data-r><h3>Atestados</h3><p>Para trabalho, escola ou academia, sem ocupar um horário da agenda.</p></li>
+        <li class="cartao c3" data-r style="--d:.05s"><h3>Pedido de exames</h3><p>Exames de rotina e de acompanhamento, sem ocupar um horário da agenda.</p></li>
+      </ul>
       <p class="nota-cobrar">Você escolhe o que cobrar, quanto e de quem: paciente de convênio ou caso especial pode ficar sem cobrança. Taxa da plataforma de 5% por pagamento, sem mensalidade a mais. A cobrança é pelo seu atendimento, e cada pedido continua passando pela sua avaliação, como pede o CFM.</p>
     </div>
   </section>
 
-  <section id="seguranca" class="divisa">
-    <div class="envoltorio">
-      <div class="cabeca-secao">
-        <p class="rotulo">Segurança e sigilo</p>
-        <h2>Feito para dado de saúde desde o primeiro dia.</h2>
-        <p class="leia-mais"><a href="/blog/lgpd-no-consultorio-dados-de-saude/">Guia: LGPD e dados de saúde no consultório</a></p>
+  <section class="seguranca" id="seguranca" aria-labelledby="seg-titulo">
+    <div class="w centro">
+      <p class="rotulo" data-r>Segurança e sigilo</p>
+      <h2 id="seg-titulo" data-r>Feito para dado de saúde desde o primeiro dia.</h2>
+      <p class="leia-mais" data-r><a href="/blog/lgpd-no-consultorio-dados-de-saude/">Guia: LGPD e dados de saúde no consultório</a></p>
+      <div class="arco" aria-hidden="true"><div class="dentro"><b>Sigilo por padrão</b><span>cada pedido, cada documento, cada aviso</span></div></div>
+      <div class="selos">
+        <div class="selo-c" data-r><div class="bola"><svg aria-hidden="true"><use href="#i-build"/></svg></div><h3>Cada consultório só vê o seu</h3><p>Os pedidos dos seus pacientes ficam separados dos de qualquer outro médico.</p></div>
+        <div class="selo-c" data-r style="--d:.06s"><div class="bola"><svg aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Documento só para quem é dele</h3><p>Abre só com protocolo, CPF e data de nascimento, conferidos no servidor. Errou 5 vezes, o pedido trava. O link do arquivo vale poucos minutos.</p></div>
+        <div class="selo-c" data-r style="--d:.12s"><div class="bola"><svg aria-hidden="true"><use href="#i-bell"/></svg></div><h3>Aviso discreto, também com a tela bloqueada</h3><p>O aviso diz só "Seu pedido foi atualizado". Nada de remédio, especialidade ou nome do médico.</p></div>
+        <div class="selo-c" data-r style="--d:.18s"><div class="bola"><svg aria-hidden="true"><use href="#i-check"/></svg></div><h3>Você decide sempre</h3><p>O Docpede não substitui a consulta. Cada pedido passa pelo seu olhar.</p></div>
       </div>
-      <div class="grade-texto">
-        <div>
-          <h3>Cada consultório só vê o seu</h3>
-          <p>Os pedidos dos seus pacientes ficam separados dos de qualquer outro médico.</p>
-        </div>
-        <div>
-          <h3>Documento só para quem é dele</h3>
-          <p>A receita ou o atestado abre só com protocolo, CPF e data de nascimento, conferidos no servidor. Errou 5 vezes, o pedido trava. O link do arquivo vale poucos minutos.</p>
-        </div>
-        <div>
-          <h3>Aviso discreto, também com a tela bloqueada</h3>
-          <p>O aviso diz só "Seu pedido foi atualizado". Nada de remédio, especialidade ou nome do médico.</p>
-        </div>
-        <div>
-          <h3>Cadastro que não vaza nada</h3>
-          <p>Quem abre o link de cadastro nunca vê o que já está guardado. Dados que não batem com a ficha não apagam nada: ficam para a equipe conferir.</p>
-        </div>
-        <div>
-          <h3>Você decide sempre</h3>
-          <p>O Docpede não substitui a consulta. Cada pedido passa pelo seu olhar.</p>
-        </div>
+      <div class="mais-seguranca" style="text-align:left">
+        <div data-r><h3>Cadastro que não vaza nada</h3><p>Quem abre o link de cadastro nunca vê o que já está guardado. Dados que não batem com a ficha não apagam nada: ficam para a equipe conferir.</p></div>
+        <div data-r style="--d:.06s"><h3>Gravação que fica com você</h3><p>A transcrição é feita no seu aparelho. A gravação só é guardada na ficha, em pasta privada que só você abre.</p></div>
+        <div data-r style="--d:.12s"><h3>Seus dados são seus</h3><p>Exporte tudo quando quiser: pacientes, pedidos e documentos.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="divisa">
-    <div class="envoltorio">
-      <p class="rotulo">Para quem</p>
-      <h2>Para quem renova receita todo mês.</h2>
-      <p class="especialidades"><a href="/para-psiquiatras/">Psiquiatria</a> · <a href="/para-endocrinologistas/">Endocrinologia</a> · <a href="/para-cardiologistas/">Cardiologia</a> · <a href="/para-clinica-medica/">Clínica médica</a> · <a href="/para-neurologistas/">Neurologia</a> · Dermatologia · Ginecologia · Geriatria · Pediatria</p>
+  <section id="fontes">
+    <div class="w">
+      <div class="cabeca" data-r>
+        <div><p class="rotulo">De onde vêm as informações</p><h2>Tabelas oficiais, dentro do seu pedido.</h2></div>
+        <p class="lead">O Docpede usa as fontes que o consultório já conhece, para você não precisar abrir outra aba.</p>
+      </div>
+      <div class="fontes">
+        <div class="fonte" data-r><span class="ic"><svg aria-hidden="true"><use href="#i-pill"/></svg></span><div><b>Memed <span class="selo breve">Em breve</span></b><span class="d">Prescrição digital dentro do pedido.</span></div></div>
+        <div class="fonte" data-r style="--d:.05s"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span><div><b>Pix e cartão</b><span class="d">O paciente paga pela tela do pedido.</span></div></div>
+        <div class="fonte" data-r style="--d:.1s"><span class="ic"><svg aria-hidden="true"><use href="#i-db"/></svg></span><div><b>CMED (Anvisa)</b><span class="d">Preço máximo do remédio, atualizado todo mês.</span></div></div>
+        <div class="fonte" data-r><span class="ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><div><b>CID-10 (DATASUS)</b><span class="d">Por código ou por nome, para copiar no laudo.</span></div></div>
+        <div class="fonte" data-r style="--d:.05s"><span class="ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Validador do ITI</b><span class="d">O paciente confere o documento no validador oficial.</span></div></div>
+        <div class="fonte" data-r style="--d:.1s"><span class="ic"><svg aria-hidden="true"><use href="#i-inbox"/></svg></span><div><b>Farmácia Popular</b><span class="d">Avisa quando o remédio sai de graça e em qual dose.</span></div></div>
+      </div>
     </div>
   </section>
 
-  <section id="planos" class="divisa">
-    <div class="envoltorio">
-      <div class="cabeca-secao">
-        <p class="rotulo">Planos</p>
-        <h2>Simples, sem surpresa.</h2>
+  <section class="esp" aria-labelledby="esp-titulo" style="padding-bottom:56px">
+    <p class="rotulo" id="esp-titulo" style="text-align:center">Para quem renova receita todo mês</p>
+    <div class="marquee">
+      <a href="/para-psiquiatras/">Psiquiatria</a><a href="/para-endocrinologistas/">Endocrinologia</a><a href="/para-cardiologistas/">Cardiologia</a><a href="/para-clinica-medica/">Clínica médica</a><a href="/para-neurologistas/">Neurologia</a><span class="p">Dermatologia</span><span class="p">Ginecologia</span><span class="p">Geriatria</span><span class="p">Pediatria</span>
+      <a href="/para-psiquiatras/" aria-hidden="true" tabindex="-1">Psiquiatria</a><a href="/para-endocrinologistas/" aria-hidden="true" tabindex="-1">Endocrinologia</a><a href="/para-cardiologistas/" aria-hidden="true" tabindex="-1">Cardiologia</a><a href="/para-clinica-medica/" aria-hidden="true" tabindex="-1">Clínica médica</a><a href="/para-neurologistas/" aria-hidden="true" tabindex="-1">Neurologia</a><span class="p" aria-hidden="true">Dermatologia</span><span class="p" aria-hidden="true">Ginecologia</span><span class="p" aria-hidden="true">Geriatria</span><span class="p" aria-hidden="true">Pediatria</span>
+    </div>
+  </section>
+
+  <section id="planos" style="padding-top:56px">
+    <div class="w">
+      <div class="cabeca" data-r>
+        <div><p class="rotulo">Planos</p><h2>Simples, sem surpresa.</h2></div>
         <p class="lead">Teste grátis por 14 dias, sem cartão. Preço por consultório: a secretária não paga à parte. No anual, você paga 10 meses e usa 12.</p>
       </div>
       <div class="periodo" role="group" aria-label="Forma de pagamento">
@@ -945,7 +967,7 @@
         <button type="button" data-periodo="anual" aria-pressed="false">Anual <small>2 meses grátis</small></button>
       </div>
       <div class="planos">
-        <div class="plano">
+        <div class="plano" data-r>
           <div class="topo-plano"><h3>Essencial</h3></div>
           <p class="para">Para o médico que atende sozinho.</p>
           <p class="lancamento"><span data-mensal>Preço de lançamento · de <s>R$ 147</s></span><span data-anual hidden>Preço de lançamento · de <s>R$ 1.764</s></span></p>
@@ -958,10 +980,10 @@
             <li>Implantação com guia e vídeo</li>
             <li>Suporte em horário comercial</li>
           </ul>
-          <a class="botao vazio largo" href="/app/criar-conta?plano=essencial&amp;periodo=mensal" data-assinar="essencial">Assinar o Essencial</a>
+          <a class="btn claro largo" href="/app/criar-conta?plano=essencial&amp;periodo=mensal" data-assinar="essencial">Assinar o Essencial</a>
           <a class="testar" href="/app/criar-conta">ou testar 14 dias grátis</a>
         </div>
-        <div class="plano destaque">
+        <div class="plano destaque" data-r style="--d:.08s">
           <div class="topo-plano"><h3>Personalizado</h3><span class="tag">Recomendado</span></div>
           <p class="para">Para o consultório com a própria marca.</p>
           <p class="lancamento"><span data-mensal>Preço de lançamento · de <s>R$ 197</s></span><span data-anual hidden>Preço de lançamento · de <s>R$ 2.364</s></span></p>
@@ -975,202 +997,228 @@
             <li><strong>Implantação feita junto</strong>, em chamada</li>
             <li>Relatórios completos e suporte prioritário</li>
           </ul>
-          <a class="botao largo" href="/app/criar-conta?plano=personalizado&amp;periodo=mensal" data-assinar="personalizado">Assinar o Personalizado</a>
+          <a class="btn largo" href="/app/criar-conta?plano=personalizado&amp;periodo=mensal" data-assinar="personalizado">Assinar o Personalizado</a>
           <a class="testar" href="/app/criar-conta">ou testar 14 dias grátis</a>
         </div>
       </div>
       <p class="nos-dois"><strong>Nos dois planos:</strong> app do paciente, quadro de pedidos, agenda com marcação pelo paciente, ficha do paciente, evolução com a consulta gravada e transcrita, anamnese, preço dos remédios e Farmácia Popular, regras de renovação, consulta à CID-10, respostas prontas, avisos no celular e exportação de todos os seus dados. Sem taxa de implantação.</p>
-      <p class="nos-dois"><span class="selo verde">Novo</span> <a href="#cobrar">Cobre pelos pedidos direto pelo app</a>, com taxa de 5% por pagamento.</p>
+      <p class="nos-dois"><span class="selo novo">Novo</span> <a href="#cobrar">Cobre pelos pedidos direto pelo app</a>, com taxa de 5% por pagamento.</p>
     </div>
   </section>
 
-  <section id="perguntas" class="divisa">
-    <div class="envoltorio duas">
-      <div>
+  <section id="perguntas" style="padding-top:0">
+    <div class="w faq-grade">
+      <div data-r style="margin-bottom:32px">
         <p class="rotulo">Perguntas</p>
         <h2>Antes de você perguntar.</h2>
       </div>
-      <div class="perguntas">
-        <details>
-          <summary>O paciente precisa baixar algum aplicativo?</summary>
-          <p>Não. Ele usa o seu link pelo navegador do celular e, se quiser, coloca o ícone do seu consultório na tela inicial, como um app.</p>
-        </details>
-        <details>
-          <summary>A gravação da consulta vai para alguma empresa?</summary>
-          <p>Não. A transcrição é feita no próprio celular ou computador, então o som não sai do aparelho para outra empresa. A gravação só é guardada na ficha, em pasta privada que só você abre, e só depois de você marcar que o paciente concordou.</p>
-        </details>
-        <details>
-          <summary>O preço do remédio que o paciente vê é o da farmácia?</summary>
-          <p>É o preço máximo que a farmácia pode cobrar, da tabela oficial da Anvisa (CMED), atualizada todo mês, com o imposto do estado do paciente. Na farmácia costuma sair por menos. Para os remédios do programa, o Docpede avisa quando saem grátis na Farmácia Popular.</p>
-        </details>
-        <details>
-          <summary>O paciente consegue marcar consulta sozinho?</summary>
-          <p>Consegue, se você quiser. Você define os dias e horários de atendimento e manda o link de cadastro: ele preenche os dados, responde a anamnese e escolhe um horário livre. Férias e feriados você fecha com um toque.</p>
-        </details>
-        <details>
-          <summary>Já uso outra agenda. Preciso trocar?</summary>
-          <p>Não. A agenda do Docpede vem junto, sem custo a mais, mas os pedidos funcionam com ou sem ela.</p>
-        </details>
-        <details>
-          <summary>Minha secretária pode ajudar?</summary>
-          <p>Pode organizar os pedidos com você, sem pagar à parte. A decisão e a prescrição continuam sendo só suas.</p>
-        </details>
-        <details>
-          <summary>E se o pedido precisar de consulta?</summary>
-          <p>Você responde "precisa de consulta" e o paciente recebe a orientação para agendar. Nada sai sem a sua decisão.</p>
-        </details>
-        <details>
-          <summary>Meus pacientes já me mandam tudo pelo WhatsApp. O que muda?</summary>
-          <p>O pedido chega completo, no lugar certo e sem se perder na conversa. O seu WhatsApp volta a ser para conversar.</p>
-        </details>
-        <details>
-          <summary>Posso trocar de plano ou cancelar?</summary>
-          <p>Pode, quando quiser. Não tem fidelidade, e trocar de plano nunca apaga os seus pacientes nem os pedidos.</p>
-        </details>
+      <div class="faq">
+        <details data-r><summary>O paciente precisa baixar algum aplicativo?</summary><p>Não. Ele usa o seu link pelo navegador do celular e, se quiser, coloca o ícone do seu consultório na tela inicial, como um app.</p></details>
+        <details data-r><summary>A gravação da consulta vai para alguma empresa?</summary><p>Não. A transcrição é feita no próprio celular ou computador, então o som não sai do aparelho para outra empresa. A gravação só é guardada na ficha, em pasta privada que só você abre, e só depois de você marcar que o paciente concordou.</p></details>
+        <details data-r><summary>O preço do remédio que o paciente vê é o da farmácia?</summary><p>É o preço máximo que a farmácia pode cobrar, da tabela oficial da Anvisa (CMED), atualizada todo mês, com o imposto do estado do paciente. Na farmácia costuma sair por menos. Para os remédios do programa, o Docpede avisa quando saem grátis na Farmácia Popular.</p></details>
+        <details data-r><summary>O paciente consegue marcar consulta sozinho?</summary><p>Consegue, se você quiser. Você define os dias e horários de atendimento e manda o link de cadastro: ele preenche os dados, responde a anamnese e escolhe um horário livre. Férias e feriados você fecha com um toque.</p></details>
+        <details data-r><summary>Já uso outra agenda. Preciso trocar?</summary><p>Não. A agenda do Docpede vem junto, sem custo a mais, mas os pedidos funcionam com ou sem ela.</p></details>
+        <details data-r><summary>Minha secretária pode ajudar?</summary><p>Pode organizar os pedidos com você, sem pagar à parte. A decisão e a prescrição continuam sendo só suas.</p></details>
+        <details data-r><summary>E se o pedido precisar de consulta?</summary><p>Você responde "precisa de consulta" e o paciente recebe a orientação para agendar. Nada sai sem a sua decisão.</p></details>
+        <details data-r><summary>Meus pacientes já me mandam tudo pelo WhatsApp. O que muda?</summary><p>O pedido chega completo, no lugar certo e sem se perder na conversa. O seu WhatsApp volta a ser para conversar.</p></details>
+        <details data-r><summary>Posso trocar de plano ou cancelar?</summary><p>Pode, quando quiser. Não tem fidelidade, e trocar de plano nunca apaga os seus pacientes nem os pedidos.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="divisa fim">
-    <div class="envoltorio">
-      <h2>Tire os pedidos do seu WhatsApp ainda esta semana.</h2>
-      <p class="lead">Crie a conta, coloque o seu logo e mande o seu link para os pacientes. 14 dias grátis, sem cartão.</p>
-      <div class="acoes">
-        <a class="botao largo" href="/app/criar-conta">Testar 14 dias grátis</a>
-        <a class="botao vazio largo" href="/app/entrar">Já tenho conta · Entrar</a>
+  <section class="fecho" aria-labelledby="fecho-titulo">
+    <div class="w">
+      <div class="cartao-fecho" data-r>
+        <span class="peca" aria-hidden="true"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#BFEBD6"/></svg></span>
+        <h2 id="fecho-titulo">Tire os pedidos do seu WhatsApp ainda esta semana.</h2>
+        <p class="lead">Crie a conta, coloque o seu logo e mande o seu link para os pacientes. 14 dias grátis, sem cartão.</p>
+        <div class="acoes">
+          <a class="btn" href="/app/criar-conta">Testar 14 dias grátis</a>
+          <a class="btn claro" href="/app/entrar">Já tenho conta · Entrar</a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="envoltorio rodape-grade">
-    <div class="rodape-marca">
-      <strong>Docpede</strong>
-      <p>Pedidos de receita, atestado e laudo, organizados para o médico.</p>
-      <p><a href="https://www.instagram.com/doc.pede/" rel="noopener">Instagram @doc.pede</a></p>
+  <div class="w">
+    <div class="grade">
+      <div class="marca">
+        <a class="logo" href="/" aria-label="Docpede, início"><svg viewBox="3.6 4.5 37 39" aria-hidden="true"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#0BA360" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#0BA360"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#D3F2E3"/></svg>docpede</a>
+        <p>Pedidos de receita, atestado e laudo, organizados para o médico.</p>
+        <p><a href="https://www.instagram.com/doc.pede/" rel="noopener">Instagram @doc.pede</a></p>
+      </div>
+      <nav aria-label="Produto"><p class="t">Produto</p><ul>
+        <li><a href="#como-funciona">Como funciona</a></li><li><a href="#agenda">Agenda do paciente</a></li><li><a href="#evolucao">Evolução da consulta</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul></nav>
+      <nav aria-label="Para quem"><p class="t">Para quem</p><ul>
+        <li><a href="/para-psiquiatras/">Psiquiatras</a></li><li><a href="/para-endocrinologistas/">Endocrinologistas</a></li><li><a href="/para-cardiologistas/">Cardiologistas</a></li><li><a href="/para-clinica-medica/">Clínica médica</a></li><li><a href="/para-neurologistas/">Neurologistas</a></li></ul></nav>
+      <nav aria-label="Conteúdo e conta"><p class="t">Conteúdo e conta</p><ul>
+        <li><a href="/blog/">Blog</a></li><li><a href="/privacidade/">Política de Privacidade</a></li><li><a href="/app/entrar">Entrar</a></li><li><a href="/app/criar-conta">Criar conta</a></li></ul></nav>
     </div>
-    <nav aria-label="Produto">
-      <p class="rodape-titulo">Produto</p>
-      <ul>
-        <li><a href="#como-funciona">Como funciona</a></li>
-        <li><a href="#agenda">Agenda do paciente</a></li>
-        <li><a href="#evolucao">Evolução da consulta</a></li>
-        <li><a href="#seguranca">Segurança</a></li>
-        <li><a href="#planos">Planos</a></li>
-        <li><a href="#perguntas">Perguntas</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Para quem">
-      <p class="rodape-titulo">Para quem</p>
-      <ul>
-        <li><a href="/para-psiquiatras/">Psiquiatras</a></li>
-        <li><a href="/para-endocrinologistas/">Endocrinologistas</a></li>
-        <li><a href="/para-cardiologistas/">Cardiologistas</a></li>
-        <li><a href="/para-clinica-medica/">Clínica médica</a></li>
-        <li><a href="/para-neurologistas/">Neurologistas</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Conteúdo e conta">
-      <p class="rodape-titulo">Conteúdo e conta</p>
-      <ul>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href="/privacidade/">Política de Privacidade</a></li>
-        <li><a href="/app/entrar">Entrar</a></li>
-        <li><a href="/app/criar-conta">Criar conta</a></li>
-      </ul>
-    </nav>
+    <div class="fim">© 2026 Docpede</div>
   </div>
-  <div class="envoltorio rodape-fim">© 2026 Docpede</div>
+  <span class="gigante" aria-hidden="true">docpede</span>
 </footer>
 
 <div class="barra-celular" id="barra-celular">
-  <a class="botao vazio" href="/app/entrar">Entrar</a>
-  <a class="botao" href="/app/criar-conta">Testar grátis</a>
+  <a class="btn claro" href="/app/entrar">Entrar</a>
+  <a class="btn" href="/app/criar-conta">Testar grátis</a>
 </div>
 
 <script>
+(function () {
+  var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Topo e barra do celular
+  var topo = document.getElementById("topo");
+  var barra = document.getElementById("barra-celular");
+  var acoes = document.getElementById("acoes-abertura");
+  function aoRolar() {
+    topo.classList.toggle("rolou", window.scrollY > 8);
+    if (barra && acoes) barra.classList.toggle("visivel", acoes.getBoundingClientRect().bottom < 0);
+  }
+  window.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  // Entrada ao rolar
+  var alvos = document.querySelectorAll("[data-r]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    alvos.forEach(function (el) { io.observe(el); });
+  } else {
+    alvos.forEach(function (el) { el.classList.add("vis"); });
+  }
+
+  // Abas do produto: setas do teclado, passa sozinho e para quando a pessoa mexe
   (function () {
-    var topo = document.getElementById("topo");
-    var barra = document.getElementById("barra-celular");
-    var acoes = document.getElementById("acoes-abertura");
-    function aoRolar() {
-      topo.classList.toggle("rolou", window.scrollY > 8);
-      barra.classList.toggle("visivel", acoes.getBoundingClientRect().bottom < 0);
+    var lista = document.getElementById("abas");
+    if (!lista) return;
+    var abas = Array.prototype.slice.call(lista.querySelectorAll('[role="tab"]'));
+    var atual = 0, clicou = calmo, passando = false, foco = false, aVista = false;
+    function estado() {
+      lista.classList.remove("anda", "pausa");
+      void lista.offsetWidth;
+      lista.classList.add(clicou || passando || foco || !aVista ? "pausa" : "anda");
     }
-    window.addEventListener("scroll", aoRolar, { passive: true });
-    aoRolar();
-
-    // Mensal ou anual
-    var botoes = document.querySelectorAll(".periodo button");
-    botoes.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var anual = b.getAttribute("data-periodo") === "anual";
-        botoes.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        document.querySelectorAll("[data-mensal]").forEach(function (el) { el.hidden = anual; });
-        document.querySelectorAll("[data-anual]").forEach(function (el) { el.hidden = !anual; });
-        document.querySelectorAll("[data-assinar]").forEach(function (el) {
-          el.setAttribute("href", "/app/criar-conta?plano=" + el.getAttribute("data-assinar") + "&periodo=" + (anual ? "anual" : "mensal"));
-        });
+    function ir(i, moverFoco) {
+      i = (i + abas.length) % abas.length;
+      abas.forEach(function (a, j) {
+        var on = j === i;
+        a.setAttribute("aria-selected", String(on));
+        a.tabIndex = on ? 0 : -1;
+        document.getElementById(a.getAttribute("aria-controls")).hidden = !on;
       });
+      atual = i;
+      if (moverFoco) abas[i].focus();
+      estado();
+    }
+    abas.forEach(function (a, i) {
+      a.addEventListener("click", function () { clicou = true; ir(i); });
     });
-
-    // Vídeo do sistema: toca sozinho (sem som) quando aparece na tela. Tocar no vídeo pausa ou volta a tocar;
-    // quem pediu "reduzir movimento" vê a capa e toca no vídeo para assistir
-    (function () {
-      var v = document.getElementById("video-sistema");
-      if (!v) return;
-      var pausadoPelaPessoa = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var barra = document.getElementById("video-barra");
-      (function andar() {
-        var d = v.duration || 0;
-        var t = d ? Math.min(v.currentTime / d, 1) : 0;
-        // um pouco à frente do tempo de verdade, mas só enche no último instante do vídeo
-        barra.style.width = (100 * (0.65 * t + 0.35 * (1 - Math.pow(1 - t, 2)))).toFixed(2) + "%";
-        window.requestAnimationFrame(andar);
-      })();
-      v.addEventListener("click", function () {
-        if (v.paused) { pausadoPelaPessoa = false; v.play(); } else { pausadoPelaPessoa = true; v.pause(); }
-      });
-      new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { if (!pausadoPelaPessoa) v.play().catch(function () {}); } else if (!v.paused) v.pause();
-      }, { threshold: 0.4 }).observe(v);
-    })();
-
-    // Carrossel das telas: arrastar, setas e pontinhos; passa sozinho devagar, para quando a pessoa mexe
-    document.querySelectorAll("[data-carrossel]").forEach(function (v) {
-      var trilho = v.querySelector(".carrossel");
-      var telas = trilho.querySelectorAll("figure");
-      var pontos = v.querySelector("[data-pontos]");
-      var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var atual = 0, mexeu = false;
-      telas.forEach(function (f, i) {
-        f.setAttribute("aria-label", (i + 1) + " de " + telas.length);
-        var b = document.createElement("button");
-        b.type = "button";
-        b.setAttribute("aria-label", "Tela " + (i + 1) + ": " + f.querySelector("figcaption").textContent);
-        b.addEventListener("click", function () { mexeu = true; ir(i); });
-        pontos.appendChild(b);
-      });
-      function ir(i) {
-        i = (i + telas.length) % telas.length;
-        trilho.scrollTo({ left: telas[i].offsetLeft - trilho.offsetLeft, behavior: calmo ? "auto" : "smooth" });
-      }
-      function marcar() {
-        atual = Math.round(trilho.scrollLeft / trilho.clientWidth);
-        pontos.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-current", String(i === atual)); });
-      }
-      trilho.addEventListener("scroll", function () { window.requestAnimationFrame(marcar); }, { passive: true });
-      ["pointerdown", "touchstart", "wheel", "keydown"].forEach(function (e) { trilho.addEventListener(e, function () { mexeu = true; }, { passive: true }); });
-      v.querySelector("[data-anterior]").addEventListener("click", function () { mexeu = true; ir(atual - 1); });
-      v.querySelector("[data-proxima]").addEventListener("click", function () { mexeu = true; ir(atual + 1); });
-      marcar();
-      if (calmo) return;
-      var aVista = false;
-      new IntersectionObserver(function (es) { aVista = es[0].isIntersecting; }, { threshold: 0.5 }).observe(trilho);
-      setInterval(function () { if (aVista && !mexeu && !document.hidden) ir(atual + 1); }, 4500);
+    lista.addEventListener("keydown", function (e) {
+      var k = e.key, n = null;
+      if (k === "ArrowRight") n = atual + 1; else if (k === "ArrowLeft") n = atual - 1;
+      else if (k === "Home") n = 0; else if (k === "End") n = abas.length - 1;
+      if (n === null) return;
+      e.preventDefault(); clicou = true; ir(n, true);
     });
+    lista.addEventListener("animationend", function (e) { if (e.animationName === "enche") ir(atual + 1); });
+    var caixa = lista.closest(".produto");
+    caixa.addEventListener("pointerenter", function () { passando = true; estado(); });
+    caixa.addEventListener("pointerleave", function () { passando = false; estado(); });
+    caixa.addEventListener("focusin", function () { foco = true; estado(); });
+    caixa.addEventListener("focusout", function () { foco = false; estado(); });
+    new IntersectionObserver(function (es) { aVista = es[0].isIntersecting; estado(); }, { threshold: 0.35 }).observe(caixa);
+    estado();
   })();
+
+  // Papéis: setas do carrossel
+  (function () {
+    var t = document.getElementById("trilho-papeis");
+    if (!t) return;
+    var ant = document.getElementById("papel-ant"), prox = document.getElementById("papel-prox");
+    function passo() { var c = t.querySelector(".papel"); return c ? c.getBoundingClientRect().width + 14 : 300; }
+    function marcar() {
+      ant.disabled = t.scrollLeft < 4;
+      prox.disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
+    }
+    ant.addEventListener("click", function () { t.scrollBy({ left: -passo(), behavior: calmo ? "auto" : "smooth" }); });
+    prox.addEventListener("click", function () { t.scrollBy({ left: passo(), behavior: calmo ? "auto" : "smooth" }); });
+    t.addEventListener("scroll", function () { window.requestAnimationFrame(marcar); }, { passive: true });
+    window.addEventListener("resize", marcar);
+    marcar();
+  })();
+
+  // Luz que acompanha o mouse nos cartões
+  document.querySelectorAll(".cartao").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--x", (e.clientX - r.left) + "px");
+      c.style.setProperty("--y", (e.clientY - r.top) + "px");
+    });
+  });
+
+  // Números que contam ao aparecer
+  (function () {
+    var els = document.querySelectorAll("[data-conta]");
+    if (!els.length || calmo || !("IntersectionObserver" in window)) return;
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        o.unobserve(e.target);
+        var el = e.target, fim = parseInt(el.getAttribute("data-conta"), 10), t0 = null;
+        if (!fim) return;
+        function quadro(t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min((t - t0) / 1100, 1);
+          el.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) window.requestAnimationFrame(quadro);
+        }
+        el.textContent = "0";
+        window.requestAnimationFrame(quadro);
+      });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { o.observe(el); });
+  })();
+
+  // Mensal ou anual
+  var botoes = document.querySelectorAll(".periodo button");
+  botoes.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var anual = b.getAttribute("data-periodo") === "anual";
+      botoes.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      document.querySelectorAll("[data-mensal]").forEach(function (el) { el.hidden = anual; });
+      document.querySelectorAll("[data-anual]").forEach(function (el) { el.hidden = !anual; });
+      document.querySelectorAll("[data-assinar]").forEach(function (el) {
+        el.setAttribute("href", "/app/criar-conta?plano=" + el.getAttribute("data-assinar") + "&periodo=" + (anual ? "anual" : "mensal"));
+      });
+    });
+  });
+
+  // Vídeo do sistema: toca sozinho (sem som) quando aparece na tela. Tocar no vídeo pausa ou volta a tocar;
+  // quem pediu "reduzir movimento" vê a capa e toca no vídeo para assistir
+  (function () {
+    var v = document.getElementById("video-sistema");
+    if (!v) return;
+    var pausadoPelaPessoa = calmo;
+    var barraV = document.getElementById("video-barra");
+    (function andar() {
+      var d = v.duration || 0;
+      var t = d ? Math.min(v.currentTime / d, 1) : 0;
+      barraV.style.width = (100 * (0.65 * t + 0.35 * (1 - Math.pow(1 - t, 2)))).toFixed(2) + "%";
+      window.requestAnimationFrame(andar);
+    })();
+    v.addEventListener("click", function () {
+      if (v.paused) { pausadoPelaPessoa = false; v.play(); } else { pausadoPelaPessoa = true; v.pause(); }
+    });
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (!pausadoPelaPessoa) v.play().catch(function () {}); } else if (!v.paused) v.pause();
+    }, { threshold: 0.4 }).observe(v);
+  })();
+})();
 </script>
 <script>
   // De onde a pessoa veio (anúncio, Instagram, Google...), para o Painel do Docpede.
