@@ -1,0 +1,14 @@
+# Docpede
+
+> Sistema para médicos e secretárias: o paciente pede renovação de receita, atestado, laudo e exame pelo celular, e o consultório organiza tudo num quadro, com a sua marca. Site em português do Brasil. Não confundir com o DocPad (editor de texto e gerador de sites).
+
+## Páginas principais
+- [Página inicial](https://docpede.com.br/): o que o Docpede faz, recursos, segurança, planos e perguntas frequentes
+- [Política de Privacidade](https://docpede.com.br/privacidade/): como os dados são tratados
+
+## Blog
+- [WhatsApp no consultório: o que o CFM diz e onde estão os riscos](https://docpede.com.br/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/): O Parecer CFM 14/2017 admite o WhatsApp entre médico e paciente, com sigilo e sem substituir a consulta. Veja os limites e como reduzir riscos no consultório.
+- [Renovação de receita para pacientes crônicos: como criar regras claras no consultório](https://docpede.com.br/blog/renovacao-de-receita-regras-para-pacientes-cronicos/): Validade da consulta, limite de renovações e triagem rápida deixam a renovação de receita mais segura. Veja como definir as regras e o que muda com controlados.
+- [O que é o Docpede: sistema para médicos receberem pedidos de receita, atestado e laudo](https://docpede.com.br/blog/o-que-e-o-docpede/): O Docpede é um sistema em que o paciente pede receita, atestado, laudo e exame pelo celular e o consultório organiza tudo num quadro, com a sua marca.
+- [LGPD no consultório: como proteger os dados de saúde nos pedidos dos pacientes](https://docpede.com.br/blog/lgpd-no-consultorio-dados-de-saude/): Dado de saúde é dado pessoal sensível pela LGPD. Veja o que isso significa para um consultório pequeno e quais cuidados práticos reduzem o risco no dia a dia.
+- [Como organizar pedidos de receita, atestado e laudo no consultório sem depender do WhatsApp](https://docpede.com.br/blog/como-organizar-pedidos-de-receita-no-consultorio/): Um passo a passo para tirar os pedidos dos pacientes do WhatsApp: um ponto de entrada, um quadro com etapas, regras de prazo e uma entrega segura do documento.

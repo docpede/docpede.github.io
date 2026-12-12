@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog Docpede</title>
+    <link>https://docpede.com.br/blog/</link>
+    <atom:link href="https://docpede.com.br/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Guias práticos para médicos e secretárias sobre pedidos de receita, atestado, laudo e dados de saúde.</description>
+    <language>pt-BR</language>
+    <item>
+      <title>WhatsApp no consultório: o que o CFM diz e onde estão os riscos</title>
+      <link>https://docpede.com.br/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/</link>
+      <guid isPermaLink="true">https://docpede.com.br/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>O Parecer CFM 14/2017 admite o WhatsApp entre médico e paciente, com sigilo e sem substituir a consulta. Veja os limites e como reduzir riscos no consultório.</description>
+    </item>
+    <item>
+      <title>Renovação de receita para pacientes crônicos: como criar regras claras no consultório</title>
+      <link>https://docpede.com.br/blog/renovacao-de-receita-regras-para-pacientes-cronicos/</link>
+      <guid isPermaLink="true">https://docpede.com.br/blog/renovacao-de-receita-regras-para-pacientes-cronicos/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Validade da consulta, limite de renovações e triagem rápida deixam a renovação de receita mais segura. Veja como definir as regras e o que muda com controlados.</description>
+    </item>
+    <item>
+      <title>O que é o Docpede: sistema para médicos receberem pedidos de receita, atestado e laudo</title>
+      <link>https://docpede.com.br/blog/o-que-e-o-docpede/</link>
+      <guid isPermaLink="true">https://docpede.com.br/blog/o-que-e-o-docpede/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>O Docpede é um sistema em que o paciente pede receita, atestado, laudo e exame pelo celular e o consultório organiza tudo num quadro, com a sua marca.</description>
+    </item>
+    <item>
+      <title>LGPD no consultório: como proteger os dados de saúde nos pedidos dos pacientes</title>
+      <link>https://docpede.com.br/blog/lgpd-no-consultorio-dados-de-saude/</link>
+      <guid isPermaLink="true">https://docpede.com.br/blog/lgpd-no-consultorio-dados-de-saude/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Dado de saúde é dado pessoal sensível pela LGPD. Veja o que isso significa para um consultório pequeno e quais cuidados práticos reduzem o risco no dia a dia.</description>
+    </item>
+    <item>
+      <title>Como organizar pedidos de receita, atestado e laudo no consultório sem depender do WhatsApp</title>
+      <link>https://docpede.com.br/blog/como-organizar-pedidos-de-receita-no-consultorio/</link>
+      <guid isPermaLink="true">https://docpede.com.br/blog/como-organizar-pedidos-de-receita-no-consultorio/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Um passo a passo para tirar os pedidos dos pacientes do WhatsApp: um ponto de entrada, um quadro com etapas, regras de prazo e uma entrega segura do documento.</description>
+    </item>
+  </channel>
+</rss>
