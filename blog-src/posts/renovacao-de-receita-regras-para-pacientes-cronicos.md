@@ -5,7 +5,6 @@ titulo_seo: "Renovação de receita: regras para pacientes crônicos · Docpede"
 slug: renovacao-de-receita-regras-para-pacientes-cronicos
 data: 2026-12-11
 resumo: "Defina por escrito, antes de o pedido chegar, por quantos meses uma consulta vale, quantas renovações saem sem ver o paciente e quais respostas pedem atenção. A decisão de renovar continua sendo sempre do médico, e medicamentos controlados têm regras próprias da Anvisa."
-revisado: true
 faq:
   - p: "Toda renovação de receita pode ser feita sem consulta?"
     r: "Não. Quem decide se a renovação é adequada, ou se o paciente precisa ser visto, é o médico. Regras como validade da consulta e limite de renovações ajudam a sinalizar os casos que pedem atenção, mas não substituem a avaliação."

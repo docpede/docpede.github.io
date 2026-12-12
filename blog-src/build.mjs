@@ -10,12 +10,10 @@ import { marked } from "marked";
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, "..");
 const SITE = "https://docpede.com.br";
-const autor = JSON.parse(fs.readFileSync(path.join(AQUI, "autor", "fabricio.json"), "utf8"));
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const jsonld = (o) => JSON.stringify(o, null, 2).replace(/</g, "\\u003c");
 const dataLonga = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
-const iniciais = (n) => n.replace(/^Dr\.?a?\s+/i, "").split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
 const slugTitulo = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 // Logo igual ao da página de vendas
@@ -79,15 +77,6 @@ const icones = `<link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />`;
 
-const pessoa = {
-  "@type": "Person",
-  "@id": `${SITE}/blog/#fabricio-tambani`,
-  name: autor.nome,
-  jobTitle: autor.cargo,
-  identifier: autor.registro,
-  description: autor.bio,
-};
-
 const pagina = ({ titulo, descricao, url, og, atual, json, corpo }) => `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -123,16 +112,6 @@ ${rodape}
 `;
 
 // ---------- páginas dos artigos ----------
-const caixaRevisor = () => `<aside class="revisor" aria-label="Revisão médica">
-      <div class="foto">${autor.foto ? `<img src="${esc(autor.foto)}" alt="${esc(autor.nome)}" width="64" height="64" loading="lazy" />` : iniciais(autor.nome)}</div>
-      <div>
-        <p class="quem">Revisão médica</p>
-        <p class="nome">${esc(autor.nome)}</p>
-        <p class="cargo">${esc(autor.cargo)} · ${esc(autor.registro)}</p>
-        <p class="bio">${esc(autor.bio)}</p>
-      </div>
-    </aside>`;
-
 for (const p of posts) {
   const url = `${SITE}/blog/${p.slug}/`;
   const outros = (p.leia_tambem && p.leia_tambem.length ? p.leia_tambem.map((s) => posts.find((x) => x.slug === s)).filter(Boolean) : posts.filter((x) => x.slug !== p.slug)).slice(0, 3);
@@ -163,18 +142,6 @@ for (const p of posts) {
       ],
     },
   ];
-  if (p.revisado) {
-    grafo.push({
-      "@type": "WebPage",
-      "@id": url,
-      url,
-      name: p.titulo,
-      inLanguage: "pt-BR",
-      reviewedBy: pessoa,
-      lastReviewed: p.atualizado,
-      mainEntity: { "@id": `${url}#artigo` },
-    });
-  }
   if (faq.length) {
     grafo.push({
       "@type": "FAQPage",
@@ -192,7 +159,6 @@ for (const p of posts) {
         <h1>${esc(p.titulo)}</h1>
         <p class="linha-fina">
           <span>Por <strong>equipe Docpede</strong></span>
-          ${p.revisado ? `<span>Revisão médica: <strong>${esc(autor.nome)}</strong> (${esc(autor.registro)})</span>` : ""}
           <span>Atualizado em <time datetime="${p.atualizado}">${dataLonga(p.atualizado)}</time></span>
         </p>
         <div class="resposta"><span class="rotulo">Resposta rápida</span><p>${esc(p.resumo)}</p></div>
@@ -208,7 +174,7 @@ ${faq.map((q) => `          <details><summary>${esc(q.p)}</summary><p>${esc(q.r)
           <p>Receita, atestado, laudo e exame chegam num quadro só seu. 14 dias grátis, sem cartão.</p>
           <a class="botao" href="/app/criar-conta">Testar 14 dias grátis</a>
         </section>
-${p.revisado ? "        " + caixaRevisor() + "\n" : ""}${outros.length ? `        <section class="leia-tambem">
+${outros.length ? `        <section class="leia-tambem">
           <h2>Leia também</h2>
           <ul>
 ${outros.map((o) => `            <li><a href="/blog/${o.slug}/">${esc(o.titulo)}</a></li>`).join("\n")}
