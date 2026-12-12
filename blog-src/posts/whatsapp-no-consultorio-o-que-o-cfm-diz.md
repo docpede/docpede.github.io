@@ -5,7 +5,7 @@ titulo_seo: "WhatsApp no consultório: o que o CFM diz · Docpede"
 slug: whatsapp-no-consultorio-o-que-o-cfm-diz
 data: 2026-12-11
 resumo: "O Parecer CFM 14/2017 admite o uso do WhatsApp e de aplicativos parecidos entre médico e paciente, em caráter privativo e com sigilo, sem substituir a consulta. O risco está menos na regra e mais na prática: dados de saúde espalhados em celulares pessoais e sem registro no prontuário."
-revisado: false
+revisado: true
 faq:
   - p: "O CFM proíbe o médico de usar WhatsApp com pacientes?"
     r: "Não. O Parecer CFM 14/2017 admite o uso do WhatsApp e de plataformas semelhantes entre médicos e pacientes, em caráter privativo, com as ressalvas de sigilo. O parecer também lembra que o aplicativo não substitui a consulta."

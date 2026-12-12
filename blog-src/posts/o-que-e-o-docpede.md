@@ -5,7 +5,7 @@ titulo_seo: "O que é o Docpede · Sistema para médicos"
 slug: o-que-e-o-docpede
 data: 2026-12-11
 resumo: "O Docpede é um sistema para médicos e secretárias no Brasil: o paciente pede renovação de receita, atestado, laudo e exame pelo celular, e o consultório organiza tudo num quadro, com a sua marca. Não é o DocPad, editor de texto e gerador de sites com nome parecido."
-revisado: false
+revisado: true
 faq:
   - p: "O Docpede é o mesmo que o DocPad?"
     r: "Não. DocPad é o nome de um editor de texto para Windows e de um gerador de sites. O Docpede é um sistema para consultórios médicos, em docpede.com.br."

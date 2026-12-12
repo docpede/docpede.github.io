@@ -5,7 +5,7 @@ titulo_seo: "Como organizar pedidos de receita sem o WhatsApp · Docpede"
 slug: como-organizar-pedidos-de-receita-no-consultorio
 data: 2026-12-11
 resumo: "Para organizar pedidos de receita, atestado e laudo, junte tudo num único ponto de entrada (um link, não o WhatsApp pessoal), acompanhe cada pedido num quadro com etapas e prazo, e deixe claro o que a secretária organiza e o que só o médico decide."
-revisado: false
+revisado: true
 faq:
   - p: "Dá para organizar os pedidos com uma planilha?"
     r: "Dá para começar, mas a planilha não avisa o paciente, não junta os pedidos da mesma pessoa e não mostra o que está atrasando. Quando o volume cresce, o trabalho de copiar de um lugar para outro volta."

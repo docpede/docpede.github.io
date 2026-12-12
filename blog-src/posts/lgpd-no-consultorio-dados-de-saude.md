@@ -5,7 +5,7 @@ titulo_seo: "LGPD no consultório: dados de saúde dos pacientes · Docpede"
 slug: lgpd-no-consultorio-dados-de-saude
 data: 2026-12-11
 resumo: "Pela LGPD, dado de saúde é dado pessoal sensível, e isso vale também para o consultório pequeno. Na prática, os cuidados que mais pesam são limitar quem acessa o quê, não espalhar dado de paciente em celulares e conversas e saber exportar e apagar o que o paciente pedir."
-revisado: false
+revisado: true
 faq:
   - p: "A LGPD vale para consultório pequeno ou para médico autônomo?"
     r: "Sim. Quem armazena prontuários, recebe exames por aplicativos ou agenda consultas por sistemas digitais trata dado pessoal sensível, mesmo sendo um consultório pequeno."
