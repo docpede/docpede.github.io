@@ -107,6 +107,7 @@ ${especialidades.map((e) => `        <li><a href="/${e.slug}/">${esc(e.rotulo)}<
       <ul>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/privacidade/">Política de Privacidade</a></li>
+        <li><a href="/termos/">Termos de Uso</a></li>
         <li><a href="/app/entrar">Entrar</a></li>
         <li><a href="/app/criar-conta">Criar conta</a></li>
       </ul>
@@ -384,6 +385,7 @@ const ultimo = especialidades.reduce((m, e) => (e.atualizado > m ? e.atualizado 
 const fixas = [
   { loc: `${SITE}/`, lastmod: ultimo > "2026-12-12" ? ultimo : "2026-12-12" },
   { loc: `${SITE}/privacidade/`, lastmod: "2026-12-07" },
+  { loc: `${SITE}/termos/`, lastmod: "2026-12-12" },
   ...especialidades.map((e) => ({ loc: `${SITE}/${e.slug}/`, lastmod: e.atualizado })),
   { loc: urlBlog, lastmod: ultimoPost },
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: p.atualizado })),
@@ -405,6 +407,7 @@ fs.writeFileSync(path.join(RAIZ, "llms.txt"), `# Docpede
 ## Páginas principais
 - [Página inicial](${SITE}/): o que o Docpede faz, recursos, segurança, planos e perguntas frequentes
 - [Política de Privacidade](${SITE}/privacidade/): como os dados são tratados
+- [Termos de Uso](${SITE}/termos/): regras de uso, planos e responsabilidades
 
 ## Para cada especialidade
 ${especialidades.map((e) => `- [${e.titulo}](${SITE}/${e.slug}/): ${e.descricao}`).join("\n")}
