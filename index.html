@@ -183,10 +183,6 @@
     .com-fone .fone { width: 100%; }
 
     /* Problema */
-    .problema .duas { display: grid; gap: 36px; align-items: center; }
-    .dores { display: grid; gap: 10px; }
-    .dores li { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 16px 18px; font-weight: 600; box-shadow: var(--sombra); }
-    .dores li::before { content: ""; flex: none; width: 26px; height: 26px; border-radius: 9px; background: #FDEBE8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M9 9l8 8M17 9l-8 8' stroke='%23C0392B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat; }
 
     /* Carrossel de papéis */
     .papeis-topo { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
@@ -510,7 +506,6 @@
       .abertura .duas { grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: end; margin-top: 12px; }
       .cabeca { grid-template-columns: 1.1fr .9fr; gap: 60px; }
       .setas { display: flex; }
-      .problema .duas { grid-template-columns: 1fr 1fr; gap: 80px; }
       .bento { grid-template-columns: repeat(6, 1fr); }
       .bento .c2 { grid-column: span 2; } .bento .c3 { grid-column: span 3; } .bento .c4 { grid-column: span 4; }
       .recurso { grid-template-columns: 1fr 1fr; gap: 80px; }
@@ -634,7 +629,58 @@
     .acende p span { transition: opacity .25s linear; }
     section.acende.anima { height: 240vh; }
     .anima .acende-palco { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; }
-    .anima p span { opacity: .14; }
+    .acende.anima p span { opacity: .14; }
+    /* O problema, em cena de filme */
+    section.cine { padding: 0; background: #000; color: #F4F2EE; }
+    .cine-palco { position: relative; overflow: hidden; overflow: clip; padding: 90px 20px; display: grid; gap: 40px; justify-items: center; background: radial-gradient(70% 60% at 68% 45%, #17191C 0%, #000 100%); }
+    .cine-textos { max-width: 560px; display: grid; gap: 28px; text-align: center; }
+    .cine-abre h2 { font-size: clamp(34px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -.045em; }
+    .cine-abre p { margin-top: 20px; font-size: 18px; color: #A5A39E; }
+    .cine-abre a { display: inline-block; margin-top: 18px; font-size: 14px; color: #D8D5CF; text-underline-offset: 5px; }
+    p.cine-fala { font-size: clamp(28px, 3.6vw, 50px); line-height: 1.1; letter-spacing: -.04em; font-weight: 600; }
+    p.cine-fala span { display: block; margin-bottom: 14px; font-size: 15px; font-weight: 500; letter-spacing: .18em; color: #8B8984; font-variant-numeric: tabular-nums; }
+    .cine-camera { perspective: 1600px; }
+    .cine-cel { position: relative; width: 320px; height: 660px; border-radius: 56px; padding: 11px; background: linear-gradient(135deg, #6B6D70 0%, #1B1C1E 18%, #0B0B0C 80%, #4A4C4F 100%); box-shadow: 0 80px 120px -30px #000, 0 0 0 1px #000; }
+    .cine-tela { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: linear-gradient(170deg, #252A31 0%, #101215 45%, #08090A 100%); }
+    .cine-ilha { position: absolute; left: 50%; top: 11px; width: 96px; height: 28px; margin-left: -48px; border-radius: 99px; background: #000; z-index: 2; }
+    .cine-hora { text-align: center; padding-top: 62px; font-size: 76px; font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .cine-pilha { position: absolute; left: 10px; right: 10px; top: 160px; bottom: 0; overflow: hidden; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 7px; -webkit-mask-image: linear-gradient(#000 72%, transparent 98%); mask-image: linear-gradient(#000 72%, transparent 98%); }
+    .cine-nota, .cine-voa { display: flex; align-items: center; gap: 10px; flex: none; padding: 10px 12px; border-radius: 20px; background: rgba(72,76,83,.62); color: #fff; }
+    .cine-nota i, .cine-voa i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 14px; background: linear-gradient(#9AA0A8, #666C74); }
+    .cine-nota p, .cine-voa p { flex: 1; min-width: 0; line-height: 1.3; font-size: 13px; }
+    .cine-nota b, .cine-voa b { display: block; font-size: 13px; }
+    .cine-nota span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #DADCDF; }
+    .cine-nota time, .cine-voa time { align-self: flex-start; font-size: 11px; color: #B4B8BE; }
+    .cine-enxame, .cine-silencio { display: none; }
+    .cine-fim { width: min(980px, 100%); text-align: center; }
+    .cine-fim h3 { font-size: clamp(34px, 5vw, 68px); letter-spacing: -.045em; margin-bottom: 30px; }
+    .cine-quadro { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #3A3C40; background: #fff; box-shadow: 0 60px 120px -30px rgba(0,0,0,.9), 0 -20px 90px -30px rgba(255,255,255,.18); }
+    .cine-quadro img { display: block; width: 100%; height: auto; }
+    .cine-grao { position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: screen; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    section.cine.anima { height: 620vh; }
+    .anima .cine-palco { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: block; }
+    .anima .cine-textos { position: absolute; z-index: 3; left: max(24px, calc(50% - 560px)); top: 0; bottom: 0; width: min(500px, 40vw); max-width: none; display: block; text-align: left; }
+    .anima .cine-fala { position: absolute; left: 0; right: 0; top: 50%; opacity: 0; visibility: hidden; }
+    .anima .cine-camera { position: absolute; left: 70%; top: 54%; width: 0; height: 0; }
+    .anima .cine-cel { position: absolute; left: -160px; top: -330px; will-change: transform, opacity; }
+    .anima .cine-enxame { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; perspective: 900px; }
+    .anima .cine-voa { position: absolute; left: 70%; top: 54%; width: 290px; margin: -30px 0 0 -145px; opacity: 0; background: rgba(62,66,72,.92); box-shadow: 0 30px 60px -20px #000; will-change: transform, opacity; }
+    .anima .cine-silencio { display: block; position: absolute; z-index: 4; left: 0; right: 0; top: 46%; text-align: center; font-size: clamp(30px, 4vw, 54px); font-weight: 500; letter-spacing: -.03em; opacity: 0; }
+    .anima .cine-fim { position: absolute; z-index: 5; left: 50%; top: 52%; width: min(980px, 92%, 140vh); transform: translate(-50%, -50%); perspective: 1400px; visibility: hidden; }
+    .anima .cine-fim h3 { opacity: 0; }
+    .anima .cine-quadro { opacity: 0; will-change: transform, opacity; }
+    .anima .cine-quadro::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: var(--brilho, -50%); background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); }
+    @media (max-width: 899px) {
+      .anima .cine-textos { left: 22px; right: 22px; width: auto; text-align: center; }
+      .anima .cine-fala { top: 92px; }
+      .cine-abre h2 { font-size: 30px; }
+      .cine-abre p { margin-top: 12px; font-size: 15px; }
+      .cine-abre a { margin-top: 10px; }
+      p.cine-fala { font-size: 27px; }
+      .anima .cine-camera { left: 50%; top: 100%; }
+      .anima .cine-voa { left: 50%; top: 62%; width: 220px; margin-left: -110px; }
+    }
   </style>
 </head>
 <body>
@@ -761,21 +807,75 @@
     </div>
   </section>
 
-  <section class="problema" id="problema">
-    <div class="w duas">
-      <div data-r>
-        <p class="rotulo">O problema</p>
-        <h2>O WhatsApp do consultório virou balcão de receitas.</h2>
-        <p class="lead" style="margin-top:18px">E quem paga a conta é o seu tempo, a sua secretária e o seu descanso.</p>
-        <p class="leia-mais"><a href="/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/">O que o CFM diz sobre o WhatsApp no consultório</a></p>
+  <section class="cine" id="problema" aria-labelledby="cine-titulo">
+    <div class="cine-palco">
+      <div class="cine-textos">
+        <div class="cine-fala cine-abre">
+          <h2 id="cine-titulo">O WhatsApp do consultório virou balcão de receitas.</h2>
+          <p>E quem paga a conta é o seu tempo, a sua secretária e o seu descanso.</p>
+          <a href="/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/">O que o CFM diz sobre o WhatsApp no consultório</a>
+        </div>
+        <p class="cine-fala"><span>07:12</span>O primeiro paciente já escreveu.</p>
+        <p class="cine-fala"><span>14:40</span>A secretária ainda está procurando um pedido.</p>
+        <p class="cine-fala"><span>23:47</span>E o seu dia ainda não acabou.</p>
       </div>
-      <ul class="dores">
-        <li data-r style="--d:.05s">Pedido perdido no meio de áudios e figurinhas</li>
-        <li data-r style="--d:.12s">Foto da caixa do remédio às 23h</li>
-        <li data-r style="--d:.19s">Secretária copiando pedido de um lugar para outro</li>
-        <li data-r style="--d:.26s">Paciente perguntando "e a minha receita?"</li>
-        <li data-r style="--d:.33s">Documento mandado para o número errado</li>
+      <ul class="sr">
+        <li>Pedido perdido no meio de áudios e figurinhas</li>
+        <li>Foto da caixa do remédio às 23h</li>
+        <li>Secretária copiando pedido de um lugar para outro</li>
+        <li>Paciente perguntando "e a minha receita?"</li>
+        <li>Documento mandado para o número errado</li>
       </ul>
+      <div class="cine-camera" aria-hidden="true">
+        <div class="cine-cel">
+          <div class="cine-tela">
+            <div class="cine-ilha"></div>
+            <div class="cine-hora" id="cine-hora">23:47</div>
+            <div class="cine-pilha">
+            <div class="cine-nota" data-t="0.03"><i>P</i><p><b>Paciente</b><span>Doutor, acabou meu remédio</span></p><time>07:12</time></div>
+            <div class="cine-nota" data-t="0.14"><i>P</i><p><b>Paciente</b><span>Bom dia, consegue a receita?</span></p><time>07:20</time></div>
+            <div class="cine-nota" data-t="0.19"><i>P</i><p><b>Paciente</b><span>Áudio · 2:47</span></p><time>07:58</time></div>
+            <div class="cine-nota" data-t="0.23"><i>P</i><p><b>Paciente</b><span>Preciso do atestado pra hoje</span></p><time>08:31</time></div>
+            <div class="cine-nota" data-t="0.27"><i>P</i><p><b>Paciente</b><span>E a minha receita?</span></p><time>09:02</time></div>
+            <div class="cine-nota" data-t="0.31"><i>S</i><p><b>Secretária</b><span>Qual paciente é esse número?</span></p><time>11:18</time></div>
+            <div class="cine-nota" data-t="0.34"><i>P</i><p><b>Paciente</b><span>exame_final_v2.pdf</span></p><time>12:55</time></div>
+            <div class="cine-nota" data-t="0.37"><i>P</i><p><b>Paciente</b><span>Mandaram o documento de outra pessoa</span></p><time>14:40</time></div>
+            <div class="cine-nota" data-t="0.4"><i>S</i><p><b>Secretária</b><span>Copiei esse pedido na agenda?</span></p><time>14:52</time></div>
+            <div class="cine-nota" data-t="0.43"><i>P</i><p><b>Paciente</b><span>Chamada perdida (3)</span></p><time>16:21</time></div>
+            <div class="cine-nota" data-t="0.46"><i>P</i><p><b>Paciente</b><span>O laudo ficou pronto?</span></p><time>17:44</time></div>
+            <div class="cine-nota" data-t="0.485"><i>P</i><p><b>Paciente</b><span>É a receita azul ou a branca?</span></p><time>18:09</time></div>
+            <div class="cine-nota" data-t="0.505"><i>P</i><p><b>Paciente</b><span>Oi??</span></p><time>19:30</time></div>
+            <div class="cine-nota" data-t="0.522"><i>P</i><p><b>Paciente</b><span>Já pedi 3 vezes</span></p><time>20:12</time></div>
+            <div class="cine-nota" data-t="0.537"><i>P</i><p><b>Paciente</b><span>Vou viajar amanhã cedo</span></p><time>21:33</time></div>
+            <div class="cine-nota" data-t="0.55"><i>P</i><p><b>Paciente</b><span>Áudio · 4:12</span></p><time>22:05</time></div>
+            <div class="cine-nota" data-t="0.562"><i>P</i><p><b>Paciente</b><span>Doutor, é urgente</span></p><time>22:48</time></div>
+            <div class="cine-nota" data-t="0.574"><i>P</i><p><b>Paciente</b><span>Foto da caixa do remédio</span></p><time>23:04</time></div>
+            <div class="cine-nota" data-t="0.586"><i>P</i><p><b>Paciente</b><span>Pode mandar de novo?</span></p><time>23:19</time></div>
+            <div class="cine-nota" data-t="0.597"><i>P</i><p><b>Paciente</b><span>?????</span></p><time>23:31</time></div>
+            <div class="cine-nota" data-t="0.608"><i>P</i><p><b>Paciente</b><span>Chamada perdida (7)</span></p><time>23:40</time></div>
+            <div class="cine-nota" data-t="0.62"><i>P</i><p><b>Paciente</b><span>E aí, doutor?</span></p><time>23:47</time></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cine-enxame" aria-hidden="true">
+        <div class="cine-voa" data-x="-0.46" data-y="-0.3" data-t="0.440"><i>P</i><p><b>Paciente</b><span>O laudo ficou pronto?</span></p><time>17:44</time></div>
+        <div class="cine-voa" data-x="0.34" data-y="-0.36" data-t="0.461"><i>P</i><p><b>Paciente</b><span>Mandaram o documento de outra pessoa</span></p><time>14:40</time></div>
+        <div class="cine-voa" data-x="-0.3" data-y="0.3" data-t="0.482"><i>P</i><p><b>Paciente</b><span>Vou viajar amanhã cedo</span></p><time>21:33</time></div>
+        <div class="cine-voa" data-x="0.44" data-y="0.18" data-t="0.503"><i>P</i><p><b>Paciente</b><span>Foto da caixa do remédio</span></p><time>23:04</time></div>
+        <div class="cine-voa" data-x="-0.52" data-y="0.04" data-t="0.524"><i>P</i><p><b>Paciente</b><span>Áudio · 2:47</span></p><time>07:58</time></div>
+        <div class="cine-voa" data-x="0.22" data-y="0.38" data-t="0.545"><i>P</i><p><b>Paciente</b><span>exame_final_v2.pdf</span></p><time>12:55</time></div>
+        <div class="cine-voa" data-x="-0.18" data-y="-0.42" data-t="0.566"><i>P</i><p><b>Paciente</b><span>?????</span></p><time>23:31</time></div>
+        <div class="cine-voa" data-x="0.5" data-y="-0.1" data-t="0.587"><i>P</i><p><b>Paciente</b><span>Preciso do atestado pra hoje</span></p><time>08:31</time></div>
+        <div class="cine-voa" data-x="-0.42" data-y="0.4" data-t="0.608"><i>P</i><p><b>Paciente</b><span>Oi??</span></p><time>19:30</time></div>
+        <div class="cine-voa" data-x="0.12" data-y="-0.3" data-t="0.629"><i>P</i><p><b>Paciente</b><span>Chamada perdida (7)</span></p><time>23:40</time></div>
+      </div>
+      <div class="cine-grao" aria-hidden="true"></div>
+      <p class="cine-silencio" aria-hidden="true">Silêncio.</p>
+      <div class="cine-fim">
+        <h3>Um quadro. Só seu.</h3>
+        <div class="cine-quadro"><img src="/img/quadro.webp" width="1440" height="740" alt="Quadro de pedidos do Docpede, com os pedidos organizados por etapa" loading="lazy"></div>
+      </div>
     </div>
   </section>
 
@@ -1283,6 +1383,94 @@
     window.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", pedir);
     pintar();
+  })();
+
+  // O problema em cena: a rolagem é a linha do tempo do filme
+  (function () {
+    var sec = document.getElementById("problema");
+    if (!sec || calmo) return;
+    sec.classList.add("anima");
+    var q = function (c) { return sec.querySelector(c); };
+    var todos = function (c) { return Array.prototype.slice.call(sec.querySelectorAll(c)); };
+    var falas = todos(".cine-fala"), notas = todos(".cine-nota"), voam = todos(".cine-voa");
+    var cel = q(".cine-cel"), hora = q("#cine-hora"), pilha = q(".cine-pilha"), silencio = q(".cine-silencio"), fim = q(".cine-fim"), titulo = q(".cine-fim h3"), quadro = q(".cine-quadro");
+    var p = 0, rodando = false, W = 0, H = 0;
+    function lim(v) { return Math.min(1, Math.max(0, v)); }
+    function faixa(a, b) { return lim((p - a) / (b - a)); }
+    function suave(v) { return v * v * (3 - 2 * v); }
+    function chave(pontos) {
+      for (var i = 1; i < pontos.length; i++) if (p <= pontos[i][0]) {
+        var a = pontos[i - 1], b = pontos[i];
+        return a[1] + (b[1] - a[1]) * suave(lim((p - a[0]) / (b[0] - a[0])));
+      }
+      return pontos[pontos.length - 1][1];
+    }
+    function medir() { W = window.innerWidth; H = window.innerHeight; }
+    function alvo() { var r = sec.getBoundingClientRect(); return lim(-r.top / Math.max(1, r.height - window.innerHeight)); }
+    var janelas = [[-1, .11], [.14, .28], [.34, .45], [.53, .64]];
+    function desenhar() {
+      var celular = W < 900;
+      falas.forEach(function (f, i) {
+        var j = janelas[i], e = suave(faixa(j[0], j[0] + .04)), s = suave(faixa(j[1], j[1] + .035)), o = e * (1 - s);
+        f.style.opacity = o.toFixed(2);
+        f.style.visibility = o > .01 ? "visible" : "hidden";
+        f.style.filter = o < .99 ? "blur(" + ((1 - o) * 12).toFixed(1) + "px)" : "none";
+        f.style.transform = "translateY(" + (celular ? (1 - e) * 24 - s * 24 : 0).toFixed(1) + "px)" + (celular ? "" : " translateY(calc(-50% + " + ((1 - e) * 46 - s * 46).toFixed(1) + "px))");
+      });
+
+      // relógio: o dia inteiro passa enquanto a pessoa rola
+      var min = Math.round(chave([[0, 432], [.24, 480], [.36, 880], [.45, 895], [.56, 1427], [1, 1427]]));
+      var hh = Math.floor(min / 60), mm = min % 60;
+      hora.textContent = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+
+      notas.forEach(function (n) {
+        var t = +n.dataset.t, k = suave(faixa(t, t + .022)), on = p >= t;
+        n.style.display = on ? "flex" : "none";
+        n.style.opacity = k.toFixed(2);
+        n.style.marginTop = (-(1 - k) * 58).toFixed(1) + "px";
+        n.style.transform = "scale(" + (.9 + .1 * k).toFixed(3) + ")";
+      });
+
+      // câmera: começa em close, afasta, gira devagar e volta a fechar no auge
+      var base = celular ? Math.min(.8, H / 960) : Math.min(1, H / 800);
+      var zoom = chave([[0, 1.34], [.16, 1], [.48, 1.02], [.68, 1.3]]) * base;
+      var ry = chave([[0, -26], [.2, -12], [.45, 10], [.68, -3]]), rx = chave([[0, 12], [.2, 4], [.5, 2], [.68, 0]]);
+      var tremor = faixa(.54, .66) * (1 - faixa(.675, .69)), dx = Math.sin(p * 1500) * 5 * tremor, dy = Math.cos(p * 1900) * 3 * tremor;
+      var sobe = celular ? chave([[0, -150 * base], [.12, -250 * base], [1, -250 * base]]) : 0;
+      var corte = faixa(.672, .69);
+      cel.style.transform = "translate3d(" + dx.toFixed(1) + "px," + (sobe + dy).toFixed(1) + "px,0) scale(" + zoom.toFixed(3) + ") rotateY(" + ry.toFixed(1) + "deg) rotateX(" + rx.toFixed(1) + "deg)";
+      cel.style.opacity = (1 - corte).toFixed(2);
+
+      // as mensagens saltam da tela e passam pela câmera, com foco de lente
+      voam.forEach(function (v, i) {
+        var t = +v.dataset.t, k = faixa(t, t + .15), e = 1 - Math.pow(1 - k, 2);
+        var x = +v.dataset.x * W * (celular ? .9 : .62) * e, y = +v.dataset.y * H * e, z = -200 + 640 * k;
+        v.style.transform = "translate3d(" + x.toFixed(0) + "px," + y.toFixed(0) + "px," + z.toFixed(0) + "px) rotateZ(" + ((i % 2 ? 1 : -1) * 7 * e).toFixed(1) + "deg)";
+        v.style.opacity = (lim(k * 5) * (1 - lim((k - .8) * 5)) * (1 - corte)).toFixed(2);
+        var foco = Math.abs(k - .45) * 9;
+        v.style.filter = foco > .6 ? "blur(" + Math.min(5, foco).toFixed(1) + "px)" : "none";
+      });
+
+      silencio.style.opacity = (suave(faixa(.705, .735)) * (1 - suave(faixa(.775, .8)))).toFixed(2);
+
+      var entra = suave(faixa(.8, .92));
+      fim.style.visibility = p > .79 ? "visible" : "hidden";
+      titulo.style.opacity = suave(faixa(.86, .93)).toFixed(2);
+      titulo.style.transform = "translateY(" + ((1 - suave(faixa(.86, .93))) * 30).toFixed(1) + "px)";
+      quadro.style.opacity = entra.toFixed(2);
+      quadro.style.transform = "translateY(" + ((1 - entra) * 90).toFixed(1) + "px) rotateX(" + ((1 - entra) * 34).toFixed(1) + "deg) scale(" + (.82 + .18 * entra).toFixed(3) + ")";
+      quadro.style.setProperty("--brilho", (-50 + 200 * faixa(.89, .98)).toFixed(0) + "%");
+    }
+    function passo() {
+      var a = alvo(), d = a - p;
+      p = Math.abs(d) < .0004 ? a : p + d * .11;
+      desenhar();
+      if (p !== a) window.requestAnimationFrame(passo); else rodando = false;
+    }
+    function acordar() { if (!rodando) { rodando = true; window.requestAnimationFrame(passo); } }
+    window.addEventListener("scroll", acordar, { passive: true });
+    window.addEventListener("resize", function () { medir(); acordar(); });
+    medir(); p = alvo(); desenhar();
   })();
 
   // Inclinação 3D dos celulares seguindo o mouse (como no hero de referência)
