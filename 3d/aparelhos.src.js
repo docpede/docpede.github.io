@@ -8,7 +8,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 const G = Math.PI / 180;
 const lim = (v) => Math.min(1, Math.max(0, v));
 const suave = (v) => v * v * (3 - 2 * v);
-const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calmo = false;
 
 let renderer, cena, camera;
 const MAX = 2800; // maior lado desenhado
