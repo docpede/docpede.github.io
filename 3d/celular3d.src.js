@@ -10,19 +10,33 @@ const DISTANCIA = 1600;      // a mesma "perspective" do CSS, para a tela HTML c
 export async function montar(palco, url, aoPerder) {
   const canvas = document.createElement('canvas');
   canvas.className = 'cine-3d'; canvas.setAttribute('aria-hidden', 'true');
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 0.96;
   const cena = new THREE.Scene();
   cena.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  cena.environmentIntensity = 0.65;
-  const luz = (cor, forca, x, y, z) => { const l = new THREE.DirectionalLight(cor, forca); l.position.set(x, y, z); cena.add(l); };
-  luz(0xffffff, 2.2, -3, 4, 5);       // principal
-  luz(0xbfd4ff, 3.0, 5, 1, -2);       // contorno frio
-  luz(0xffe2c4, 1.4, -5, -2, -3);     // contorno quente
+  cena.environmentIntensity = 0.72;
+  const luz = (cor, forca, x, y, z) => { const l = new THREE.DirectionalLight(cor, forca); l.position.set(x, y, z); cena.add(l); return l; };
+  luz(0xffffff, 2.2, -3, 4, 5);        // principal neutra
+  luz(0xd6e2f5, 2.6, 5, 1.5, -2.5);    // recorte frio de estúdio no titânio
+  luz(0xf2ece4, 1.1, -5, -2, -3);      // preenchimento sutil
 
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const gltf = await loader.loadAsync(url);
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh || !o.material) return;
+    const n = o.material.name;
+    if (n === 'Camera lens') {
+      o.material = new THREE.MeshPhysicalMaterial({
+        name: n, color: 0x05070c, roughness: 0.05, metalness: 0.1,
+        clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.4,
+      });
+    } else if (n === 'Camera frame') {
+      o.material = new THREE.MeshStandardMaterial({
+        name: n, color: 0x15171c, roughness: 0.28, metalness: 0.85, envMapIntensity: 0.88,
+      });
+    }
+  });
   gltf.scene.scale.setScalar(PX_POR_METRO); gltf.scene.rotation.y = Math.PI; // o arquivo vem de costas
   const grupo = new THREE.Group(); grupo.matrixAutoUpdate = false; grupo.add(gltf.scene); cena.add(grupo);
 

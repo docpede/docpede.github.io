@@ -10,25 +10,27 @@ const lim = (v) => Math.min(1, Math.max(0, v));
 const suave = (v) => v * v * (3 - 2 * v);
 const calmo = false;
 
-let renderer, cena, camera;
-const MAX = 2800; // maior lado desenhado
+let renderer, cena, camera, luzAcento;
+const MAX = 2400; // maior lado desenhado (nítido e fluido)
 let TW = 16, TH = 16; // tamanho atual do desenho (só cresce)
 const EIXO_X = new THREE.Vector3(1, 0, 0);
 const DOBRADICA = new THREE.Vector3(0, 0.00016, -0.10546);
+const CORES_MARCA = [0x9b5de5, 0x2ec4b6, 0xe07a5f];
 
 function preparar() {
-  renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1);
   renderer.setSize(TW, TH, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 1.0;
   cena = new THREE.Scene();
   cena.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  cena.environmentIntensity = 0.7;
-  const luz = (cor, forca, x, y, z) => { const l = new THREE.DirectionalLight(cor, forca); l.position.set(x, y, z); cena.add(l); };
-  luz(0xffffff, 1.9, -3, 4, 5);
-  luz(0xbfd4ff, 2.6, 5, 2, -2);
-  luz(0xffe2c4, 1.1, -5, -1, -3);
+  cena.environmentIntensity = 0.78;
+  const luz = (cor, forca, x, y, z) => { const l = new THREE.DirectionalLight(cor, forca); l.position.set(x, y, z); cena.add(l); return l; };
+  luz(0xffffff, 2.0, -3, 4.5, 5);    // principal (key)
+  luz(0xc4dcff, 2.5, 5, 2.2, -2.5);  // contorno frio (rim)
+  luz(0xffe4c8, 1.0, -5, -1, -3);    // preenchimento quente
+  luzAcento = luz(0x3ee39a, 0.6, -3.5, 2.8, -3.5); // contorno adaptativo por seção
   camera = new THREE.PerspectiveCamera(20, 1, 0.05, 20);
 }
 
@@ -44,7 +46,7 @@ function telaNova(w, h) {
 
 function barraDoMac(c, W) {
   c.fillStyle = '#000'; c.fillRect(0, 0, W, 38);
-  c.fillStyle = 'rgba(255,255,255,.75)'; c.font = '600 17px Manrope, system-ui, sans-serif'; c.textBaseline = 'middle';
+  c.fillStyle = 'rgba(255,255,255,.78)'; c.font = '600 17px Manrope, system-ui, sans-serif'; c.textBaseline = 'middle';
   c.textAlign = 'left'; c.fillText('docpede', 30, 20);
   c.textAlign = 'right'; c.fillText(new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), W - 30, 20);
 }
@@ -65,14 +67,20 @@ function telaQuadro(img, perto) {
 function telaVideo(video) {
   const tela = telaNova(1512, 996), c = tela.c;
   const capa = new Image(); capa.src = video.poster;
-  tela.pintar = () => {
-    const fonte = video.readyState >= 2 ? video : (capa.complete && capa.naturalWidth ? capa : null);
+  let ultimoTempo = -1;
+  tela.pintar = (forcar) => {
+    const pronto = video.readyState >= 2;
+    if (!forcar && pronto && video.currentTime === ultimoTempo) return false;
+    if (pronto) ultimoTempo = video.currentTime;
+    const fonte = pronto ? video : (capa.complete && capa.naturalWidth ? capa : null);
     c.fillStyle = '#FAFCFB'; c.fillRect(0, 0, 1512, 996);
     if (fonte) c.drawImage(fonte, 0, 38, 1512, 945);
     barraDoMac(c, 1512);
     tela.t.needsUpdate = true;
+    return true;
   };
-  capa.onload = tela.pintar; tela.pintar();
+  capa.onload = () => tela.pintar(true);
+  tela.pintar(true);
   return tela;
 }
 
@@ -105,24 +113,54 @@ function modelo(url) { return cache[url] || (cache[url] = loader.loadAsync(url).
 
 function materiais(raiz, tela) {
   const teclas = [];
+  let oledMat = null;
   raiz.traverse((o) => {
     if (!o.isMesh || o.userData.fundo) return;
     const n = o.material.name;
-    if (n === 'OLED') o.material = new THREE.MeshBasicMaterial({ name: n, map: tela.t, toneMapped: false, side: THREE.DoubleSide });
-    else if (n === 'Glass' || n === 'Display glass' || n === 'Display glass nanotexture') {
-      o.material = o.material.clone(); o.material.opacity = 0.05;
-    } else if (n === 'Apple logo') { o.material = o.material.clone(); o.material.emissiveIntensity = 0.12; }
-    else if (n === 'Backlight') o.visible = false;
-    // as teclas do arquivo só têm as letras; o corpo preto de cada uma é desenhado aqui
-    else if (n === 'Keycap') teclas.push(o);
-    else if (n === 'Black anodized aluminum') o.material = new THREE.MeshStandardMaterial({ name: n, color: 0x0b0b0d, roughness: 0.7, metalness: 0.2, envMapIntensity: 0.35, side: THREE.DoubleSide });
-    else if (n === 'Camera lens' || n === 'Camera frame') o.material = new THREE.MeshBasicMaterial({ name: n, color: 0x050507 });
+    if (n === 'OLED') {
+      oledMat = new THREE.MeshBasicMaterial({ name: n, map: tela.t, toneMapped: false, side: THREE.DoubleSide });
+      o.material = oledMat;
+    } else if (n === 'Glass' || n === 'Display glass' || n === 'Display glass nanotexture') {
+      // vidro físico com reflexo especular suave (sheen de estúdio sem perder nitidez do texto)
+      o.material = new THREE.MeshPhysicalMaterial({
+        name: n, color: 0xffffff, transparent: true, opacity: 0.085,
+        roughness: 0.06, metalness: 0, reflectivity: 0.9,
+        clearcoat: 1.0, clearcoatRoughness: 0.05, envMapIntensity: 1.35, depthWrite: false,
+      });
+    } else if (n === 'Apple logo') {
+      o.material = o.material.clone();
+      o.material.emissiveIntensity = 0.14;
+      if ('roughness' in o.material) o.material.roughness = 0.12;
+      if ('metalness' in o.material) o.material.metalness = 0.92;
+    } else if (n === 'Backlight') {
+      o.visible = false;
+    } else if (n === 'Keycap') {
+      // as teclas do arquivo só têm as letras; o corpo preto de cada uma é desenhado aqui
+      teclas.push(o);
+    } else if (n === 'Black anodized aluminum') {
+      o.material = new THREE.MeshStandardMaterial({
+        name: n, color: 0x101214, roughness: 0.44, metalness: 0.62, envMapIntensity: 0.72, side: THREE.DoubleSide,
+      });
+    } else if (n === 'Camera lens') {
+      o.material = new THREE.MeshPhysicalMaterial({
+        name: n, color: 0x050810, roughness: 0.05, metalness: 0.1,
+        clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.5,
+      });
+    } else if (n === 'Camera frame') {
+      o.material = new THREE.MeshStandardMaterial({
+        name: n, color: 0x15171c, roughness: 0.28, metalness: 0.85, envMapIntensity: 0.9,
+      });
+    }
   });
   teclas.forEach((o) => {
     const corpo = o.clone(); corpo.userData.fundo = true;
-    corpo.material = new THREE.MeshStandardMaterial({ color: 0x08080a, roughness: 0.55, metalness: 0, envMapIntensity: 0.3, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    corpo.material = new THREE.MeshStandardMaterial({
+      color: 0x090a0c, roughness: 0.52, metalness: 0.05, envMapIntensity: 0.35,
+      side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+    });
     o.parent.add(corpo); o.renderOrder = 2;
   });
+  return oledMat;
 }
 
 /* ---------- uma vista = um aparelho num canvas 2D ---------- */
@@ -132,10 +170,13 @@ let rodando = false, rato = { x: 0, y: 0 };
 class Vista {
   constructor(el, tipo, raiz, tela, op) {
     this.el = el; this.tipo = tipo; this.tela = tela; this.op = op || {};
+    this.escuro = !!el.closest('.noite, .escuro, .cine, .seguranca');
+    this.corAcento = this.op.corAcento || (this.escuro ? 0x3ee39a : 0xffffff);
     this.canvas = document.createElement('canvas'); this.canvas.className = 'ap-3d'; this.canvas.setAttribute('aria-hidden', 'true');
     this.ctx = this.canvas.getContext('2d');
     el.appendChild(this.canvas);
-    const obj = raiz.clone(true); materiais(obj, tela);
+    const obj = raiz.clone(true);
+    this.oledMat = materiais(obj, tela);
     this.giro = new THREE.Group(); this.giro.add(obj);
     if (tipo === 'mac') {
       this.tampa = obj.getObjectByName('Lid');
@@ -148,9 +189,83 @@ class Vista {
       obj.rotation.y = Math.PI; // o arquivo do celular vem de costas
       this.larg = 0.074; this.alt = 0.151;
     }
+    // cache de meshes e bounding boxes para evitar traverse por frame
+    this.meshes = [];
+    this.giro.traverse((o) => {
+      if (!o.isMesh || !o.visible) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      this.meshes.push(o);
+    });
     this.atual = null; this.visivel = false; this.sujo = true;
     this.inicio = 0; // para as entradas por tempo (abas)
     this.fixo = null; // quando outra animação comanda (cena do problema)
+    // interação de arrastar com física de mola
+    this.arrastando = false; this.arrastou = false;
+    this.dragX = 0; this.dragY = 0; this.velX = 0; this.velY = 0;
+    // giro extra para troca de cor no iPhone único
+    this.spinAlvo = 0; this.spinAtual = 0; this.trocaPendente = null;
+    if (!this.op.semArrastar) this.ligarArrastar();
+  }
+
+  ligarArrastar() {
+    const cv = this.canvas;
+    const maxX = this.tipo === 'mac' ? 36 : 65;
+    const maxY = this.tipo === 'mac' ? 16 : 22;
+    let ativo = false, bloqueadoScroll = false, x0 = 0, y0 = 0, dx0 = 0, dy0 = 0, pid = null;
+
+    cv.addEventListener('pointerdown', (e) => {
+      if (e.button && e.button !== 0) return;
+      ativo = true; bloqueadoScroll = false; this.arrastou = false;
+      x0 = e.clientX; y0 = e.clientY; dx0 = this.dragX; dy0 = this.dragY; pid = e.pointerId;
+      if (e.pointerType === 'mouse') {
+        this.arrastando = true;
+        cv.classList.add('arrastando');
+        try { cv.setPointerCapture(pid); } catch (_) {}
+      }
+    });
+
+    const mover = (e) => {
+      if (!ativo || e.pointerId !== pid || bloqueadoScroll) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (!this.arrastando) {
+        if (Math.hypot(dx, dy) < 6) return;
+        // no toque, se o gesto for vertical deixa a página rolar normalmente
+        if (e.pointerType !== 'mouse' && Math.abs(dy) > Math.abs(dx) * 1.1) {
+          bloqueadoScroll = true; ativo = false; return;
+        }
+        this.arrastando = true;
+        cv.classList.add('arrastando');
+        try { cv.setPointerCapture(pid); } catch (_) {}
+      }
+      if (Math.hypot(dx, dy) > 5) this.arrastou = true;
+      const sens = this.tipo === 'mac' ? 0.2 : 0.34;
+      this.dragX = Math.max(-maxX, Math.min(maxX, dx0 + dx * sens));
+      this.dragY = Math.max(-maxY, Math.min(maxY, dy0 + dy * sens * 0.65));
+      this.velX = 0; this.velY = 0;
+      acordar();
+    };
+
+    const soltar = (e) => {
+      if (!ativo || (pid !== null && e.pointerId !== pid)) return;
+      ativo = false; pid = null;
+      if (this.arrastando) {
+        this.arrastando = false;
+        cv.classList.remove('arrastando');
+        acordar();
+      }
+    };
+
+    cv.addEventListener('pointermove', mover);
+    cv.addEventListener('pointerup', soltar);
+    cv.addEventListener('pointercancel', soltar);
+  }
+
+  trocarTelaComGiro(novaTela, corAcento, sentido) {
+    const dir = sentido || 1;
+    const inicio = this.spinAtual;
+    this.spinAlvo += dir * 360;
+    this.trocaPendente = { tela: novaTela, cor: corAcento, meio: inicio + dir * 170, dir, feito: false };
+    acordar();
   }
 
   // 0 = entrando, 1 = no lugar
@@ -170,10 +285,24 @@ class Vista {
     const k = suave(e);
     if (this.tipo === 'mac') {
       const abre = suave(lim((e - 0.08) / 0.82));
-      return { e, tampa: -1.5 - 106.5 * abre, ry: (1 - k) * -24 + mx * 2.5, rx: 7 + (1 - k) * 15 - my * 1.5, z: 0.9 + 0.1 * k };
+      const zAlvo = this.op.zoom ? 0.86 + 0.17 * k : 0.9 + 0.1 * k;
+      const rxBase = this.op.zoom ? 4.8 : 7;
+      return {
+        e,
+        tampa: -1.5 - 106.5 * abre,
+        ry: (1 - k) * -24 + mx * 2.8 + this.dragX,
+        rx: rxBase + (1 - k) * 15 - my * 1.6 + this.dragY,
+        z: zAlvo,
+      };
     }
     const lado = this.op.lado || -1;
-    return { e, tampa: 0, ry: lado * (1 - k) * (this.op.giro || 150) + mx * 6 + lado * -5, rx: (1 - k) * 14 - my * 4 + 2, z: 0.84 + 0.16 * k };
+    return {
+      e,
+      tampa: 0,
+      ry: lado * (1 - k) * (this.op.giro || 150) + mx * 6.5 + lado * -5 + this.dragX + this.spinAtual,
+      rx: (1 - k) * 14 - my * 4 + 2 + this.dragY,
+      z: 0.84 + 0.16 * k,
+    };
   }
 
   posicionar(t) {
@@ -194,15 +323,13 @@ class Vista {
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     const p = this.ponto || (this.ponto = new THREE.Vector3());
     this.giro.updateMatrixWorld(true);
-    this.giro.traverse((o) => {
-      if (!o.isMesh || !o.visible) return;
-      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
-      const b = o.geometry.boundingBox;
+    for (let m = 0; m < this.meshes.length; m++) {
+      const o = this.meshes[m], b = o.geometry.boundingBox;
       for (let i = 0; i < 8; i++) {
         p.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(o.matrixWorld).project(camera);
         x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
       }
-    });
+    }
     const s = Math.min(1.94 / (x1 - x0), 1.94 / (y1 - y0)) * z; // z <= 1: aproximação da entrada
     const lw = w / s, lh = h / s;
     camera.setViewOffset(w, h, (((x0 + x1) / 2 + 1) / 2) * w - lw / 2, ((1 - (y0 + y1) / 2) / 2) * h - lh / 2, lw, lh);
@@ -213,20 +340,62 @@ class Vista {
     const l = this.canvas.offsetWidth, a = this.canvas.offsetHeight;
     if (!l || !a) return [0, 0];
     // desenha com o dobro de pontos (ou mais) e o navegador reduz: texto nítido
-    const d = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+    const d = Math.min(2.4, Math.max(2, window.devicePixelRatio || 1));
     const k = Math.min(d, MAX / l, MAX / a);
     return [Math.round(l * k), Math.round(a * k)];
   }
 
   // devolve true enquanto ainda há movimento
   passo() {
-    const a = this.alvo(), t = this.atual || (this.atual = Object.assign({}, a));
     let mexe = false;
+
+    // física de mola para retornar suavemente após soltar o arraste
+    if (!this.arrastando && (Math.abs(this.dragX) > 0.03 || Math.abs(this.dragY) > 0.03 || Math.abs(this.velX) > 0.03 || Math.abs(this.velY) > 0.03)) {
+      const k = 0.085, damp = 0.78;
+      this.velX = (this.velX - this.dragX * k) * damp;
+      this.velY = (this.velY - this.dragY * k) * damp;
+      this.dragX += this.velX;
+      this.dragY += this.velY;
+      mexe = true;
+    } else if (!this.arrastando) {
+      this.dragX = 0; this.dragY = 0; this.velX = 0; this.velY = 0;
+    }
+
+    // giro de 360° da troca de marca
+    if (Math.abs(this.spinAlvo - this.spinAtual) > 0.08) {
+      this.spinAtual += (this.spinAlvo - this.spinAtual) * 0.13;
+      mexe = true;
+      if (this.trocaPendente && !this.trocaPendente.feito) {
+        const passou = this.trocaPendente.dir > 0 ? this.spinAtual >= this.trocaPendente.meio : this.spinAtual <= this.trocaPendente.meio;
+        if (passou) {
+          this.trocaPendente.feito = true;
+          this.tela = this.trocaPendente.tela;
+          this.corAcento = this.trocaPendente.cor;
+          if (this.oledMat) { this.oledMat.map = this.tela.t; this.oledMat.needsUpdate = true; }
+          this.sujo = true;
+        }
+      }
+    } else if (this.spinAtual !== this.spinAlvo) {
+      this.spinAtual = this.spinAlvo;
+      if (this.trocaPendente && !this.trocaPendente.feito) {
+        this.trocaPendente.feito = true;
+        this.tela = this.trocaPendente.tela;
+        this.corAcento = this.trocaPendente.cor;
+        if (this.oledMat) { this.oledMat.map = this.tela.t; this.oledMat.needsUpdate = true; }
+        this.sujo = true;
+      }
+    }
+
+    const a = this.alvo(), t = this.atual || (this.atual = Object.assign({}, a));
+    const fator = this.arrastando ? 0.32 : 0.14;
     for (const c of ['tampa', 'ry', 'rx', 'z']) {
       const d = a[c] - t[c];
-      if (Math.abs(d) > 0.02 * (c === 'z' ? 0.05 : 1)) { t[c] += d * 0.14; mexe = true; } else t[c] = a[c];
+      if (Math.abs(d) > 0.02 * (c === 'z' ? 0.05 : 1)) { t[c] += d * fator; mexe = true; } else t[c] = a[c];
     }
-    if (this.tela.pintar && this.video && !this.video.paused) { this.tela.pintar(); mexe = true; this.sujo = true; }
+    if (this.tela.pintar && this.video && !this.video.paused) {
+      if (this.tela.pintar(false)) this.sujo = true;
+      mexe = true;
+    }
     const emTempo = this.op.porTempo && this.inicio && a.e < 1;
     const [w, h] = this.medir();
     if (!w || !h) return false;
@@ -238,6 +407,10 @@ class Vista {
     const t = this.atual;
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
     if (w > TW || h > TH) { TW = Math.max(TW, w); TH = Math.max(TH, h); renderer.setSize(TW, TH, false); }
+    // iluminação adaptativa por seção (escuro = rim light verde/cor da marca; claro = neutro)
+    luzAcento.color.setHex(this.corAcento);
+    luzAcento.intensity = this.escuro ? 2.4 : 0.55;
+    cena.environmentIntensity = this.escuro ? 0.85 : 0.72;
     this.posicionar(t);
     this.enquadrar(w, h, t.z);
     cena.add(this.giro);
@@ -250,9 +423,14 @@ class Vista {
     this.ctx.drawImage(renderer.domElement, 0, 0, w, h, 0, 0, w, h);
     this.sujo = false;
     if (!this.pronta) {
-      this.pronta = true; this.el.classList.add('em3d');
-      // a classe muda o tamanho da caixa: redesenha depois do novo layout
-      requestAnimationFrame(() => requestAnimationFrame(() => { this.sujo = true; acordar(); }));
+      this.pronta = true;
+      this.el.classList.add('em3d');
+      // a classe muda o tamanho da caixa: redesenha depois do novo layout e revela com fade
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        this.sujo = true;
+        this.canvas.classList.add('pronto');
+        acordar();
+      }));
     }
   }
 }
@@ -279,24 +457,55 @@ export async function montarAparelhos(base) {
 
   // abas do produto: cada aparelho entra quando a sua aba é aberta
   const porAba = (v, el) => {
-    const dono = el.parentElement.classList.contains('vis-marca') ? el : el.closest('.vis-cena');
+    const dono = el.closest('.vis-cena');
     let estava = false;
     const ver = () => {
-      const agora = dono.classList.contains('ativa') && (dono === el ? el.closest('.vis-cena').classList.contains('ativa') : true);
+      const agora = dono.classList.contains('ativa');
       if (agora && !estava) { v.inicio = performance.now(); v.atual = null; acordar(); }
       estava = agora;
     };
     const mo = new MutationObserver(ver);
     mo.observe(dono, { attributes: true, attributeFilter: ['class'] });
-    if (dono === el) mo.observe(el.closest('.vis-cena'), { attributes: true, attributeFilter: ['class'] });
     // a primeira aba só anima quando entra na tela
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); ver(); v.sujo = true; acordar(); } }, { threshold: 0.2 }).observe(el.closest('.vis-palco'));
   };
 
   // celulares
-  const fones = Array.from(document.querySelectorAll('.fone'));
   const iphone = await modelo(base + 'iphone.glb');
-  for (const [i, el] of fones.entries()) {
+
+  // caso especial: aba "Sua marca" usa 1 único iPhone 3D que gira 360° e troca a tela/cor em tempo real
+  const visMarca = document.querySelector('.vis-marca');
+  if (visMarca) {
+    const fonesMarca = Array.from(visMarca.querySelectorAll(':scope > .fone'));
+    const imgsMarca = fonesMarca.map((f) => f.querySelector('img'));
+    Promise.all(imgsMarca.map(carregada)).then((imgs) => {
+      const telas = imgs.map((img) => telaCelular(img));
+      const host = fonesMarca[0];
+      visMarca.classList.add('marca-3d');
+      const v = nova(new Vista(host, 'fone', iphone, telas[0], {
+        porTempo: true,
+        lado: -1,
+        giro: 180,
+        corAcento: CORES_MARCA[0],
+      }));
+      porAba(v, host);
+      let idxAtual = 0;
+      const observarCor = () => {
+        const novoIdx = fonesMarca.findIndex((f) => f.classList.contains('ativa'));
+        if (novoIdx >= 0 && novoIdx !== idxAtual) {
+          const sentido = novoIdx > idxAtual ? 1 : -1;
+          idxAtual = novoIdx;
+          v.trocarTelaComGiro(telas[novoIdx], CORES_MARCA[novoIdx] || 0x3ee39a, sentido);
+        }
+      };
+      const moCor = new MutationObserver(observarCor);
+      fonesMarca.forEach((f) => moCor.observe(f, { attributes: true, attributeFilter: ['class'] }));
+    }).catch(() => {});
+  }
+
+  // demais celulares da página
+  const fones = Array.from(document.querySelectorAll('.fone')).filter((el) => !el.closest('.vis-marca'));
+  for (const el of fones) {
     const img = el.querySelector('img');
     carregada(img).then(() => {
       const aba = !!el.closest('.vis-cena');
@@ -304,7 +513,7 @@ export async function montarAparelhos(base) {
       const v = nova(new Vista(el, 'fone', iphone, telaCelular(img), {
         porTempo: aba,
         lado: el.closest('.dupla') && irmaos.indexOf(el) === 1 ? 1 : -1,
-        giro: el.parentElement.classList.contains('vis-marca') ? 360 : 150,
+        giro: 150,
       }));
       if (aba) porAba(v, el);
     }).catch(() => {});
@@ -314,7 +523,8 @@ export async function montarAparelhos(base) {
   const macbook = await modelo(base + 'macbook.glb');
   document.querySelectorAll('.visor .tela').forEach((el) => {
     carregada(el.querySelector('img')).then((img) => {
-      const v = nova(new Vista(el, 'mac', macbook, telaQuadro(img, el.classList.contains('zoom')), { porTempo: true }));
+      const zoom = el.classList.contains('zoom');
+      const v = nova(new Vista(el, 'mac', macbook, telaQuadro(img, zoom), { porTempo: true, zoom }));
       porAba(v, el);
     }).catch(() => {});
   });
@@ -324,8 +534,9 @@ export async function montarAparelhos(base) {
     const el = video.closest('.tela-video');
     const v = nova(new Vista(el, 'mac', macbook, telaVideo(video), {}));
     v.video = video;
-    v.canvas.addEventListener('click', () => video.click());
-    ['play', 'pause', 'seeked', 'loadeddata'].forEach((n) => video.addEventListener(n, () => { v.tela.pintar(); v.sujo = true; acordar(); }));
+    // clique rápido pausa/reproduz; arrastar gira o MacBook sem pausar
+    v.canvas.addEventListener('click', () => { if (!v.arrastou) video.click(); });
+    ['play', 'pause', 'seeked', 'loadeddata'].forEach((n) => video.addEventListener(n, () => { v.tela.pintar(true); v.sujo = true; acordar(); }));
   }
 
   // "Um quadro. Só seu.": a tampa abre comandada pela rolagem da própria cena
