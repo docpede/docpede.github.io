@@ -701,6 +701,13 @@
     header.topo.no-escuro nav.links a:hover { color: #fff; background: rgba(255,255,255,.08); }
     header.topo.no-escuro .btn.texto:hover { background: rgba(255,255,255,.08); }
     @media (prefers-reduced-motion: reduce) { header.topo::before, header.topo .w, header.topo .w * { transition: none; } }
+    /* Celular em 3D (entra no lugar do desenho quando o modelo carrega) */
+    canvas.cine-3d { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+    .anima .cine-cel.tresd { background: none; box-shadow: none; padding: 11px 13px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+    .anima .tresd .cine-tela { border-radius: 54px; }
+    .anima .tresd .cine-tela::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.07) 46%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: var(--reflexo, 50%) 0; }
+    .anima .tresd .cine-ilha { width: 88px; height: 26px; margin-left: -44px; }
+    footer .fim a { text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -1274,7 +1281,7 @@
       <nav aria-label="Conteúdo e conta"><p class="t">Conteúdo e conta</p><ul>
         <li><a href="/blog/">Blog</a></li><li><a href="/blog/atestado-medico-regras-cfm-2382-2024/">Atestado médico: regras do CFM</a></li><li><a href="/blog/receita-digital-controlada-azul-amarela-rdc-1000-2025/">Receita digital de controlados</a></li><li><a href="/privacidade/">Política de Privacidade</a></li><li><a href="/termos/">Termos de Uso</a></li><li><a href="/app/entrar">Entrar</a></li><li><a href="/app/criar-conta">Criar conta</a></li><li><a href="https://wa.me/5543988253158" rel="noopener" target="_blank">Falar no WhatsApp</a></li></ul></nav>
     </div>
-    <div class="fim">© 2026 Docpede</div>
+    <div class="fim">© 2026 Docpede · Modelo 3D <a href="https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec" rel="noopener" target="_blank">“iPhone 17 Pro”</a> de <a href="https://sketchfab.com/Ranguel" rel="noopener" target="_blank">Ranguel</a>, adaptado, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener" target="_blank">CC BY 4.0</a></div>
   </div>
   <div class="gigante" aria-hidden="true"><span>docpede</span></div>
 </footer>
@@ -1425,6 +1432,7 @@
     var falas = todos(".cine-fala"), notas = todos(".cine-nota"), voam = todos(".cine-voa");
     var cel = q(".cine-cel"), hora = q("#cine-hora"), pilha = q(".cine-pilha"), silencio = q(".cine-silencio"), fim = q(".cine-fim"), titulo = q(".cine-fim h3"), quadro = q(".cine-quadro");
     var p = 0, rodando = false, W = 0, H = 0;
+    var palco = q(".cine-palco"), camera = q(".cine-camera"), m3d = null;
     function lim(v) { return Math.min(1, Math.max(0, v)); }
     function faixa(a, b) { return lim((p - a) / (b - a)); }
     function suave(v) { return v * v * (3 - 2 * v); }
@@ -1463,13 +1471,20 @@
 
       // câmera: começa em close, afasta, gira devagar e volta a fechar no auge
       var base = celular ? Math.min(.8, H / 960) : Math.min(1, H / 800);
-      var zoom = chave([[0, 1.34], [.16, 1], [.48, 1.02], [.68, 1.3]]) * base;
-      var ry = chave([[0, -26], [.2, -12], [.45, 10], [.68, -3]]), rx = chave([[0, 12], [.2, 4], [.5, 2], [.68, 0]]);
+      // com o modelo 3D, a cena abre nas costas do aparelho e ele vira até a tela acender
+      var zoom = chave(m3d ? [[0, .94], [.07, 1.08], [.16, 1], [.48, 1.02], [.68, 1.3]] : [[0, 1.34], [.16, 1], [.48, 1.02], [.68, 1.3]]) * base;
+      var ry = chave(m3d ? [[0, -205], [.035, -190], [.14, -14], [.2, -12], [.45, 10], [.68, -3]] : [[0, -26], [.2, -12], [.45, 10], [.68, -3]]), rx = chave([[0, 12], [.2, 4], [.5, 2], [.68, 0]]);
       var tremor = faixa(.54, .66) * (1 - faixa(.675, .69)), dx = Math.sin(p * 1500) * 5 * tremor, dy = Math.cos(p * 1900) * 3 * tremor;
       var sobe = celular ? chave([[0, -150 * base], [.12, -250 * base], [1, -250 * base]]) : 0;
       var corte = faixa(.672, .69);
       cel.style.transform = "translate3d(" + dx.toFixed(1) + "px," + (sobe + dy).toFixed(1) + "px,0) scale(" + zoom.toFixed(3) + ") rotateY(" + ry.toFixed(1) + "deg) rotateX(" + rx.toFixed(1) + "deg)";
       cel.style.opacity = (1 - corte).toFixed(2);
+      if (m3d) {
+        m3d.desenhar(cel.style.transform, camera.offsetLeft, camera.offsetTop);
+        m3d.opacidade((1 - corte).toFixed(2));
+        cel.style.transform += " translateZ(19.5px)"; // a tela fica na face do vidro
+        cel.style.setProperty("--reflexo", (50 - ry * 2.2).toFixed(0) + "%");
+      }
 
       // as mensagens saltam da tela e passam pela câmera, com foco de lente
       voam.forEach(function (v, i) {
@@ -1501,6 +1516,17 @@
     window.addEventListener("scroll", acordar, { passive: true });
     window.addEventListener("resize", function () { medir(); acordar(); });
     medir(); p = alvo(); desenhar();
+
+    // o 3D só é baixado quando a cena está chegando; sem WebGL, fica o celular desenhado
+    function semModelo() { m3d = null; cel.classList.remove("tresd"); desenhar(); }
+    var vigia = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      vigia.disconnect();
+      import("/3d/celular3d.js").then(function (m) { return m.montar(palco, "/3d/iphone.glb", semModelo); })
+        .then(function (m) { m3d = m; cel.classList.add("tresd"); desenhar(); })
+        .catch(function () { /* mantém o celular em CSS */ });
+    }, { rootMargin: "150% 0px" });
+    vigia.observe(sec);
   })();
 
   // Inclinação 3D dos celulares seguindo o mouse (como no hero de referência)
