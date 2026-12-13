@@ -707,6 +707,29 @@
     .anima .tresd .cine-tela::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.07) 46%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: var(--reflexo, 50%) 0; }
     .anima .tresd .cine-ilha { width: 88px; height: 26px; margin-left: -44px; }
     footer .fim a { text-decoration: underline; text-underline-offset: 3px; }
+    /* Aparelhos 3D (MacBook e iPhone) no lugar das molduras desenhadas */
+    canvas.ap-3d { position: absolute; display: block; pointer-events: none; z-index: 3; }
+    .fone canvas.ap-3d { left: -22%; top: -7%; width: 144%; height: 114%; }
+    .fone.em3d::before, .fone.em3d::after { display: none; }
+    .fone.em3d > img, .fone.em3d > i, .fone.em3d > b { visibility: hidden; }
+    .fone.em3d { --rx: 0deg !important; --ry: 0deg !important; filter: drop-shadow(0 26px 24px rgba(3,20,13,.28)); }
+    .vis-cena .tela.em3d, .tela-video.em3d, .cine-quadro.em3d { position: relative; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+    .tela.em3d img, .tela-video.em3d video, .tela-video.em3d .progresso-video, .cine-quadro.em3d img { opacity: 0; }
+    .cine-quadro.em3d::after { display: none; }
+    .em3d > canvas.ap-3d { filter: drop-shadow(0 30px 30px rgba(0,0,0,.35)); }
+    .visor .tela.em3d { aspect-ratio: 1.36; max-width: min(760px, 100%); max-height: 100%; }
+    .visor .tela, .cine-quadro { position: relative; }
+    .tela canvas.ap-3d { left: -4%; top: -6%; width: 108%; height: 112%; }
+    .visor .tela.em3d img { height: 100%; object-fit: contain; }
+    .cena-0 > .fone.em3d { right: 0; bottom: 2%; }
+    .tela-video.em3d video { height: 100%; aspect-ratio: auto; position: absolute; inset: 0; }
+    .tela-video.em3d { aspect-ratio: 1.34; max-width: min(900px, 100%, 108vh); margin: 0 auto 14px; }
+    .video-moldura:has(.em3d) { background: none; border-color: transparent; padding: 0; }
+    .tela-video canvas.ap-3d { left: -3%; top: -4%; width: 106%; height: 108%; pointer-events: auto; cursor: pointer; }
+    .anima .cine-fim.com3d { width: min(980px, 94%, 94vh); }
+    .cine-quadro.em3d { aspect-ratio: 1.42; }
+    .cine-quadro.em3d img { height: 100%; object-fit: contain; }
+    .cine-quadro canvas.ap-3d { left: -5%; top: -6%; width: 110%; height: 112%; }
   </style>
 </head>
 <body>
@@ -1280,7 +1303,7 @@
       <nav aria-label="Conteúdo e conta"><p class="t">Conteúdo e conta</p><ul>
         <li><a href="/blog/">Blog</a></li><li><a href="/blog/atestado-medico-regras-cfm-2382-2024/">Atestado médico: regras do CFM</a></li><li><a href="/blog/receita-digital-controlada-azul-amarela-rdc-1000-2025/">Receita digital de controlados</a></li><li><a href="/privacidade/">Política de Privacidade</a></li><li><a href="/termos/">Termos de Uso</a></li><li><a href="/app/entrar">Entrar</a></li><li><a href="/app/criar-conta">Criar conta</a></li><li><a href="https://wa.me/5543988253158" rel="noopener" target="_blank">Falar no WhatsApp</a></li></ul></nav>
     </div>
-    <div class="fim">© 2026 Docpede · Modelo 3D <a href="https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec" rel="noopener" target="_blank">“iPhone 17 Pro”</a> de <a href="https://sketchfab.com/Ranguel" rel="noopener" target="_blank">Ranguel</a>, adaptado, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener" target="_blank">CC BY 4.0</a></div>
+    <div class="fim">© 2026 Docpede · Modelos 3D <a href="https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec" rel="noopener" target="_blank">“iPhone 17 Pro”</a> e <a href="https://sketchfab.com/3d-models/macbook-pro-proled-xdr-3e67c4dc4c124d94a33489f844584d08" rel="noopener" target="_blank">“MacBook Pro PROLED XDR”</a> de <a href="https://sketchfab.com/Ranguel" rel="noopener" target="_blank">Ranguel</a>, adaptados, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener" target="_blank">CC BY 4.0</a></div>
   </div>
   <div class="gigante" aria-hidden="true"><span>docpede</span></div>
 </footer>
@@ -1498,11 +1521,15 @@
       silencio.style.opacity = (suave(faixa(.705, .735)) * (1 - suave(faixa(.775, .8)))).toFixed(2);
 
       var entra = suave(faixa(.8, .92));
+      var tem3d = quadro.classList.contains("em3d");
+      fim.classList.toggle("com3d", tem3d);
+      var abre = faixa(.8, .95).toFixed(3);
+      if (quadro.dataset.abre !== abre) { quadro.dataset.abre = abre; quadro.dispatchEvent(new Event("abre")); }
       fim.style.visibility = p > .79 ? "visible" : "hidden";
       titulo.style.opacity = suave(faixa(.86, .93)).toFixed(2);
       titulo.style.transform = "translateY(" + ((1 - suave(faixa(.86, .93))) * 30).toFixed(1) + "px)";
       quadro.style.opacity = entra.toFixed(2);
-      quadro.style.transform = "translateY(" + ((1 - entra) * 90).toFixed(1) + "px) rotateX(" + ((1 - entra) * 34).toFixed(1) + "deg) scale(" + (.82 + .18 * entra).toFixed(3) + ")";
+      quadro.style.transform = tem3d ? "translateY(" + ((1 - entra) * 60).toFixed(1) + "px)" : "translateY(" + ((1 - entra) * 90).toFixed(1) + "px) rotateX(" + ((1 - entra) * 34).toFixed(1) + "deg) scale(" + (.82 + .18 * entra).toFixed(3) + ")";
       quadro.style.setProperty("--brilho", (-50 + 200 * faixa(.89, .98)).toFixed(0) + "%");
     }
     function passo() {
@@ -1521,7 +1548,7 @@
     var vigia = new IntersectionObserver(function (e) {
       if (!e[0].isIntersecting) return;
       vigia.disconnect();
-      import("/3d/celular3d.js").then(function (m) { return m.montar(palco, "/3d/iphone.glb", semModelo); })
+      import("/3d/docpede3d.js").then(function (m) { return m.montar(palco, "/3d/iphone.glb", semModelo); })
         .then(function (m) { m3d = m; cel.classList.add("tresd"); desenhar(); })
         .catch(function () { /* mantém o celular em CSS */ });
     }, { rootMargin: "150% 0px" });
@@ -1538,6 +1565,19 @@
       fones.forEach(function (f) { f.style.setProperty("--ry", (x * 12).toFixed(2) + "deg"); f.style.setProperty("--rx", (-y * 12).toFixed(2) + "deg"); });
     }
     window.addEventListener("mousemove", function (e) { ev = e; if (!quadro) quadro = window.requestAnimationFrame(aplicar); }, { passive: true });
+  })();
+
+  // MacBook e iPhone 3D no resto da página (sem WebGL, ficam as molduras de antes)
+  (function () {
+    var alvos = document.querySelectorAll(".fone, .visor .tela, .tela-video, .cine-quadro");
+    if (!alvos.length || !("IntersectionObserver" in window)) return;
+    var ja = false, o = new IntersectionObserver(function (es) {
+      if (ja || !es.some(function (e) { return e.isIntersecting; })) return;
+      ja = true; o.disconnect();
+      import("/3d/docpede3d.js").then(function (m) { return m.montarAparelhos("/3d/"); }).catch(function () {});
+    }, { rootMargin: "120% 0px" });
+    function observar() { alvos.forEach(function (a) { o.observe(a); }); }
+    if (document.readyState === "complete") observar(); else window.addEventListener("load", observar);
   })();
 
   // Papéis: setas do carrossel
