@@ -1,0 +1,1 @@
+var e=()=>window;async function t(){e().MdHub}export{t as sairDoMemed};
