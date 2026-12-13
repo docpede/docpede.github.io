@@ -708,8 +708,9 @@
     .anima .tresd .cine-ilha { width: 88px; height: 26px; margin-left: -44px; }
     footer .fim a { text-decoration: underline; text-underline-offset: 3px; }
     /* Aparelhos 3D (MacBook e iPhone) no lugar das molduras desenhadas */
-    canvas.ap-3d { position: absolute; display: block; pointer-events: none; z-index: 3; }
-    .fone canvas.ap-3d { left: -22%; top: -7%; width: 144%; height: 114%; }
+    canvas.ap-3d { position: absolute; display: block; pointer-events: none; z-index: 3; left: 0; top: 0; width: 100%; height: 100%; }
+    .fone canvas.ap-3d { left: -12%; width: 124%; }
+    .visor .tela, .cine-quadro { position: relative; }
     .fone.em3d::before, .fone.em3d::after { display: none; }
     .fone.em3d > img, .fone.em3d > i, .fone.em3d > b { visibility: hidden; }
     .fone.em3d { --rx: 0deg !important; --ry: 0deg !important; filter: drop-shadow(0 26px 24px rgba(3,20,13,.28)); }
@@ -717,19 +718,29 @@
     .tela.em3d img, .tela-video.em3d video, .tela-video.em3d .progresso-video, .cine-quadro.em3d img { opacity: 0; }
     .cine-quadro.em3d::after { display: none; }
     .em3d > canvas.ap-3d { filter: drop-shadow(0 30px 30px rgba(0,0,0,.35)); }
-    .visor .tela.em3d { aspect-ratio: 1.36; max-width: min(760px, 100%); max-height: 100%; }
-    .visor .tela, .cine-quadro { position: relative; }
-    .tela canvas.ap-3d { left: -4%; top: -6%; width: 108%; height: 112%; }
-    .visor .tela.em3d img { height: 100%; object-fit: contain; }
-    .cena-0 > .fone.em3d { right: 0; bottom: 2%; }
-    .tela-video.em3d video { height: 100%; aspect-ratio: auto; position: absolute; inset: 0; }
-    .tela-video.em3d { aspect-ratio: 1.34; max-width: min(900px, 100%, 108vh); margin: 0 auto 14px; }
+    /* cada aparelho recebe uma caixa que cabe inteira no espaço dele */
+    .visor .vis-cena > .em3d, .visor .vis-cena > .vis-marca { transform: none; }
+    .visor .vis-cena > .tela.em3d { position: absolute; left: 12px; right: 12px; top: 12px; bottom: 12px; width: auto; max-width: none; height: auto; }
+    .visor .cena-0 > .tela.em3d { right: 25%; left: 4px; }
+    .visor .cena-0 > .fone.em3d { right: 1.5%; bottom: 12%; width: auto; height: min(66%, 400px); }
+    .visor .vis-cena > .fone.em3d:only-child { width: auto; height: min(100% - 16px, 580px); }
+    .visor .vis-marca:has(.em3d) { width: auto; height: min(100% - 16px, 580px); }
+    .tela.em3d img, .cine-quadro.em3d img { visibility: hidden; }
+    .tela-video.em3d video { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+    .tela-video.em3d { aspect-ratio: 1.4; width: min(1040px, 100%, (100vh - 130px) * 1.4); margin: 0 auto 14px; }
     .video-moldura:has(.em3d) { background: none; border-color: transparent; padding: 0; }
-    .tela-video canvas.ap-3d { left: -3%; top: -4%; width: 106%; height: 108%; pointer-events: auto; cursor: pointer; }
-    .anima .cine-fim.com3d { width: min(980px, 94%, 94vh); }
+    .tela-video canvas.ap-3d { pointer-events: auto; cursor: pointer; }
+    .anima .cine-fim.com3d { top: 72px; bottom: 12px; width: min(1180px, 96%); transform: translate(-50%, 0); display: flex; flex-direction: column; }
+    .anima .cine-fim.com3d h3 { flex: none; margin-bottom: 4px; font-size: clamp(30px, min(5vw, 7.5vh), 68px); }
+    .anima .cine-fim.com3d .cine-quadro { flex: 1; min-height: 0; }
     .cine-quadro.em3d { aspect-ratio: 1.42; }
-    .cine-quadro.em3d img { height: 100%; object-fit: contain; }
-    .cine-quadro canvas.ap-3d { left: -5%; top: -6%; width: 110%; height: 112%; }
+    .anima .cine-quadro.em3d { aspect-ratio: auto; }
+    @media (max-width: 899px) {
+      .visor .cena-0 > .tela.em3d { left: 4px; right: 27%; }
+      .visor .cena-0 > .fone.em3d { right: 4px; bottom: 16%; height: min(56%, 300px); }
+      .anima .cine-fim.com3d { bottom: 84px; width: 98%; }
+    }
+    @media (min-width: 600px) and (max-width: 899px) { .visor .vis-palco { height: 460px; } .visor .cena-0 > .fone.em3d { height: min(70%, 320px); } }
   </style>
 </head>
 <body>
@@ -1492,12 +1503,19 @@
       });
 
       // câmera: começa em close, afasta, gira devagar e volta a fechar no auge
-      var base = celular ? Math.min(.8, H / 960) : Math.min(1, H / 800);
-      // com o modelo 3D, a cena abre nas costas do aparelho e ele vira até a tela acender
-      var zoom = chave(m3d ? [[0, .94], [.07, 1.08], [.16, 1], [.48, 1.02], [.68, 1.3]] : [[0, 1.34], [.16, 1], [.48, 1.02], [.68, 1.3]]) * base;
+      var livreDe = 76, livreAte = H - 16;
+      if (celular) {
+        var abre = falas[0].offsetTop + falas[0].offsetHeight, leg = 0;
+        for (var n = 1; n < falas.length; n++) leg = Math.max(leg, falas[n].offsetTop + falas[n].offsetHeight);
+        var m = suave(faixa(.11, .16));
+        livreDe = abre + (leg - abre) * m + 8; livreAte = H - 84;
+      }
+      var vao = Math.max(200, livreAte - livreDe), base = Math.min(1.1, vao / (660 * 1.1));
+      camera.style.top = (livreDe + vao / 2).toFixed(0) + "px";
+      var zoom = chave([[0, .96], [.07, 1], [.16, .93], [.48, .95], [.68, 1]]) * base;
       var ry = chave(m3d ? [[0, -205], [.035, -190], [.14, -14], [.2, -12], [.45, 10], [.68, -3]] : [[0, -26], [.2, -12], [.45, 10], [.68, -3]]), rx = chave([[0, 12], [.2, 4], [.5, 2], [.68, 0]]);
       var tremor = faixa(.54, .66) * (1 - faixa(.675, .69)), dx = Math.sin(p * 1500) * 5 * tremor, dy = Math.cos(p * 1900) * 3 * tremor;
-      var sobe = celular ? chave([[0, -150 * base], [.12, -250 * base], [1, -250 * base]]) : 0;
+      var sobe = 0;
       var corte = faixa(.672, .69);
       cel.style.transform = "translate3d(" + dx.toFixed(1) + "px," + (sobe + dy).toFixed(1) + "px,0) scale(" + zoom.toFixed(3) + ") rotateY(" + ry.toFixed(1) + "deg) rotateX(" + rx.toFixed(1) + "deg)";
       cel.style.opacity = (1 - corte).toFixed(2);
@@ -1511,7 +1529,12 @@
       // as mensagens saltam da tela e passam pela câmera, com foco de lente
       voam.forEach(function (v, i) {
         var t = +v.dataset.t, k = faixa(t, t + .15), e = 1 - Math.pow(1 - k, 2);
-        var x = +v.dataset.x * W * (celular ? .9 : .62) * e, y = +v.dataset.y * H * e, z = -200 + 640 * k;
+        var x = +v.dataset.x * W * (celular ? .9 : .62) * e, y = +v.dataset.y * H * e, z = -200 + (celular ? 440 : 640) * k;
+        var esc = 900 / (900 - z), meiaL = v.offsetWidth / 2 + 8, bx = W * (celular ? .5 : .7), by = H * (celular ? .62 : .54);
+        var maxX = Math.max(0, W / 2 - 10 - meiaL * esc) / esc;
+        x = W / 2 - bx + Math.max(-maxX, Math.min(maxX, bx + x - W / 2));
+        var minY = (80 + 46 * esc - H / 2) / esc, maxY = (H - (celular ? 84 : 10) - 46 * esc - H / 2) / esc;
+        y = H / 2 - by + Math.max(minY, Math.min(maxY, by + y - H / 2));
         v.style.transform = "translate3d(" + x.toFixed(0) + "px," + y.toFixed(0) + "px," + z.toFixed(0) + "px) rotateZ(" + ((i % 2 ? 1 : -1) * 7 * e).toFixed(1) + "deg)";
         v.style.opacity = (lim(k * 5) * (1 - lim((k - .8) * 5)) * (1 - corte)).toFixed(2);
         var foco = Math.abs(k - .45) * 9;
@@ -1529,7 +1552,7 @@
       titulo.style.opacity = suave(faixa(.86, .93)).toFixed(2);
       titulo.style.transform = "translateY(" + ((1 - suave(faixa(.86, .93))) * 30).toFixed(1) + "px)";
       quadro.style.opacity = entra.toFixed(2);
-      quadro.style.transform = tem3d ? "translateY(" + ((1 - entra) * 60).toFixed(1) + "px)" : "translateY(" + ((1 - entra) * 90).toFixed(1) + "px) rotateX(" + ((1 - entra) * 34).toFixed(1) + "deg) scale(" + (.82 + .18 * entra).toFixed(3) + ")";
+      quadro.style.transform = tem3d ? "none" : "translateY(" + ((1 - entra) * 90).toFixed(1) + "px) rotateX(" + ((1 - entra) * 34).toFixed(1) + "deg) scale(" + (.82 + .18 * entra).toFixed(3) + ")";
       quadro.style.setProperty("--brilho", (-50 + 200 * faixa(.89, .98)).toFixed(0) + "%");
     }
     function passo() {

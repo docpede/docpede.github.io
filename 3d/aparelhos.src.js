@@ -11,14 +11,15 @@ const suave = (v) => v * v * (3 - 2 * v);
 const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let renderer, cena, camera;
-const TAM = 2048;
+const MAX = 2800; // maior lado desenhado
+let TW = 16, TH = 16; // tamanho atual do desenho (só cresce)
 const EIXO_X = new THREE.Vector3(1, 0, 0);
 const DOBRADICA = new THREE.Vector3(0, 0.00016, -0.10546);
 
 function preparar() {
   renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(1);
-  renderer.setSize(TAM, TAM, false);
+  renderer.setSize(TW, TH, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.95;
   cena = new THREE.Scene();
@@ -37,7 +38,7 @@ function retangulo(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r)
 function telaNova(w, h) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const t = new THREE.CanvasTexture(cv);
-  t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8;
+  t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return { cv, c: cv.getContext('2d'), t };
 }
 
@@ -48,23 +49,15 @@ function barraDoMac(c, W) {
   c.textAlign = 'right'; c.fillText(new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), W - 30, 20);
 }
 
-// o quadro aparece numa janela sobre o papel de parede verde da marca
-function telaQuadro(img) {
+// o quadro ocupa a tela toda, sem o menu lateral, para dar para ler
+function telaQuadro(img, perto) {
   const tela = telaNova(1512, 996), c = tela.c;
-  const f = c.createLinearGradient(0, 0, 1512, 996);
-  f.addColorStop(0, '#04130D'); f.addColorStop(.55, '#0A5C39'); f.addColorStop(1, '#2FBF7E');
-  c.fillStyle = f; c.fillRect(0, 0, 1512, 996);
+  const k = img.naturalWidth / 1440;
+  c.imageSmoothingQuality = 'high';
+  c.fillStyle = '#FAFCFB'; c.fillRect(0, 0, 1512, 996);
+  const larg = perto || window.innerWidth < 900 ? 834 : 1128; // 834 = três colunas inteiras
+  c.drawImage(img, 292 * k, 0, larg * k, larg * 958 / 1512 * k, 0, 38, 1512, 958);
   barraDoMac(c, 1512);
-  const x = 36, y = 96, w = 1440, h = 52 + Math.round(1440 * img.naturalHeight / img.naturalWidth);
-  c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 60; c.shadowOffsetY = 28;
-  c.fillStyle = '#fff'; retangulo(c, x, y, w, h, 18); c.fill(); c.restore();
-  c.save(); retangulo(c, x, y, w, h, 18); c.clip();
-  c.fillStyle = '#EEF0EF'; c.fillRect(x, y, w, 52);
-  ['#FF5F57', '#FEBC2E', '#28C840'].forEach((cor, i) => { c.fillStyle = cor; c.beginPath(); c.arc(x + 30 + i * 26, y + 26, 8, 0, 7); c.fill(); });
-  c.fillStyle = '#fff'; retangulo(c, x + w / 2 - 230, y + 10, 460, 32, 9); c.fill();
-  c.fillStyle = '#5B6560'; c.font = '500 17px Manrope, system-ui, sans-serif'; c.textAlign = 'center'; c.fillText('docpede.com.br/app', x + w / 2, y + 27);
-  c.drawImage(img, x, y + 52, w, h - 52);
-  c.restore();
   tela.t.needsUpdate = true;
   return tela;
 }
@@ -170,20 +163,58 @@ class Vista {
   }
 
   alvo() {
-    const e = this.entrada(), k = suave(e), mx = calmo ? 0 : rato.x, my = calmo ? 0 : rato.y;
+    return this.pose(this.entrada(), calmo ? 0 : rato.x, calmo ? 0 : rato.y);
+  }
+
+  pose(e, mx, my) {
+    const k = suave(e);
     if (this.tipo === 'mac') {
       const abre = suave(lim((e - 0.08) / 0.82));
-      return { e, tampa: -1.5 - 106.5 * abre, ry: (1 - k) * -26 + mx * 5 + (this.op.ry || 0), rx: 9 + (1 - k) * 17 - my * 3, z: 0.9 + 0.1 * k };
+      return { e, tampa: -1.5 - 106.5 * abre, ry: (1 - k) * -24 + mx * 2.5, rx: 7 + (1 - k) * 15 - my * 1.5, z: 0.9 + 0.1 * k };
     }
     const lado = this.op.lado || -1;
-    return { e, tampa: 0, ry: lado * (1 - k) * (this.op.giro || 150) + mx * 9 + lado * -7, rx: (1 - k) * 14 - my * 6 + 2, z: 0.84 + 0.16 * k };
+    return { e, tampa: 0, ry: lado * (1 - k) * (this.op.giro || 150) + mx * 6 + lado * -5, rx: (1 - k) * 14 - my * 4 + 2, z: 0.84 + 0.16 * k };
+  }
+
+  posicionar(t) {
+    if (this.tampa) {
+      const q = new THREE.Quaternion().setFromAxisAngle(EIXO_X, (t.tampa + 110) * G);
+      this.tampa.position.copy(this.tampaPos).sub(DOBRADICA).applyQuaternion(q).add(DOBRADICA);
+      this.tampa.quaternion.copy(q).multiply(this.tampaQuat);
+    }
+    this.giro.rotation.set(t.rx * G, t.ry * G, 0);
+  }
+
+  // Enquadra a posição atual: o aparelho fica o maior possível e nunca encosta na borda.
+  enquadrar(w, h, z) {
+    const dist = this.alt * 7;
+    camera.clearViewOffset();
+    camera.fov = 2 * Math.atan(this.alt * 1.6 / 2 / dist) / G;
+    camera.aspect = w / h; camera.position.set(0, 0, dist); camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    const p = this.ponto || (this.ponto = new THREE.Vector3());
+    this.giro.updateMatrixWorld(true);
+    this.giro.traverse((o) => {
+      if (!o.isMesh || !o.visible) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const b = o.geometry.boundingBox;
+      for (let i = 0; i < 8; i++) {
+        p.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(o.matrixWorld).project(camera);
+        x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+      }
+    });
+    const s = Math.min(1.94 / (x1 - x0), 1.94 / (y1 - y0)) * z; // z <= 1: aproximação da entrada
+    const lw = w / s, lh = h / s;
+    camera.setViewOffset(w, h, (((x0 + x1) / 2 + 1) / 2) * w - lw / 2, ((1 - (y0 + y1) / 2) / 2) * h - lh / 2, lw, lh);
+    camera.updateProjectionMatrix();
   }
 
   medir() {
-    const r = this.canvas.getBoundingClientRect();
-    const d = Math.min(2, window.devicePixelRatio || 1);
-    const l = this.canvas.offsetWidth || r.width, a = this.canvas.offsetHeight || r.height;
-    const k = Math.min(1, TAM / Math.max(1, l * d), TAM / Math.max(1, a * d)) * d;
+    const l = this.canvas.offsetWidth, a = this.canvas.offsetHeight;
+    if (!l || !a) return [0, 0];
+    // desenha com o dobro de pontos (ou mais) e o navegador reduz: texto nítido
+    const d = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+    const k = Math.min(d, MAX / l, MAX / a);
     return [Math.round(l * k), Math.round(a * k)];
   }
 
@@ -206,24 +237,16 @@ class Vista {
   desenhar(w, h) {
     const t = this.atual;
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
-    if (this.tampa) {
-      const q = new THREE.Quaternion().setFromAxisAngle(EIXO_X, (t.tampa + 110) * G);
-      this.tampa.position.copy(this.tampaPos).sub(DOBRADICA).applyQuaternion(q).add(DOBRADICA);
-      this.tampa.quaternion.copy(q).multiply(this.tampaQuat);
-    }
-    this.giro.rotation.set(t.rx * G, t.ry * G, 0);
-    this.giro.scale.setScalar(t.z);
-    // o aparelho ocupa a caixa original; o canvas é maior para sobrar espaço para o giro
-    const porUnidade = Math.min(w / (this.larg * (this.op.folgaX || 1.08)), h / (this.alt * (this.op.folgaY || 1.1)));
-    const dist = this.alt * 7;
-    camera.fov = 2 * Math.atan(h / porUnidade / 2 / dist) / G;
-    camera.aspect = w / h; camera.position.set(0, 0, dist); camera.updateProjectionMatrix();
+    if (w > TW || h > TH) { TW = Math.max(TW, w); TH = Math.max(TH, h); renderer.setSize(TW, TH, false); }
+    this.posicionar(t);
+    this.enquadrar(w, h, t.z);
     cena.add(this.giro);
-    renderer.setViewport(0, TAM - h, w, h); renderer.setScissor(0, TAM - h, w, h); renderer.setScissorTest(true);
+    renderer.setViewport(0, TH - h, w, h); renderer.setScissor(0, TH - h, w, h); renderer.setScissorTest(true);
     renderer.clear();
     renderer.render(cena, camera);
     cena.remove(this.giro);
     this.ctx.clearRect(0, 0, w, h);
+    this.ctx.imageSmoothingQuality = 'high';
     this.ctx.drawImage(renderer.domElement, 0, 0, w, h, 0, 0, w, h);
     this.sujo = false;
     if (!this.pronta) {
@@ -251,7 +274,8 @@ export async function montarAparelhos(base) {
     es.forEach((e) => vistas.forEach((v) => { if (v.el === e.target) { v.visivel = e.isIntersecting; v.sujo = true; } }));
     acordar();
   }, { rootMargin: '10% 0px' });
-  const nova = (v) => { vistas.add(v); olho.observe(v.el); return v; };
+  const tamanho = new ResizeObserver(() => { vistas.forEach((v) => (v.sujo = true)); acordar(); });
+  const nova = (v) => { vistas.add(v); olho.observe(v.el); tamanho.observe(v.canvas); return v; };
 
   // abas do produto: cada aparelho entra quando a sua aba é aberta
   const porAba = (v, el) => {
@@ -290,8 +314,7 @@ export async function montarAparelhos(base) {
   const macbook = await modelo(base + 'macbook.glb');
   document.querySelectorAll('.visor .tela').forEach((el) => {
     carregada(el.querySelector('img')).then((img) => {
-      const zoom = el.classList.contains('zoom');
-      const v = nova(new Vista(el, 'mac', macbook, telaQuadro(img), { porTempo: true, ry: zoom ? 0 : -8, folgaX: zoom ? 0.98 : 1.1 }));
+      const v = nova(new Vista(el, 'mac', macbook, telaQuadro(img, el.classList.contains('zoom')), { porTempo: true }));
       porAba(v, el);
     }).catch(() => {});
   });
@@ -310,7 +333,7 @@ export async function montarAparelhos(base) {
   if (fim) {
     carregada(fim.querySelector('img')).then((img) => {
       const emCena = !!fim.closest('.cine.anima');
-      const v = nova(new Vista(fim, 'mac', macbook, telaQuadro(img), { folgaX: 1.05 }));
+      const v = nova(new Vista(fim, 'mac', macbook, telaQuadro(img), {}));
       if (emCena) {
         v.fixo = +fim.dataset.abre || 0;
         fim.addEventListener('abre', () => { v.fixo = +fim.dataset.abre; acordar(); });
