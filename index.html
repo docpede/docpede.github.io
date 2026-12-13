@@ -627,6 +627,14 @@
       .visor .tela { max-width: 820px; }
     }
     @media (prefers-reduced-motion: reduce) { .visor *, .visor { transition: none !important; } .vis-cena { filter: none; transform: none; } .visor .ativa .zoom img { transform: none; } }
+    /* Frase que acende palavra por palavra com a rolagem */
+    section.acende { padding: 0; background: var(--noite); color: #fff; }
+    .acende-palco { min-height: 60vh; display: flex; align-items: center; padding: 96px 0; }
+    .acende p { font-size: clamp(30px, 4.6vw, 60px); line-height: 1.18; letter-spacing: -.035em; font-weight: 700; max-width: 1040px; }
+    .acende p span { transition: opacity .25s linear; }
+    section.acende.anima { height: 240vh; }
+    .anima .acende-palco { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; }
+    .anima p span { opacity: .14; }
   </style>
 </head>
 <body>
@@ -805,6 +813,12 @@
           <p>Logo, cor e botões do seu jeito.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="acende" id="acende" aria-label="Como o pedido chega até o paciente">
+    <div class="acende-palco">
+      <p class="w" id="acende-frase">O paciente pede pelo seu link, sem instalar nada. Você vê tudo num quadro, decide cada pedido e ele recebe o documento no celular.</p>
     </div>
   </section>
 
@@ -1250,6 +1264,25 @@
     medir();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
     mostrar(0);
+  })();
+
+  // Frase que acende conforme a rolagem
+  (function () {
+    var sec = document.getElementById("acende"), p = document.getElementById("acende-frase");
+    if (!sec || calmo) return;
+    p.innerHTML = p.textContent.trim().split(/\s+/).map(function (w) { return "<span>" + w + "</span>"; }).join(" ");
+    var palavras = p.querySelectorAll("span"), pedido = 0;
+    sec.classList.add("anima");
+    function pintar() {
+      pedido = 0;
+      var r = sec.getBoundingClientRect(), k = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      var n = Math.min(1, Math.max(0, (k - .04) / .8)) * palavras.length;
+      palavras.forEach(function (s, i) { s.style.opacity = (.14 + .86 * Math.min(1, Math.max(0, n - i))).toFixed(2); });
+    }
+    function pedir() { if (!pedido) pedido = window.requestAnimationFrame(pintar); }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    pintar();
   })();
 
   // Inclinação 3D dos celulares seguindo o mouse (como no hero de referência)
