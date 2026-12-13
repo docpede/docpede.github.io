@@ -632,7 +632,7 @@
     .acende.anima p span { opacity: .14; }
     /* O problema, em cena de filme */
     section.cine { padding: 0; background: #000; color: #F4F2EE; }
-    .cine-palco { position: relative; overflow: hidden; overflow: clip; padding: 90px 20px; display: grid; gap: 40px; justify-items: center; background: radial-gradient(70% 60% at 68% 45%, #17191C 0%, #000 100%); }
+    .cine-palco { position: relative; overflow: hidden; overflow: clip; padding: 90px 20px; display: grid; gap: 40px; justify-items: center; background: linear-gradient(#000 0, #000 68px, rgba(0,0,0,0) 220px), radial-gradient(70% 60% at 68% 45%, #17191C 0%, #000 100%); }
     .cine-textos { max-width: 560px; display: grid; gap: 28px; text-align: center; }
     .cine-abre h2 { font-size: clamp(34px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -.045em; }
     .cine-abre p { margin-top: 20px; font-size: 18px; color: #A5A39E; }
@@ -656,7 +656,7 @@
     .cine-fim h3 { font-size: clamp(34px, 5vw, 68px); letter-spacing: -.045em; margin-bottom: 30px; }
     .cine-quadro { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #3A3C40; background: #fff; box-shadow: 0 60px 120px -30px rgba(0,0,0,.9), 0 -20px 90px -30px rgba(255,255,255,.18); }
     .cine-quadro img { display: block; width: 100%; height: auto; }
-    .cine-grao { position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: screen; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .cine-grao { -webkit-mask-image: linear-gradient(transparent 68px, #000 220px); mask-image: linear-gradient(transparent 68px, #000 220px); position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: screen; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
     section.cine.anima { height: 620vh; }
     .anima .cine-palco { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: block; }
@@ -684,9 +684,8 @@
     /* Barra do topo: encolhe enquanto rola e escurece sobre a cena do problema.
        A altura no layout não muda (só o desenho), para a página não pular. */
     header.topo, header.topo.rolou { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
-    header.topo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100%; background: rgba(248,247,244,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; pointer-events: auto;
-      transition: height .38s cubic-bezier(.16,1,.3,1), background-color .35s ease, border-color .35s ease, box-shadow .35s ease; }
-    header.topo.rolou::before { border-bottom-color: var(--linha); box-shadow: 0 8px 24px -18px rgba(14,21,18,.35); }
+    header.topo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100%; background: var(--fundo-topo, #F8F7F4); pointer-events: auto;
+      transition: height .38s cubic-bezier(.16,1,.3,1), background-color .25s ease; }
     header.topo .w { position: relative; pointer-events: none; transition: transform .38s cubic-bezier(.16,1,.3,1); }
     header.topo .logo, header.topo nav.links, header.topo .topo-acoes { pointer-events: auto; transition: transform .38s cubic-bezier(.16,1,.3,1), color .35s ease; }
     header.topo .logo { transform-origin: left center; }
@@ -695,7 +694,7 @@
     header.topo.andando::before { height: 68%; }
     header.topo.andando .w { transform: translateY(-16%); }
     header.topo.andando .logo, header.topo.andando nav.links, header.topo.andando .topo-acoes { transform: scale(.82); }
-    header.topo.no-escuro::before { background: rgba(6,6,7,.88); border-bottom-color: rgba(255,255,255,.08); box-shadow: none; }
+    header.topo.no-escuro::before { background: #000; }
     header.topo.no-escuro .logo, header.topo.no-escuro .btn.texto { color: #F4F2EE; }
     header.topo.no-escuro nav.links a { color: #A5A39E; }
     header.topo.no-escuro nav.links a:hover { color: #fff; background: rgba(255,255,255,.08); }
@@ -1309,7 +1308,7 @@
   function aoRolar() {
     topo.classList.toggle("rolou", window.scrollY > 8);
     var cena = document.getElementById("problema");
-    if (cena) { var c = cena.getBoundingClientRect(); topo.classList.toggle("no-escuro", c.top <= 34 && c.bottom > 34); }
+    if (cena) { var c = cena.getBoundingClientRect(); topo.classList.toggle("no-escuro", c.top <= 23 && c.bottom > 23); }
     if (barra && acoes) { var v = acoes.getBoundingClientRect().bottom < 0; barra.classList.toggle("visivel", v); document.body.classList.toggle("com-barra", v); }
   }
   window.addEventListener("scroll", aoRolar, { passive: true });
