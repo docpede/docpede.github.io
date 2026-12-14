@@ -17,7 +17,7 @@
     <meta name="theme-color" content="#FAFCFB" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Docpede · Criar sua conta</title>
+    <title>Docpede · Liberar acesso</title>
     <style>
       :root {
         --fundo: #fafcfb; --superficie: #ffffff; --linha: #e3ece7; --texto: #0e1a14; --texto-2: #5b6b63;
@@ -88,7 +88,7 @@
         <p class="suave">Conferindo o seu link…</p>
       </section>
     </main>
-    <noscript><p style="padding: 20px">Para criar sua conta, ligue o JavaScript do navegador.</p></noscript>
+    <noscript><p style="padding: 20px">Para acessar o Docpede, habilite o JavaScript do navegador.</p></noscript>
     <script>
       (function () {
         "use strict";
@@ -163,7 +163,7 @@
           ];
           return (
             '<section class="cartao"><span class="selo">Iniciado pelo WhatsApp</span>' +
-            '<h1>Falta pouco para criar sua conta</h1><p class="suave">Conferimos seu CRM pelo WhatsApp. Confira os dados:</p><dl>' +
+            '<h1>A solução já está pronta!</h1><p class="suave">Conferimos seu CRM pelo WhatsApp. Confira os dados:</p><dl>' +
             linhas.map(function (l) { return "<div><dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd></div>"; }).join("") +
             "</dl></section>"
           );
@@ -194,13 +194,13 @@
               '<form id="form" novalidate><div class="cartao">' +
               '<input type="email" name="email" autocomplete="username" value="' + esc(dados.email) + '" hidden readonly />' +
               (temConta
-                ? '<p style="margin-bottom:12px">Você já tem conta no Docpede com este e-mail. Digite sua senha para concluir.</p><label for="senha">Sua senha</label>' +
+                ? '<p style="margin-bottom:12px">Este e-mail já possui acesso ao Docpede. Digite sua senha para continuar.</p><label for="senha">Sua senha</label>' +
                   '<input id="senha" type="password" autocomplete="current-password" enterkeyhint="go" autofocus />'
                 : '<label for="senha">Crie uma senha</label><input id="senha" type="password" autocomplete="new-password" enterkeyhint="go" autofocus />' +
                   '<p class="dica">Pelo menos 8 letras ou números.</p>') +
               (erro ? '<p class="aviso erro" role="alert" style="margin-top:12px">' + esc(erro) + "</p>" : "") +
               (temConta ? '<a class="link" href="/app/esqueci-senha" rel="noreferrer">Esqueci minha senha</a>' : "") +
-              '</div><div class="rodape"><button class="botao" id="enviar" type="submit">' + (temConta ? "Entrar e concluir" : "Criar minha conta") + "</button></div></form>"
+              '</div><div class="rodape"><button class="botao" id="enviar" type="submit">' + (temConta ? "Entrar e concluir" : "Começar gratuitamente") + "</button></div></form>"
           );
           document.getElementById("form").onsubmit = function (e) {
             e.preventDefault();
@@ -209,7 +209,7 @@
             if (!senha) return telaSenha("Digite sua senha.");
             var botao = document.getElementById("enviar");
             botao.disabled = true;
-            botao.textContent = temConta ? "Entrando…" : "Criando sua conta…";
+            botao.textContent = temConta ? "Entrando…" : "Liberando seu acesso…";
             entrar(senha, temConta);
           };
         }
@@ -220,14 +220,14 @@
             var j = r.j || {};
             if (!temConta && (r.status === 422 || r.status === 400) && /already|registered|exists/i.test(j.msg || j.error_code || j.message || "")) {
               dados.conta_existe = true;
-              return telaSenha("Este e-mail já tem conta. Digite a senha dela.");
+              return telaSenha("Este e-mail já possui acesso. Digite sua senha.");
             }
             if (r.status === 0) return telaSenha("Sem conexão. Confira a internet e tente de novo.");
             if (r.status === 429) return telaSenha("Muitas tentativas seguidas. Espere alguns minutos e tente de novo.");
             if (!j.access_token) {
               if (temConta) return telaSenha("A senha não confere. Tente de novo ou toque em Esqueci minha senha.");
               if (/password/i.test(j.msg || j.error_code || "")) return telaSenha("Escolha uma senha mais forte, com letras e números.");
-              return telaSenha("Não foi possível criar a conta agora. Tente de novo.");
+              return telaSenha("Não foi possível liberar seu acesso agora. Tente de novo.");
             }
             guardarSessao(j);
             concluir(j.access_token, true);
@@ -258,7 +258,7 @@
             }
             if (j.erro === "link_invalido") return telaInvalida();
             mostrar(
-              '<section class="cartao"><h1>Sua conta foi criada</h1><p class="aviso alerta" role="alert" style="margin-top:8px">' +
+              '<section class="cartao"><h1>Seu acesso foi liberado</h1><p class="aviso alerta" role="alert" style="margin-top:8px">' +
                 esc(r.status === 0 ? "Sem conexão para concluir o vínculo." : j.erro || "Não foi possível concluir agora.") +
                 '</p><p class="suave" style="margin-top:12px">Toque em Tentar de novo. Seu link continua valendo.</p></section>' +
                 '<div class="rodape"><button class="botao" id="denovo" type="button">Tentar de novo</button></div>'
@@ -270,7 +270,7 @@
         function telaPronto() {
           try { history.replaceState(null, "", location.pathname); codigo = ""; } catch (e) { /* sem histórico */ }
           mostrar(
-            '<section class="cartao"><span class="selo">Pronto</span><h1>Sua conta está pronta</h1>' +
+            '<section class="cartao"><span class="selo">Pronto</span><h1>Seu Docpede está pronto</h1>' +
               '<p class="suave">Seu consultório foi criado e o WhatsApp ' + esc(dados.whatsapp) + " foi vinculado ao seu CRM " + esc(dados.crm + "-" + dados.uf) + ".</p></section>" +
               '<div class="rodape"><a class="botao" href="/app/painel" rel="noreferrer">Abrir meu painel</a></div>'
           );
