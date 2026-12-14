@@ -1,0 +1,285 @@
+<!doctype html>
+<!--
+  Cadastro do médico pelo link curto do WhatsApp: https://docpede.com.br/c/#CODIGO
+  Página sozinha, fora do app (/app/): sem React, sem service worker, sem nada guardado de outra
+  versão. Abre igual no WhatsApp (Android e iPhone), no Chrome, no Safari e na aba anônima.
+  - O código vem depois do "#": não vai ao servidor do site, a registros nem ao "referer".
+  - O servidor (Edge Function "recepcao") troca o código por um bilhete de uso único, cria o
+    consultório com os dados conferidos no WhatsApp e vincula WhatsApp + CRM à conta.
+  - Montada por ferramentas/montar-para-pages.mjs, que põe aqui o endereço e a chave pública do banco.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#FAFCFB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Docpede · Criar sua conta</title>
+    <style>
+      :root {
+        --fundo: #fafcfb; --superficie: #ffffff; --linha: #e3ece7; --texto: #0e1a14; --texto-2: #5b6b63;
+        --acao: #0ba360; --acao-hover: #078a50; --acao-texto: #05603a; --acao-clara: #e8f8f0;
+        --erro: #b42318; --erro-fundo: #fef3f2; --alerta: #b54708; --alerta-fundo: #fef6ee;
+        --perola: linear-gradient(135deg, #f4fcf8 0%, #ddf6ea 45%, #eef9f6 70%, #f7fbff 100%);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fundo: #141414; --superficie: #1c1c1c; --linha: #2c2c2c; --texto: #ececec; --texto-2: #a3a3a3;
+          --acao-texto: #5dd39e; --acao-clara: #1f2a24; --erro: #fda29b; --erro-fundo: #2a1a19;
+          --alerta: #fdb022; --alerta-fundo: #2a2116; --perola: linear-gradient(135deg, #1a1f1c 0%, #1c2420 100%);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--fundo); color: var(--texto); }
+      body {
+        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        min-height: 100dvh; display: flex; flex-direction: column;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        -webkit-text-size-adjust: 100%;
+      }
+      .topo { background: var(--perola); padding: 20px 20px 28px; }
+      .marca { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--acao-texto); }
+      main { width: 100%; max-width: 440px; margin: -16px auto 0; padding: 0 16px 24px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+      .cartao { background: var(--superficie); border: 1px solid var(--linha); border-radius: 28px; padding: 22px; }
+      h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
+      p { margin: 0; }
+      .suave { color: var(--texto-2); }
+      .selo { display: inline-block; background: #067a48; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+      dl { margin: 16px 0 0; display: grid; gap: 10px; }
+      dl div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--linha); padding-top: 10px; }
+      dt { color: var(--texto-2); }
+      dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+      label { display: block; font-weight: 600; margin: 4px 0 8px; }
+      input {
+        width: 100%; min-height: 52px; font-size: 17px; padding: 12px 16px; border-radius: 16px;
+        border: 1px solid var(--linha); background: var(--superficie); color: var(--texto);
+      }
+      input:focus { outline: 2px solid var(--acao); outline-offset: 1px; border-color: transparent; }
+      .dica { font-size: 15px; color: var(--texto-2); margin-top: 6px; }
+      .botao {
+        display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; border: 0;
+        border-radius: 999px; background: var(--acao); color: #fff; font-size: 17px; font-weight: 700;
+        cursor: pointer; text-decoration: none; padding: 0 20px; -webkit-tap-highlight-color: transparent;
+      }
+      .botao:hover { background: var(--acao-hover); }
+      .botao[disabled] { opacity: 0.6; cursor: default; }
+      .link { display: inline-flex; align-items: center; min-height: 48px; color: var(--acao-texto); font-weight: 600; text-decoration: none; }
+      .aviso { border-radius: 16px; padding: 12px 14px; font-size: 15px; }
+      .aviso.erro { background: var(--erro-fundo); color: var(--erro); }
+      .aviso.alerta { background: var(--alerta-fundo); color: var(--alerta); }
+      .rodape { position: sticky; bottom: 0; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--fundo); margin-top: auto; }
+      .girando { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--linha); border-top-color: var(--acao); animation: gira 0.9s linear infinite; margin: 8px auto 16px; }
+      @keyframes gira { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .girando { animation: none; } }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header class="topo"><div class="marca">docpede</div></header>
+    <main id="tela" aria-live="polite">
+      <section class="cartao" style="text-align: center">
+        <div class="girando" aria-hidden="true"></div>
+        <p class="suave">Conferindo o seu link…</p>
+      </section>
+    </main>
+    <noscript><p style="padding: 20px">Para criar sua conta, ligue o JavaScript do navegador.</p></noscript>
+    <script>
+      (function () {
+        "use strict";
+        var URL_DO_BANCO = "https://fxparoevvldavlipakrt.supabase.co";
+        var CHAVE = "sb_publishable_MlIUd61FxEOAw-HMwV97Kg_FupMXIFz";
+        var WHATSAPP_DO_DOCPEDE = "554388253158";
+        var REF = (URL_DO_BANCO.match(/^https:\/\/([^.]+)\./) || [])[1] || "";
+        var tela = document.getElementById("tela");
+        var codigo = (location.hash || "").replace(/^#/, "").trim();
+        var dados = null; // o que o servidor devolveu ao abrir o link
+        var especialidade = "";
+
+        function esc(t) {
+          return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function mostrar(html) {
+          tela.innerHTML = html;
+          window.scrollTo(0, 0);
+          var foco = tela.querySelector("[autofocus]");
+          if (foco) setTimeout(function () { foco.focus(); }, 50);
+        }
+        function pedir(caminho, corpo, extra) {
+          var controle = typeof AbortController === "function" ? new AbortController() : null;
+          var tempo = setTimeout(function () { if (controle) controle.abort(); }, 25000);
+          var cabecalho = { "content-type": "application/json", apikey: CHAVE };
+          if (extra) for (var k in extra) cabecalho[k] = extra[k];
+          return fetch(URL_DO_BANCO + caminho, {
+            method: "POST", headers: cabecalho, body: JSON.stringify(corpo), signal: controle ? controle.signal : undefined,
+          }).then(function (r) {
+            clearTimeout(tempo);
+            return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; });
+          }, function () {
+            clearTimeout(tempo);
+            return { status: 0, j: {} };
+          });
+        }
+
+        function telaInvalida() {
+          mostrar(
+            '<section class="cartao"><h1>Este link não vale mais</h1>' +
+              '<p class="suave">O link de cadastro vale por 24 horas e só pode ser usado uma vez. Para receber um novo, mande <strong>LINK</strong> no WhatsApp do Docpede.</p></section>' +
+              '<div class="rodape"><a class="botao" href="https://wa.me/' + WHATSAPP_DO_DOCPEDE + '?text=LINK" rel="noreferrer">Pedir um link novo no WhatsApp</a></div>'
+          );
+        }
+        function telaSemConexao(texto) {
+          mostrar(
+            '<section class="cartao"><h1>Não conseguimos abrir agora</h1><p class="suave">' + esc(texto || "Confira a internet e tente de novo.") + "</p></section>" +
+              '<div class="rodape"><button class="botao" id="denovo" type="button">Tentar de novo</button></div>'
+          );
+          document.getElementById("denovo").onclick = abrir;
+        }
+
+        function resumo() {
+          var linhas = [
+            ["Nome", dados.nome],
+            ["CRM", dados.crm + "-" + dados.uf],
+            ["Especialidade", dados.especialidade || especialidade || "—"],
+            ["WhatsApp", dados.whatsapp],
+            ["E-mail", dados.email],
+          ];
+          return (
+            '<section class="cartao"><span class="selo">Iniciado pelo WhatsApp</span>' +
+            '<h1>Falta pouco para criar sua conta</h1><p class="suave">Conferimos seu CRM pelo WhatsApp. Confira os dados:</p><dl>' +
+            linhas.map(function (l) { return "<div><dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd></div>"; }).join("") +
+            "</dl></section>"
+          );
+        }
+
+        function telaEspecialidade(erro) {
+          mostrar(
+            resumo() +
+              '<form class="cartao" id="form" novalidate><label for="esp">Qual é a sua especialidade?</label>' +
+              '<input id="esp" name="especialidade" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" value="' + esc(especialidade) + '" autofocus />' +
+              '<p class="dica">O Memed pede para a receita. Ex.: Clínica médica.</p>' +
+              (erro ? '<p class="aviso erro" role="alert" style="margin-top:12px">' + esc(erro) + "</p>" : "") +
+              '<div class="rodape"><button class="botao" type="submit">Continuar</button></div></form>'
+          );
+          document.getElementById("form").onsubmit = function (e) {
+            e.preventDefault();
+            var v = document.getElementById("esp").value.replace(/\s+/g, " ").trim();
+            if (v.length < 3) return telaEspecialidade("Escreva sua especialidade (ou Clínica geral).");
+            especialidade = v.slice(0, 80);
+            telaSenha();
+          };
+        }
+
+        function telaSenha(erro) {
+          var temConta = dados.conta_existe === true;
+          mostrar(
+            resumo() +
+              '<form class="cartao" id="form" novalidate>' +
+              '<input type="email" name="email" autocomplete="username" value="' + esc(dados.email) + '" hidden readonly />' +
+              (temConta
+                ? '<p style="margin-bottom:12px">Você já tem conta no Docpede com este e-mail. Digite sua senha para concluir.</p><label for="senha">Sua senha</label>' +
+                  '<input id="senha" type="password" autocomplete="current-password" enterkeyhint="go" autofocus />'
+                : '<label for="senha">Crie uma senha</label><input id="senha" type="password" autocomplete="new-password" enterkeyhint="go" autofocus />' +
+                  '<p class="dica">Pelo menos 8 letras ou números.</p>') +
+              (erro ? '<p class="aviso erro" role="alert" style="margin-top:12px">' + esc(erro) + "</p>" : "") +
+              (temConta ? '<a class="link" href="/app/esqueci-senha" rel="noreferrer">Esqueci minha senha</a>' : "") +
+              '<div class="rodape"><button class="botao" id="enviar" type="submit">' + (temConta ? "Entrar e concluir" : "Criar minha conta") + "</button></div></form>"
+          );
+          document.getElementById("form").onsubmit = function (e) {
+            e.preventDefault();
+            var senha = document.getElementById("senha").value;
+            if (!temConta && senha.length < 8) return telaSenha("A senha precisa de pelo menos 8 letras ou números.");
+            if (!senha) return telaSenha("Digite sua senha.");
+            var botao = document.getElementById("enviar");
+            botao.disabled = true;
+            botao.textContent = temConta ? "Entrando…" : "Criando sua conta…";
+            entrar(senha, temConta);
+          };
+        }
+
+        function entrar(senha, temConta) {
+          var caminho = temConta ? "/auth/v1/token?grant_type=password" : "/auth/v1/signup";
+          pedir(caminho, { email: dados.email, password: senha }).then(function (r) {
+            var j = r.j || {};
+            if (!temConta && (r.status === 422 || r.status === 400) && /already|registered|exists/i.test(j.msg || j.error_code || j.message || "")) {
+              dados.conta_existe = true;
+              return telaSenha("Este e-mail já tem conta. Digite a senha dela.");
+            }
+            if (r.status === 0) return telaSenha("Sem conexão. Confira a internet e tente de novo.");
+            if (r.status === 429) return telaSenha("Muitas tentativas seguidas. Espere alguns minutos e tente de novo.");
+            if (!j.access_token) {
+              if (temConta) return telaSenha("A senha não confere. Tente de novo ou toque em Esqueci minha senha.");
+              if (/password/i.test(j.msg || j.error_code || "")) return telaSenha("Escolha uma senha mais forte, com letras e números.");
+              return telaSenha("Não foi possível criar a conta agora. Tente de novo.");
+            }
+            guardarSessao(j);
+            concluir(j.access_token, true);
+          });
+        }
+
+        // a sessão fica no mesmo lugar que o app usa: ao abrir o painel, já entra
+        function guardarSessao(s) {
+          try {
+            if (!s.expires_at && s.expires_in) s.expires_at = Math.floor(Date.now() / 1000) + s.expires_in;
+            localStorage.setItem("sb-" + REF + "-auth-token", JSON.stringify(s));
+          } catch (e) {
+            // sem armazenamento (modo privado de alguns navegadores): conclui mesmo assim, entra depois
+          }
+        }
+
+        function concluir(jwt, podeReabrir) {
+          mostrar('<section class="cartao" style="text-align:center"><div class="girando" aria-hidden="true"></div><p class="suave">Criando seu consultório e vinculando seu WhatsApp…</p></section>');
+          pedir("/functions/v1/recepcao", { acao: "concluir", bilhete: dados.bilhete, especialidade: especialidade }, { authorization: "Bearer " + jwt }).then(function (r) {
+            var j = r.j || {};
+            if (r.status === 200 && j.ok) return telaPronto();
+            // o link foi aberto em outra aba depois desta: pega um bilhete novo e tenta uma vez
+            if (j.erro === "link_invalido" && podeReabrir) {
+              return pedir("/functions/v1/recepcao", { acao: "abrir", codigo: codigo }).then(function (a) {
+                if (a.status === 200 && a.j && a.j.ok) { dados.bilhete = a.j.bilhete; return concluir(jwt, false); }
+                telaInvalida();
+              });
+            }
+            if (j.erro === "link_invalido") return telaInvalida();
+            mostrar(
+              '<section class="cartao"><h1>Sua conta foi criada</h1><p class="aviso alerta" role="alert" style="margin-top:8px">' +
+                esc(r.status === 0 ? "Sem conexão para concluir o vínculo." : j.erro || "Não foi possível concluir agora.") +
+                '</p><p class="suave" style="margin-top:12px">Toque em Tentar de novo. Seu link continua valendo.</p></section>' +
+                '<div class="rodape"><button class="botao" id="denovo" type="button">Tentar de novo</button></div>'
+            );
+            document.getElementById("denovo").onclick = function () { concluir(jwt, true); };
+          });
+        }
+
+        function telaPronto() {
+          try { history.replaceState(null, "", location.pathname); } catch (e) { /* sem histórico */ }
+          mostrar(
+            '<section class="cartao"><span class="selo">Pronto</span><h1>Sua conta está pronta</h1>' +
+              '<p class="suave">Seu consultório foi criado e o WhatsApp ' + esc(dados.whatsapp) + " foi vinculado ao seu CRM " + esc(dados.crm + "-" + dados.uf) + ".</p></section>" +
+              '<div class="rodape"><a class="botao" href="/app/painel" rel="noreferrer">Abrir meu painel</a></div>'
+          );
+        }
+
+        function abrir() {
+          if (!/^[A-Za-z0-9_-]{22}$/.test(codigo)) return telaInvalida();
+          mostrar('<section class="cartao" style="text-align:center"><div class="girando" aria-hidden="true"></div><p class="suave">Conferindo o seu link…</p></section>');
+          pedir("/functions/v1/recepcao", { acao: "abrir", codigo: codigo }).then(function (r) {
+            if (r.status === 200 && r.j && r.j.ok) {
+              dados = r.j;
+              return dados.especialidade ? telaSenha() : telaEspecialidade();
+            }
+            if (r.status === 404) return telaInvalida();
+            telaSemConexao(r.status === 429 ? (r.j && r.j.erro) : null);
+          });
+        }
+
+        abrir();
+      })();
+    </script>
+  </body>
+</html>
