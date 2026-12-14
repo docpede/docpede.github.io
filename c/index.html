@@ -98,6 +98,16 @@
         var REF = (URL_DO_BANCO.match(/^https:\/\/([^.]+)\./) || [])[1] || "";
         var tela = document.getElementById("tela");
         var codigo = (location.hash || "").replace(/^#/, "").trim();
+        // Um novo fragmento representa outro cadastro, nunca a mesma sessão de formulário.
+        window.addEventListener("hashchange", function () {
+          if ((location.hash || "").replace(/^#/, "").trim() !== codigo) {
+            tela.textContent = "Conferindo o novo link…";
+            location.reload();
+          }
+        });
+        window.addEventListener("pageshow", function (e) {
+          if (e.persisted) { tela.textContent = "Conferindo o seu link…"; location.reload(); }
+        });
         var dados = null; // o que o servidor devolveu ao abrir o link
         var especialidade = "";
 
@@ -118,7 +128,7 @@
           var cabecalho = { "content-type": "application/json", apikey: CHAVE };
           if (extra) for (var k in extra) cabecalho[k] = extra[k];
           return fetch(URL_DO_BANCO + caminho, {
-            method: "POST", headers: cabecalho, body: JSON.stringify(corpo), signal: controle ? controle.signal : undefined,
+            method: "POST", cache: "no-store", headers: cabecalho, body: JSON.stringify(corpo), signal: controle ? controle.signal : undefined,
           }).then(function (r) {
             clearTimeout(tempo);
             return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; });
@@ -258,7 +268,7 @@
         }
 
         function telaPronto() {
-          try { history.replaceState(null, "", location.pathname); } catch (e) { /* sem histórico */ }
+          try { history.replaceState(null, "", location.pathname); codigo = ""; } catch (e) { /* sem histórico */ }
           mostrar(
             '<section class="cartao"><span class="selo">Pronto</span><h1>Sua conta está pronta</h1>' +
               '<p class="suave">Seu consultório foi criado e o WhatsApp ' + esc(dados.whatsapp) + " foi vinculado ao seu CRM " + esc(dados.crm + "-" + dados.uf) + ".</p></section>" +
