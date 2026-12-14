@@ -908,6 +908,76 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
+  
+    /* Refinamento editorial mobile: mesma estrutura, conteúdo e ativos do desktop. */
+    @media (max-width: 899px) {
+      :root { --lado: clamp(18px, 5vw, 32px); }
+      section { padding: 64px 0; }
+      h2 { font-size: clamp(30px, 7.8vw, 44px); line-height: 1.12; letter-spacing: -.04em; text-wrap: balance; }
+      .lead { font-size: 16px; line-height: 1.6; }
+      .rotulo { font-size: 13px; margin-bottom: 10px; }
+      header.topo::before { background: rgba(248,247,244,.94); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+      header.topo.andando::before { height: 100%; }
+      header.topo.andando .w, header.topo.andando .logo, header.topo.andando .topo-acoes { transform: none; }
+      header.topo.no-escuro::before { background: rgba(0,0,0,.92); }
+      .topo-acoes .btn.pequeno { min-height: 44px; border-radius: 999px; padding-inline: 12px; }
+      .abertura { padding: 44px 0 48px; text-align: center; }
+      .abertura .duas { grid-template-columns: minmax(0,1fr); gap: 18px; margin-top: 0; }
+      .abertura h1 { font-size: clamp(35px, 9.5vw, 60px); line-height: 1.05; letter-spacing: -.05em; max-width: 14em; margin-inline: auto; text-wrap: balance; }
+      .abertura .sub { font-size: 16px; line-height: 1.55; max-width: 34em; margin-inline: auto; }
+      .abertura .chip-novo { max-width: 100%; white-space: normal; font-size: 12px; line-height: 1.4; }
+      .abertura .acoes { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 24px; }
+      .abertura .acoes .btn { width: auto; max-width: 100%; min-height: 48px; padding: 0 24px; border-radius: 999px; font-size: 15px; }
+      .abertura .acoes .btn.claro { background: transparent; border-color: transparent; box-shadow: none; color: var(--verde-texto); min-height: 44px; }
+      .abertura .nota { margin-top: 8px; font-size: 12px; }
+      .abertura .acesso-medico { margin-inline: auto; font-size: 12px; }
+      .abertura .conversar { display: block; text-align: center; font-size: 13px; }
+      .noite { padding: 0 0 56px; }
+      .noite::before { opacity: .35; animation: none; }
+      .visor { margin-top: 24px; border-radius: 24px; box-shadow: none; }
+      .vis-palco { height: clamp(320px, 95vw, 480px); }
+      .vis-cena { padding: 14px 10px; }
+      .visor .cena-0 > .tela.em3d { left: 0; right: 20%; top: 8px; bottom: 8px; }
+      .visor .cena-0 > .fone.em3d { right: 5%; bottom: 10%; height: min(58%, 280px); }
+      .visor .vis-cena > .fone.em3d:only-child, .visor .vis-marca:has(.em3d) { height: min(88%, 400px); }
+      .vis-tabs-mob { padding: 6px 12px; gap: 6px; scroll-padding-inline: 12px; }
+      .vis-tabs-mob button { height: 44px; padding-inline: 14px; }
+      .vis-menu ul { padding-inline: 12px; }
+      .vis-item { border-radius: 16px; }
+      .vis-det p { font-size: 14px; line-height: 1.55; }
+      .vis-fechar { width: 44px; height: 44px; }
+      section.cine.anima { height: 340vh; }
+      .cine-palco { padding: 56px var(--lado); gap: 28px; }
+      .cine-camera { max-width: 100%; }
+      .cine:not(.anima) .cine-cel { width: min(280px, 76vw); height: auto; aspect-ratio: 320 / 660; }
+      .cine-fim h3 { font-size: clamp(30px, 8vw, 44px); margin-bottom: 20px; }
+      .trilho { gap: 12px; }
+      .papel { box-shadow: none; border-radius: 22px; }
+      .passos { gap: 12px; }
+      .passo { box-shadow: none; border-radius: 22px; padding: 22px; }
+      .bento .cartao { box-shadow: none; border-radius: 24px; }
+      .recurso { grid-template-columns: minmax(0,1fr); gap: 24px; }
+      .recurso + .recurso { margin-top: 56px; }
+      .palco, .palco.dupla { border-radius: 24px; padding: 20px 12px; }
+      .video-moldura { padding: 6px; border-radius: 20px; }
+      .tela-video.em3d { width: 100%; }
+      .seg-grade { margin-top: 28px; }
+      .plano { padding: 26px 22px; border-radius: 24px; box-shadow: none; }
+      .plano .btn, .sem-risco .acoes .btn, .cartao-fecho .acoes .btn { border-radius: 999px; }
+      .plano li { line-height: 1.5; }
+      .faq { gap: 8px; }
+      .faq details { border-radius: 16px; }
+      .cartao-fecho { padding: 40px 20px; }
+      footer { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 380px) {
+      .topo-acoes { gap: 2px; }
+      .topo-acoes .btn.pequeno { padding-inline: 9px; font-size: 12px; }
+      .abertura h1 { font-size: clamp(31px, 9.5vw, 36px); }
+      .vis-palco { height: 320px; }
+      .plano { padding-inline: 18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1839,7 +1909,7 @@
   // MacBook e iPhone 3D no resto da página (sem WebGL, ficam as molduras de antes)
   (function () {
     var alvos = document.querySelectorAll(".fone, .visor .tela, .tela-video, .cine-quadro");
-    if (calmo || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || (navigator.connection && navigator.connection.saveData) || !alvos.length || !("IntersectionObserver" in window)) return;
+    if (calmo || (navigator.connection && navigator.connection.saveData) || !alvos.length || !("IntersectionObserver" in window)) return;
     var ja = false, o = new IntersectionObserver(function (es) {
       if (ja || !es.some(function (e) { return e.isIntersecting; })) return;
       ja = true; o.disconnect();
