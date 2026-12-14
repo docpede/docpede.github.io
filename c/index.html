@@ -45,6 +45,7 @@
       .topo { background: var(--perola); padding: 20px 20px 28px; }
       .marca { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--acao-texto); }
       main { width: 100%; max-width: 440px; margin: -16px auto 0; padding: 0 16px 24px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+      form { display: flex; flex-direction: column; gap: 16px; flex: 1; }
       .cartao { background: var(--superficie); border: 1px solid var(--linha); border-radius: 28px; padding: 22px; }
       h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
       p { margin: 0; }
@@ -52,7 +53,7 @@
       .selo { display: inline-block; background: #067a48; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
       dl { margin: 16px 0 0; display: grid; gap: 10px; }
       dl div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--linha); padding-top: 10px; }
-      dt { color: var(--texto-2); }
+      dt { color: var(--texto-2); white-space: nowrap; }
       dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
       label { display: block; font-weight: 600; margin: 4px 0 8px; }
       input {
@@ -161,11 +162,11 @@
         function telaEspecialidade(erro) {
           mostrar(
             resumo() +
-              '<form class="cartao" id="form" novalidate><label for="esp">Qual é a sua especialidade?</label>' +
+              '<form id="form" novalidate><div class="cartao"><label for="esp">Qual é a sua especialidade?</label>' +
               '<input id="esp" name="especialidade" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" value="' + esc(especialidade) + '" autofocus />' +
               '<p class="dica">O Memed pede para a receita. Ex.: Clínica médica.</p>' +
               (erro ? '<p class="aviso erro" role="alert" style="margin-top:12px">' + esc(erro) + "</p>" : "") +
-              '<div class="rodape"><button class="botao" type="submit">Continuar</button></div></form>'
+              '</div><div class="rodape"><button class="botao" type="submit">Continuar</button></div></form>'
           );
           document.getElementById("form").onsubmit = function (e) {
             e.preventDefault();
@@ -180,7 +181,7 @@
           var temConta = dados.conta_existe === true;
           mostrar(
             resumo() +
-              '<form class="cartao" id="form" novalidate>' +
+              '<form id="form" novalidate><div class="cartao">' +
               '<input type="email" name="email" autocomplete="username" value="' + esc(dados.email) + '" hidden readonly />' +
               (temConta
                 ? '<p style="margin-bottom:12px">Você já tem conta no Docpede com este e-mail. Digite sua senha para concluir.</p><label for="senha">Sua senha</label>' +
@@ -189,7 +190,7 @@
                   '<p class="dica">Pelo menos 8 letras ou números.</p>') +
               (erro ? '<p class="aviso erro" role="alert" style="margin-top:12px">' + esc(erro) + "</p>" : "") +
               (temConta ? '<a class="link" href="/app/esqueci-senha" rel="noreferrer">Esqueci minha senha</a>' : "") +
-              '<div class="rodape"><button class="botao" id="enviar" type="submit">' + (temConta ? "Entrar e concluir" : "Criar minha conta") + "</button></div></form>"
+              '</div><div class="rodape"><button class="botao" id="enviar" type="submit">' + (temConta ? "Entrar e concluir" : "Criar minha conta") + "</button></div></form>"
           );
           document.getElementById("form").onsubmit = function (e) {
             e.preventDefault();
