@@ -20,8 +20,16 @@ Página de vendas do Docpede, em https://docpede.com.br: um arquivo só (`index.
 ## Página para secretárias e calculadora
 
 - `secretarias/`: página para a secretária apresentar o Docpede ao médico (ver `secretarias/README.md`).
-- `componentes/`: calculadora de tempo (página inicial em `#calculadora` e na página das secretárias) e a folha "Mensagem para o médico". Testes: `node --test componentes/calculo.test.js`.
+- `componentes/`: calculadora de tempo (página inicial, secretárias e clínicas, em `#calculadora`), a folha "Mensagem para o médico" e o preço do Docpede Clínicas. Testes: `node --test componentes/*.test.js`.
 - `3d/`: depois de mudar um `*.src.js`, montar de novo o `docpede3d.js` (esbuild com three@0.187.0, `--bundle --format=esm --minify`).
+
+## Docpede Clínicas (`para-clinicas/`)
+
+- Página de vendas para clínicas com vários médicos, em `docpede.com.br/para-clinicas/`. Feita à mão (não vem mais do `blog-src`). Como funciona por dentro: `para-clinicas/README.md`.
+- A página inicial tem o menu "Soluções", a linha "Tem uma clínica?", a seção `#docpede-clinicas` e a faixa abaixo dos planos; todos levam para lá.
+- O preço (R$ 247 até 5 médicos, R$ 39 por médico a mais, anual = 10 mensalidades) mora em `componentes/precoClinica.js`, com teste. A mesma regra está no sistema, em `supabase/functions/_compartilhado/planos.ts`: mudou uma, muda a outra.
+- Testes de tudo dos componentes: `node --test componentes/*.test.js`.
+- O `3d/aparelhos.src.js` aceita `<canvas>` como tela e os atributos `data-ry`, `data-rx` (inclinação) e `data-girar` (o celular dá uma volta na troca). Mudou, monte de novo o `docpede3d.js`.
 
 ## O painel da administração (`painel/`)
 
