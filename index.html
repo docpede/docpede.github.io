@@ -983,6 +983,49 @@
       .plano { padding-inline: 18px; }
     }
 
+
+    /* Soluções (menu do topo) e Docpede Clínicas: entrada discreta, sem tirar o foco do médico que atende sozinho */
+    .solucoes { position: relative; }
+    .solucoes > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; }
+    .solucoes > summary:hover { color: var(--tinta); background: rgba(14,21,18,.05); }
+    .solucoes > summary::-webkit-details-marker, .menu-mob > summary::-webkit-details-marker { display: none; }
+    .solucoes > summary svg { width: 16px; height: 16px; transition: transform .25s; }
+    .solucoes[open] > summary svg { transform: rotate(180deg); }
+    header.topo nav.links .menu-sol { position: absolute; left: -8px; top: calc(100% + 10px); width: 340px; padding: 8px; border-radius: 22px; background: #fff; border: 1px solid var(--linha); box-shadow: 0 24px 50px -24px rgba(14,21,18,.35); display: grid; gap: 2px; }
+    header.topo nav.links .menu-sol a { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; color: var(--tinta); background: none; }
+    header.topo nav.links .menu-sol a:hover { background: var(--fundo); color: var(--tinta); }
+    .menu-sol b { font-size: 15px; }
+    .menu-sol span { font-size: 13.5px; font-weight: 500; color: var(--tinta-3); }
+    header.topo.no-escuro .solucoes > summary, header.topo.no-escuro .menu-mob > summary { color: #F4F2EE; }
+    .menu-mob > summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--tinta); }
+    .menu-mob > summary svg { width: 24px; height: 24px; }
+    .menu-mob-painel { position: absolute; left: 0; right: 0; top: 100%; padding: 8px max(var(--lado), env(safe-area-inset-left)) 18px; background: #fff; border-bottom: 1px solid var(--linha); box-shadow: 0 24px 40px -28px rgba(14,21,18,.4); display: grid; max-height: calc(100dvh - 60px); overflow: auto; }
+    .menu-mob-painel p { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-3); padding: 14px 4px 4px; margin: 0; }
+    .menu-mob-painel a { display: flex; align-items: center; min-height: 48px; padding: 0 4px; font-size: 17px; font-weight: 600; text-decoration: none; color: var(--tinta); border-bottom: 1px solid #EFEDE7; }
+    @media (min-width: 900px) { .menu-mob { display: none; } }
+    @media (max-width: 899px) { header.topo .w { position: relative; } }
+    @media (max-width: 374px) { .topo-acoes .entrar-topo { display: none; } }
+    .abertura .para-clinicas { margin-top: 10px; font-size: 14.5px; }
+    .abertura .para-clinicas a { display: inline-flex; align-items: center; min-height: 44px; color: var(--verde-texto); font-weight: 700; text-underline-offset: 4px; }
+    .clinicas-chamada { padding-top: 24px; }
+    .cc-cartao { display: grid; gap: 28px; align-items: center; padding: 32px 22px 0; border-radius: 32px; background: #fff; border: 1px solid var(--linha); overflow: hidden; }
+    .cc-texto .selo-cc { display: inline-flex; padding: 6px 14px; border: 1px solid #CFE9DB; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--verde-texto); margin: 0 0 18px; }
+    .cc-texto h2 { max-width: 13em; text-wrap: balance; }
+    .cc-texto .lead { margin-top: 16px; }
+    .cc-texto .btn { margin-top: 26px; }
+    .cc-cartao .palco { border: 0; border-radius: 24px 24px 0 0; min-height: 0; }
+    .cc-cartao .exemplo-cc { margin: 0; padding: 10px 0 16px; text-align: center; font-size: 13px; color: var(--tinta-3); }
+    .faixa-clinicas { display: grid; gap: 14px; align-items: center; margin-top: 28px; padding: 24px; border-radius: 24px; background: #fff; border: 1px solid var(--linha); }
+    .faixa-clinicas .fc-nome { font-size: 18px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+    .faixa-clinicas .fc-para { font-size: 15px; color: var(--tinta-2); margin: 2px 0 0; }
+    .faixa-clinicas .fc-preco { font-size: 18px; font-weight: 700; margin: 0; white-space: nowrap; }
+    .faixa-clinicas .fc-preco small { display: block; font-size: 14px; font-weight: 500; color: var(--tinta-3); }
+    @media (min-width: 900px) {
+      .cc-cartao { grid-template-columns: 1fr 1fr; gap: 40px; padding: 48px 0 0 56px; }
+      .cc-cartao .palco { border-radius: 24px 0 0 0; padding-top: 36px; }
+      .faixa-clinicas { grid-template-columns: 1fr auto auto; gap: 32px; padding: 22px 28px; }
+    }
+    @media (max-width: 899px) { .faixa-clinicas .btn { width: 100%; } }
   </style>
   <link rel="stylesheet" href="/componentes/componentes.css" media="print" onload="this.media=&#39;all&#39;" />
   <noscript><link rel="stylesheet" href="/componentes/componentes.css" /></noscript>
@@ -1024,14 +1067,39 @@
       docpede
     </a>
     <nav class="links" aria-label="Seções">
+      <details class="solucoes">
+        <summary>Soluções<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="menu-sol">
+          <a href="/"><b>Para médicos</b><span>O consultório de um médico, com a sua marca</span></a>
+          <a href="/para-clinicas/"><b>Para clínicas</b><span>Vários médicos, uma clínica, um painel</span></a>
+          <a href="/secretarias/"><b>Para secretárias</b><span>Os pedidos organizados ao lado do médico</span></a>
+          <a href="#especialidades"><b>Especialidades</b><span>Psiquiatria, endocrinologia, cardiologia e mais</span></a>
+        </div>
+      </details>
       <a href="#como-funciona">Como funciona</a>
       <a href="#planos">Planos</a>
       <a href="#perguntas">Perguntas</a>
       <a href="/blog/">Blog</a>
     </nav>
     <div class="topo-acoes">
-      <a class="btn texto pequeno" href="/app/entrar">Entrar</a>
+      <a class="btn texto pequeno entrar-topo" href="/app/entrar">Entrar</a>
       <a class="btn pequeno" href="/app/criar-conta"><span class="so-mob">Testar grátis</span><span class="so-pc-inline">Testar 14 dias grátis</span></a>
+      <details class="menu-mob">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <nav class="menu-mob-painel" aria-label="Menu">
+          <p>Soluções</p>
+          <a href="/">Para médicos</a>
+          <a href="/para-clinicas/">Para clínicas</a>
+          <a href="/secretarias/">Para secretárias</a>
+          <a href="#especialidades">Especialidades</a>
+          <p>Nesta página</p>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#planos">Planos</a>
+          <a href="#perguntas">Perguntas</a>
+          <a href="/blog/">Blog</a>
+          <a href="/app/entrar">Entrar</a>
+        </nav>
+      </details>
     </div>
   </div>
 </header>
@@ -1052,6 +1120,7 @@
             <a class="btn claro" href="#planos">Ver planos</a>
           </div>
           <p class="nota">14 dias grátis · Sem cartão · Sem fidelidade</p><p class="nota acesso-medico">Exclusivo para médicos com CRM ativo. Seus pacientes não precisam baixar um app.</p>
+          <p class="nota para-clinicas"><a href="/para-clinicas/">Tem uma clínica? Conheça o Docpede Clínicas&nbsp;→</a></p>
           <p class="conversar"><a href="#como-funciona">Veja como funciona</a> ou <a href="https://ig.me/m/doc.pede" rel="noopener">chame no Instagram</a>.</p>
         </div>
       </div>
@@ -1473,11 +1542,28 @@
 
   
 
-  <section class="esp" aria-labelledby="esp-titulo" style="padding-bottom:56px">
+  <section class="esp" id="especialidades" aria-labelledby="esp-titulo" style="padding-bottom:56px">
     <p class="rotulo" id="esp-titulo" style="text-align:center">Para quem renova receita todo mês</p>
     <div class="marquee">
       <a href="/para-psiquiatras/">Psiquiatria</a><a href="/para-endocrinologistas/">Endocrinologia</a><a href="/para-cardiologistas/">Cardiologia</a><a href="/para-clinica-medica/">Clínica médica</a><a href="/para-neurologistas/">Neurologia</a><a href="/para-clinicas/">Clínicas</a><span class="p">Dermatologia</span><span class="p">Ginecologia</span><span class="p">Geriatria</span><span class="p">Pediatria</span>
       <a href="/para-psiquiatras/" aria-hidden="true" tabindex="-1">Psiquiatria</a><a href="/para-endocrinologistas/" aria-hidden="true" tabindex="-1">Endocrinologia</a><a href="/para-cardiologistas/" aria-hidden="true" tabindex="-1">Cardiologia</a><a href="/para-clinica-medica/" aria-hidden="true" tabindex="-1">Clínica médica</a><a href="/para-neurologistas/" aria-hidden="true" tabindex="-1">Neurologia</a><a href="/para-clinicas/" aria-hidden="true" tabindex="-1">Clínicas</a><span class="p" aria-hidden="true">Dermatologia</span><span class="p" aria-hidden="true">Ginecologia</span><span class="p" aria-hidden="true">Geriatria</span><span class="p" aria-hidden="true">Pediatria</span>
+    </div>
+  </section>
+
+  <section class="clinicas-chamada" id="docpede-clinicas" aria-labelledby="clinicas-titulo">
+    <div class="w">
+      <div class="cc-cartao" data-r>
+        <div class="cc-texto">
+          <p class="selo-cc">Docpede Clínicas</p>
+          <h2 id="clinicas-titulo">Vários médicos. Uma clínica. Tudo conectado.</h2>
+          <p class="lead">Centralize os pedidos da sua equipe e ofereça aos pacientes uma experiência digital com a identidade da sua clínica.</p>
+          <a class="btn" href="/para-clinicas/">Conhecer o Docpede Clínicas&nbsp;→</a>
+        </div>
+        <div>
+          <div class="palco dupla"><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/clinicas/portal-valecor.webp" width="480" height="987" alt="Portal do paciente de uma clínica de cardiologia fictícia, com a cor e o logotipo da clínica" loading="lazy"></div><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/clinicas/portal-calmaris.webp" width="480" height="987" alt="Portal do paciente de uma clínica de psiquiatria fictícia, com a cor e o logotipo da clínica" loading="lazy"></div></div>
+          <p class="exemplo-cc">Clínicas fictícias.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1528,6 +1614,11 @@
       </div>
       <p class="nos-dois"><strong>Nos dois planos:</strong> quadro, acompanhamento de retornos, anamnese, evolução, avisos e exportação dos seus dados. Sem taxa de implantação.</p>
       <p class="nos-dois"><span class="selo novo">Novo</span> <a href="#cobrar">Cobre pelos pedidos direto pelo app</a>, com taxa de 5% por pagamento.</p>
+      <div class="faixa-clinicas" data-r>
+        <div><p class="fc-nome">Docpede Clínicas</p><p class="fc-para">Para equipes com vários médicos e uma identidade própria.</p></div>
+        <p class="fc-preco">A partir de R$ 247/mês<small>Até 5 médicos incluídos.</small></p>
+        <a class="btn claro" href="/para-clinicas/#preco">Conhecer a solução</a>
+      </div>
     </div>
   </section>
 
@@ -1578,7 +1669,7 @@
       <nav aria-label="Produto"><p class="t">Produto</p><ul>
         <li><a href="#como-funciona">Como funciona</a></li><li><a href="#agenda">Calendário de acompanhamento</a></li><li><a href="#evolucao">Evolução da consulta</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#calculadora">Calculadora de tempo</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul></nav>
       <nav aria-label="Para quem"><p class="t">Para quem</p><ul>
-        <li><a href="/secretarias/">Para secretárias</a></li><li><a href="/para-psiquiatras/">Psiquiatras</a></li><li><a href="/para-endocrinologistas/">Endocrinologistas</a></li><li><a href="/para-cardiologistas/">Cardiologistas</a></li><li><a href="/para-clinica-medica/">Clínica médica</a></li><li><a href="/para-neurologistas/">Neurologistas</a></li><li><a href="/para-clinicas/">Clínicas</a></li></ul></nav>
+        <li><a href="/para-clinicas/">Docpede Clínicas</a></li><li><a href="/secretarias/">Para secretárias</a></li><li><a href="/para-psiquiatras/">Psiquiatras</a></li><li><a href="/para-endocrinologistas/">Endocrinologistas</a></li><li><a href="/para-cardiologistas/">Cardiologistas</a></li><li><a href="/para-clinica-medica/">Clínica médica</a></li><li><a href="/para-neurologistas/">Neurologistas</a></li></ul></nav>
       <nav aria-label="Conteúdo e conta"><p class="t">Conteúdo e conta</p><ul>
         <li><a href="/blog/">Blog</a></li><li><a href="/blog/atestado-medico-regras-cfm-2382-2024/">Atestado médico: regras do CFM</a></li><li><a href="/blog/receita-digital-controlada-azul-amarela-rdc-1000-2025/">Receita digital de controlados</a></li><li><a href="/privacidade/">Política de Privacidade</a></li><li><a href="/termos/">Termos de Uso</a></li><li><a href="/app/entrar">Entrar</a></li><li><a href="/app/criar-conta">Criar conta</a></li><li><a href="https://wa.me/5543988253158" rel="noopener" target="_blank">Falar no WhatsApp</a></li></ul></nav>
     </div>
@@ -2090,6 +2181,21 @@
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(dados);
   });
+
+  // Soluções e menu do celular: fecham ao tocar fora, ao escolher um link e com Esc; quem vai às clínicas é anotado
+  (function () {
+    var menus = Array.prototype.slice.call(document.querySelectorAll("details.solucoes, details.menu-mob"));
+    document.addEventListener("click", function (e) {
+      menus.forEach(function (m) { if (m.open && (!m.contains(e.target) || (e.target.closest && e.target.closest("a")))) m.open = false; });
+      var a = e.target.closest && e.target.closest('a[href^="/para-clinicas/"]');
+      if (a) { var sec = a.closest("section, header, footer"); window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "landing_clinicas", secao: sec ? (sec.id || sec.classList[0] || sec.tagName.toLowerCase()) : "pagina" }); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector("summary").focus(); } });
+    });
+    menus.forEach(function (m) { m.addEventListener("toggle", function () { if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; }); }); });
+  })();
 </script>
 </body>
 </html>
