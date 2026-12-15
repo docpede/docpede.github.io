@@ -156,6 +156,13 @@
     .cabeca .lead { align-self: end; }
     .leia-mais { margin-top: 16px; font-size: 15.5px; font-weight: 600; }
     .leia-mais a { color: var(--verde-texto); text-underline-offset: 4px; }
+    .papel .leia-mais.papel-mais { margin: 10px 10px 0; font-size: 14.5px; }
+    .papel-mais a { display: inline-flex; align-items: center; min-height: 44px; }
+    /* Calculadora de tempo (o componente e o estilo vêm de /componentes/, só quando a seção chega perto) */
+    .js [data-calculadora]:not(.pronta) { min-height: 1480px; }
+    @media (min-width: 900px) { .js [data-calculadora]:not(.pronta) { min-height: 1180px; } }
+    .calc-exemplo { padding: 28px; border-radius: 28px; background: #fff; border: 1px solid var(--linha); font-size: 17px; color: var(--tinta-2); }
+    .calc-exemplo strong { color: var(--tinta); }
     .escuro .leia-mais a { color: #7CF0B8; }
     .grad { background: linear-gradient(90deg, #05603A 0%, #08925A 55%, #0BA360 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -669,6 +676,7 @@
       .papel svg.iso { width: 100%; height: 100%; }
       .papel h3 { font-size: 17px; margin: 0; align-self: end; }
       .papel p { font-size: 14.5px; line-height: 1.5; margin: 0; align-self: start; }
+      .papel .leia-mais.papel-mais { grid-column: 2; margin: -4px 0 -10px; }
 
       /* Como funciona: passos arejados */
       .passos { gap: 16px; }
@@ -976,6 +984,8 @@
     }
 
   </style>
+  <link rel="stylesheet" href="/componentes/componentes.css" media="print" onload="this.media=&#39;all&#39;" />
+  <noscript><link rel="stylesheet" href="/componentes/componentes.css" /></noscript>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1202,6 +1212,7 @@
           <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="0" y="70" width="100" height="57"/><use href="#cubo" x="100" y="70" width="100" height="57"/><use href="#cubo-v" x="50" y="40" width="100" height="57"/><use href="#cubo" x="50" y="100" width="100" height="57"/></svg></div>
           <h3>Secretária</h3>
           <p>Organiza os pedidos e fala com o paciente, sem custo extra.</p>
+          <p class="leia-mais papel-mais"><a href="/secretarias/">Página para secretárias</a></p>
         </article>
         <article class="papel">
           <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><rect x="30" y="30" width="86" height="140" rx="14" fill="#fff" stroke="#C5D1CB" stroke-width="2"/><rect x="50" y="22" width="86" height="140" rx="14" fill="#fff" stroke="#C5D1CB" stroke-width="2"/><rect x="70" y="14" width="86" height="140" rx="14" fill="#0BA360"/><rect x="86" y="40" width="40" height="8" rx="4" fill="rgba(255,255,255,.9)"/><rect x="86" y="58" width="54" height="6" rx="3" fill="rgba(255,255,255,.5)"/><rect x="86" y="72" width="46" height="6" rx="3" fill="rgba(255,255,255,.5)"/><rect x="86" y="118" width="54" height="22" rx="8" fill="#fff"/></svg></div>
@@ -1281,6 +1292,18 @@
         </article>
       </div>
       <ul class="chips" data-r><li>Prescrição pelo Memed</li><li>Ficha do paciente</li><li>Respostas prontas</li><li>CID-10</li><li>Resumo do mês</li><li>Avisos no celular</li><li>Prazos por tipo de pedido</li><li>Exportação dos dados</li></ul>
+    </div>
+  </section>
+
+  <section id="calculadora" class="calculadora" aria-labelledby="calc-titulo">
+    <div class="w">
+      <div class="cabeca" data-r>
+        <div><p class="rotulo">Calculadora de tempo</p><h2 id="calc-titulo">Quanto tempo o WhatsApp está consumindo do seu consultório?</h2></div>
+        <p class="lead">Faça uma simulação rápida e descubra quanto tempo sua equipe dedica aos pedidos dos pacientes.</p>
+      </div>
+      <div class="calc" data-calculadora="geral">
+        <p class="calc-exemplo">Exemplo: com <strong>20 pedidos por dia</strong>, <strong>3 minutos</strong> para organizar cada um e <strong>22 dias</strong> de trabalho no mês, são <strong>22 horas por mês</strong> dedicadas aos pedidos dos pacientes (quase 3 dias de trabalho) e <strong>264 horas por ano</strong>, o equivalente a 33 jornadas de 8 horas.</p>
+      </div>
     </div>
   </section>
 
@@ -1553,9 +1576,9 @@
         <p><a href="https://www.instagram.com/doc.pede/" rel="noopener">Instagram @doc.pede</a></p>
       </div>
       <nav aria-label="Produto"><p class="t">Produto</p><ul>
-        <li><a href="#como-funciona">Como funciona</a></li><li><a href="#agenda">Calendário de acompanhamento</a></li><li><a href="#evolucao">Evolução da consulta</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul></nav>
+        <li><a href="#como-funciona">Como funciona</a></li><li><a href="#agenda">Calendário de acompanhamento</a></li><li><a href="#evolucao">Evolução da consulta</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#calculadora">Calculadora de tempo</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul></nav>
       <nav aria-label="Para quem"><p class="t">Para quem</p><ul>
-        <li><a href="/para-psiquiatras/">Psiquiatras</a></li><li><a href="/para-endocrinologistas/">Endocrinologistas</a></li><li><a href="/para-cardiologistas/">Cardiologistas</a></li><li><a href="/para-clinica-medica/">Clínica médica</a></li><li><a href="/para-neurologistas/">Neurologistas</a></li><li><a href="/para-clinicas/">Clínicas</a></li></ul></nav>
+        <li><a href="/secretarias/">Para secretárias</a></li><li><a href="/para-psiquiatras/">Psiquiatras</a></li><li><a href="/para-endocrinologistas/">Endocrinologistas</a></li><li><a href="/para-cardiologistas/">Cardiologistas</a></li><li><a href="/para-clinica-medica/">Clínica médica</a></li><li><a href="/para-neurologistas/">Neurologistas</a></li><li><a href="/para-clinicas/">Clínicas</a></li></ul></nav>
       <nav aria-label="Conteúdo e conta"><p class="t">Conteúdo e conta</p><ul>
         <li><a href="/blog/">Blog</a></li><li><a href="/blog/atestado-medico-regras-cfm-2382-2024/">Atestado médico: regras do CFM</a></li><li><a href="/blog/receita-digital-controlada-azul-amarela-rdc-1000-2025/">Receita digital de controlados</a></li><li><a href="/privacidade/">Política de Privacidade</a></li><li><a href="/termos/">Termos de Uso</a></li><li><a href="/app/entrar">Entrar</a></li><li><a href="/app/criar-conta">Criar conta</a></li><li><a href="https://wa.me/5543988253158" rel="noopener" target="_blank">Falar no WhatsApp</a></li></ul></nav>
     </div>
@@ -1914,6 +1937,19 @@
     }, { rootMargin: "100px 0px" });
     function observar() { alvos.forEach(function (a) { o.observe(a); }); }
     if (document.readyState === "complete") observar(); else window.addEventListener("load", observar);
+  })();
+
+  // Calculadora de tempo: o código só é baixado quando a seção está chegando (ou quando o link já vem com #calculadora)
+  (function () {
+    var calc = document.querySelector("[data-calculadora]");
+    if (!calc) return;
+    var carregar = function () { import("/componentes/calculadora.js").catch(function () { calc.classList.add("pronta"); }); };
+    if (location.hash === "#calculadora" || !("IntersectionObserver" in window)) return carregar();
+    var o = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      o.disconnect(); carregar();
+    }, { rootMargin: "900px 0px" });
+    o.observe(calc);
   })();
 
   // Papéis: setas do carrossel

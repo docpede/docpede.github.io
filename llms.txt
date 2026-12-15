@@ -6,6 +6,8 @@
 - [Página inicial](https://docpede.com.br/): o que o Docpede faz, recursos, segurança, planos e perguntas frequentes
 - [Política de Privacidade](https://docpede.com.br/privacidade/): como os dados são tratados
 - [Termos de Uso](https://docpede.com.br/termos/): regras de uso, planos e responsabilidades
+- [Docpede para secretárias](https://docpede.com.br/secretarias/): como a secretária organiza os pedidos dos pacientes num painel, ao lado do médico, e como apresentar o Docpede a ele
+- [Calculadora de tempo](https://docpede.com.br/#calculadora): simulação de quanto tempo o consultório dedica aos pedidos dos pacientes por mês e por ano
 
 ## Para cada especialidade
 - [Sistema para cardiologistas: renovação de receita, pedidos de exame e atestados pelo celular](https://docpede.com.br/para-cardiologistas/): Como o Docpede organiza a renovação de receita, os pedidos de exame e os atestados do consultório de cardiologia, com regras de renovação e prazo por tipo de pedido.

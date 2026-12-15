@@ -92,6 +92,7 @@ const rodape = `<footer>
         <li><a href="/#agenda">Calendário de acompanhamento</a></li>
         <li><a href="/#evolucao">Evolução da consulta</a></li>
         <li><a href="/#seguranca">Segurança</a></li>
+        <li><a href="/#calculadora">Calculadora de tempo</a></li>
         <li><a href="/#planos">Planos</a></li>
         <li><a href="/#perguntas">Perguntas</a></li>
       </ul>
@@ -99,6 +100,7 @@ const rodape = `<footer>
     <nav aria-label="Para quem">
       <p class="rodape-titulo">Para quem</p>
       <ul>
+        <li><a href="/secretarias/">Para secretárias</a></li>
 ${especialidades.map((e) => `        <li><a href="/${e.slug}/">${esc(e.rotulo)}</a></li>`).join("\n")}
       </ul>
     </nav>
@@ -383,9 +385,10 @@ ${posts.map((p) => `    <item>
 const ultimoPost = posts.reduce((m, p) => (p.atualizado > m ? p.atualizado : m), "2000-01-01");
 const ultimo = especialidades.reduce((m, e) => (e.atualizado > m ? e.atualizado : m), ultimoPost);
 const fixas = [
-  { loc: `${SITE}/`, lastmod: ultimo > "2026-12-12" ? ultimo : "2026-12-12" },
+  { loc: `${SITE}/`, lastmod: ultimo > "2026-12-15" ? ultimo : "2026-12-15" },
   { loc: `${SITE}/privacidade/`, lastmod: "2026-12-07" },
   { loc: `${SITE}/termos/`, lastmod: "2026-12-12" },
+  { loc: `${SITE}/secretarias/`, lastmod: "2026-12-15" },
   ...especialidades.map((e) => ({ loc: `${SITE}/${e.slug}/`, lastmod: e.atualizado })),
   { loc: urlBlog, lastmod: ultimoPost },
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: p.atualizado })),
@@ -408,6 +411,8 @@ fs.writeFileSync(path.join(RAIZ, "llms.txt"), `# Docpede
 - [Página inicial](${SITE}/): o que o Docpede faz, recursos, segurança, planos e perguntas frequentes
 - [Política de Privacidade](${SITE}/privacidade/): como os dados são tratados
 - [Termos de Uso](${SITE}/termos/): regras de uso, planos e responsabilidades
+- [Docpede para secretárias](${SITE}/secretarias/): como a secretária organiza os pedidos dos pacientes num painel, ao lado do médico, e como apresentar o Docpede a ele
+- [Calculadora de tempo](${SITE}/#calculadora): simulação de quanto tempo o consultório dedica aos pedidos dos pacientes por mês e por ano
 
 ## Para cada especialidade
 ${especialidades.map((e) => `- [${e.titulo}](${SITE}/${e.slug}/): ${e.descricao}`).join("\n")}
