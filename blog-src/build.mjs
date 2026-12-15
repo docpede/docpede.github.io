@@ -100,6 +100,7 @@ const rodape = `<footer>
     <nav aria-label="Para quem">
       <p class="rodape-titulo">Para quem</p>
       <ul>
+        <li><a href="/para-clinicas/">Docpede Clínicas</a></li>
         <li><a href="/secretarias/">Para secretárias</a></li>
 ${especialidades.map((e) => `        <li><a href="/${e.slug}/">${esc(e.rotulo)}</a></li>`).join("\n")}
       </ul>
@@ -306,6 +307,7 @@ ${faq.map((q) => `          <details><summary>${esc(q.p)}</summary><p>${esc(q.r)
           <h2>Para outras especialidades</h2>
           <ul>
 ${outras.map((o) => `            <li><a href="/${o.slug}/">Sistema para ${esc(o.rotulo.toLowerCase())}</a></li>`).join("\n")}
+            <li><a href="/para-clinicas/">Docpede Clínicas, para clínicas com vários médicos</a></li>
           </ul>
         </section>
       </article>
@@ -389,6 +391,7 @@ const fixas = [
   { loc: `${SITE}/privacidade/`, lastmod: "2026-12-07" },
   { loc: `${SITE}/termos/`, lastmod: "2026-12-12" },
   { loc: `${SITE}/secretarias/`, lastmod: "2026-12-15" },
+  { loc: `${SITE}/para-clinicas/`, lastmod: "2026-12-15" },
   ...especialidades.map((e) => ({ loc: `${SITE}/${e.slug}/`, lastmod: e.atualizado })),
   { loc: urlBlog, lastmod: ultimoPost },
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: p.atualizado })),
@@ -412,6 +415,7 @@ fs.writeFileSync(path.join(RAIZ, "llms.txt"), `# Docpede
 - [Política de Privacidade](${SITE}/privacidade/): como os dados são tratados
 - [Termos de Uso](${SITE}/termos/): regras de uso, planos e responsabilidades
 - [Docpede para secretárias](${SITE}/secretarias/): como a secretária organiza os pedidos dos pacientes num painel, ao lado do médico, e como apresentar o Docpede a ele
+- [Docpede Clínicas](${SITE}/para-clinicas/): sistema para clínicas médicas com vários médicos: portal do paciente com a marca da clínica, painel único para a recepção, acompanhamento de retornos e preço pelo número de médicos (a partir de R$ 247 por mês com até 5 médicos, R$ 39 por médico a mais; secretárias não pagam)
 - [Calculadora de tempo](${SITE}/#calculadora): simulação de quanto tempo o consultório dedica aos pedidos dos pacientes por mês e por ano
 
 ## Para cada especialidade
