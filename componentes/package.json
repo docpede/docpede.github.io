@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Componentes do site (calculadora e compartilhar). Testes: node --test componentes/calculo.test.js"
+}
