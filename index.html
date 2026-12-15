@@ -442,7 +442,8 @@
     .plano.destaque { color: #fff; border-color: transparent; background: radial-gradient(120% 80% at 80% 0%, #0A9A5C, #065B37 45%, #04110C 100%); box-shadow: 0 40px 70px -34px rgba(5,96,58,.8); }
     .plano.destaque::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.3px); background-size: 7px 7px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 55%); mask-image: linear-gradient(200deg, #000, transparent 55%); pointer-events: none; }
     .plano > * { position: relative; }
-    .topo-plano { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    /* o selo desce para a linha de baixo quando não cabe ao lado do nome (320px): nunca empurra a página para o lado */
+    .topo-plano { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
     .plano h3 { font-size: 24px; letter-spacing: -.03em; }
     .tag { font-size: 12.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); }
     .para { color: var(--tinta-2); font-size: 15.5px; }
