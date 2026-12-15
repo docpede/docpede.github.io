@@ -99,27 +99,32 @@ function telaCelular(img) {
   return tela;
 }
 
-// Aparelho com várias telas (páginas novas, como /secretarias/): uma <img> por tela, e a troca é um
-// esmaecer suave de uma para a outra. O desenho é o mesmo de telaCelular e telaQuadro, para ficar igual.
+// Aparelho com várias telas (páginas novas, como /secretarias/ e /para-clinicas/): uma <img> (ou um
+// <canvas> desenhado pela própria página) por tela, e a troca é um esmaecer suave de uma para a outra.
+// O desenho é o mesmo de telaCelular e telaQuadro, para ficar igual. Um <canvas> já vem com a tela
+// inteira do celular (inclusive a faixa da ilha), então ocupa tudo.
 const TROCA_MS = 700;
+const largura = (f) => f.naturalWidth || f.width || 0;
+const altura = (f) => f.naturalHeight || f.height || 0;
 function telaComposta(tipo, imgs) {
   const mac = tipo === 'mac';
   const W = mac ? 1512 : 560, H = mac ? 996 : 1214;
   const tela = telaNova(W, H), c = tela.c;
   let atual = 0, anterior = 0, t0 = 0;
   const umaTela = (img, alfa) => {
-    if (!img || !img.naturalWidth || alfa <= 0) return;
+    const iw = img ? largura(img) : 0, ih = img ? altura(img) : 0;
+    if (!iw || !ih || alfa <= 0) return;
     c.save(); c.globalAlpha = alfa;
     if (mac) {
       // cobre a tela abaixo da barra do Mac, sem deformar
-      const k = Math.max(W / img.naturalWidth, (H - 38) / img.naturalHeight);
+      const k = Math.max(W / iw, (H - 38) / ih);
       c.beginPath(); c.rect(0, 38, W, H - 38); c.clip();
-      c.drawImage(img, (W - img.naturalWidth * k) / 2, 38, img.naturalWidth * k, img.naturalHeight * k);
+      c.drawImage(img, (W - iw * k) / 2, 38, iw * k, ih * k);
     } else {
       retangulo(c, 0, 0, W, H, 92); c.clip();
       c.translate(W, 0); c.scale(-1, 1); // o UV do aparelho girado é espelhado
-      const faixa = 62, k = Math.max(W / img.naturalWidth, (H - faixa) / img.naturalHeight);
-      c.drawImage(img, (W - img.naturalWidth * k) / 2, faixa, img.naturalWidth * k, img.naturalHeight * k);
+      const faixa = img.tagName === 'CANVAS' ? 0 : 62, k = Math.max(W / iw, (H - faixa) / ih);
+      c.drawImage(img, (W - iw * k) / 2, faixa, iw * k, ih * k);
     }
     c.restore();
   };
@@ -153,6 +158,7 @@ function telaComposta(tipo, imgs) {
 }
 
 const carregada = (img) => new Promise((ok, erro) => {
+  if (img.tagName === 'CANVAS') return ok(img);
   img.loading = 'eager';
   if (img.complete && img.naturalWidth) return ok(img);
   img.addEventListener('load', () => ok(img), { once: true });
@@ -257,6 +263,8 @@ class Vista {
     this.dragX = 0; this.dragY = 0; this.velX = 0; this.velY = 0;
     // giro extra para troca de cor no iPhone único
     this.spinAlvo = 0; this.spinAtual = 0; this.trocaPendente = null;
+    // inclinação extra comandada pela página (data-ry e data-rx, em graus)
+    this.extraRy = 0; this.extraRx = 0;
     if (!this.op.semArrastar) this.ligarArrastar();
   }
 
@@ -321,6 +329,26 @@ class Vista {
     acordar();
   }
 
+  // gira uma volta inteira e, de costas, troca o que aparece na tela (fn)
+  girarETrocar(fn) {
+    if (this.trocaPendente && !this.trocaPendente.feito) this.aplicarTroca(this.trocaPendente);
+    const inicio = this.spinAtual;
+    this.spinAlvo += 360;
+    this.trocaPendente = { fn, meio: inicio + 170, dir: 1, feito: false };
+    acordar();
+  }
+
+  aplicarTroca(tp) {
+    tp.feito = true;
+    if (tp.fn) tp.fn();
+    else {
+      this.tela = tp.tela;
+      this.corAcento = tp.cor;
+      if (this.oledMat) { this.oledMat.map = this.tela.t; this.oledMat.needsUpdate = true; }
+    }
+    this.sujo = true;
+  }
+
   // 0 = entrando, 1 = no lugar
   entrada() {
     if (calmo) return 1;
@@ -343,8 +371,8 @@ class Vista {
       return {
         e,
         tampa: -1.5 - 106.5 * abre,
-        ry: (1 - k) * -24 + mx * 2.8 + this.dragX,
-        rx: rxBase + (1 - k) * 15 - my * 1.6 + this.dragY,
+        ry: (1 - k) * -24 + mx * 2.8 + this.dragX + this.extraRy,
+        rx: rxBase + (1 - k) * 15 - my * 1.6 + this.dragY + this.extraRx,
         z: zAlvo,
       };
     }
@@ -352,8 +380,8 @@ class Vista {
     return {
       e,
       tampa: 0,
-      ry: lado * (1 - k) * (this.op.giro || 150) + mx * 6.5 + lado * -5 + this.dragX + this.spinAtual,
-      rx: (1 - k) * 14 - my * 4 + 2 + this.dragY,
+      ry: lado * (1 - k) * (this.op.giro || 150) + mx * 6.5 + lado * -5 + this.dragX + this.spinAtual + this.extraRy,
+      rx: (1 - k) * 14 - my * 4 + 2 + this.dragY + this.extraRx,
       z: 0.84 + 0.16 * k,
     };
   }
@@ -420,23 +448,11 @@ class Vista {
       mexe = true;
       if (this.trocaPendente && !this.trocaPendente.feito) {
         const passou = this.trocaPendente.dir > 0 ? this.spinAtual >= this.trocaPendente.meio : this.spinAtual <= this.trocaPendente.meio;
-        if (passou) {
-          this.trocaPendente.feito = true;
-          this.tela = this.trocaPendente.tela;
-          this.corAcento = this.trocaPendente.cor;
-          if (this.oledMat) { this.oledMat.map = this.tela.t; this.oledMat.needsUpdate = true; }
-          this.sujo = true;
-        }
+        if (passou) this.aplicarTroca(this.trocaPendente);
       }
     } else if (this.spinAtual !== this.spinAlvo) {
       this.spinAtual = this.spinAlvo;
-      if (this.trocaPendente && !this.trocaPendente.feito) {
-        this.trocaPendente.feito = true;
-        this.tela = this.trocaPendente.tela;
-        this.corAcento = this.trocaPendente.cor;
-        if (this.oledMat) { this.oledMat.map = this.tela.t; this.oledMat.needsUpdate = true; }
-        this.sujo = true;
-      }
+      if (this.trocaPendente && !this.trocaPendente.feito) this.aplicarTroca(this.trocaPendente);
     }
 
     const a = this.alvo(), t = this.atual || (this.atual = Object.assign({}, a));
@@ -557,12 +573,14 @@ export async function montarAparelhos(base) {
     }).catch(() => {});
   }
 
-  // aparelhos com várias telas: <div data-aparelho="fone|mac" data-tela="0"> com uma <img> por tela.
+  // aparelhos com várias telas: <div data-aparelho="fone|mac" data-tela="0"> com uma <img> (ou um <canvas>) por tela.
   //   data-tela: qual tela aparece (a página troca, e a tela esmaece de uma para a outra)
   //   data-entrada: "tempo" (entra sozinho quando aparece), um número de 0 a 1 (a página comanda pela rolagem)
   //   ou nada (entra conforme a rolagem, como os outros aparelhos). data-lado="1" gira do outro lado.
+  //   data-ry e data-rx: inclinação extra em graus (a página comanda; o aparelho vai até lá suavemente).
+  //   data-girar: mudou junto com data-tela, o celular dá uma volta e troca a tela de costas (em vez de esmaecer).
   const comTelas = (el, raiz) => {
-    const imgs = Array.from(el.querySelectorAll(':scope > img'));
+    const imgs = Array.from(el.querySelectorAll(':scope > img, :scope > canvas:not(.ap-3d)'));
     if (!imgs.length) return;
     Promise.all(imgs.map(carregada)).then(() => {
       const tipo = el.dataset.aparelho === 'mac' ? 'mac' : 'fone';
@@ -579,12 +597,21 @@ export async function montarAparelhos(base) {
           o.disconnect(); v.inicio = performance.now(); v.atual = null; v.sujo = true; acordar();
         }, { threshold: 0.15 }).observe(el);
       }
+      let giro = el.dataset.girar || '';
+      const inclinar = () => { v.extraRy = +el.dataset.ry || 0; v.extraRx = +el.dataset.rx || 0; };
+      inclinar();
       new MutationObserver(() => {
-        tela.ir(+el.dataset.tela || 0);
+        const n = +el.dataset.tela || 0;
+        if ((el.dataset.girar || '') !== giro) {
+          giro = el.dataset.girar || '';
+          if (tipo === 'fone' && !calmo) v.girarETrocar(() => tela.fixar(n));
+          else tela.ir(n);
+        } else tela.ir(n);
         const m = el.dataset.entrada;
         if (m && m !== 'tempo') v.fixo = lim(+m || 0);
+        inclinar();
         v.sujo = true; acordar();
-      }).observe(el, { attributes: true, attributeFilter: ['data-tela', 'data-entrada'] });
+      }).observe(el, { attributes: true, attributeFilter: ['data-tela', 'data-entrada', 'data-ry', 'data-rx', 'data-girar'] });
       acordar();
     }).catch(() => {});
   };
