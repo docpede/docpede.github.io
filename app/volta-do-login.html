@@ -31,8 +31,13 @@
       (function () {
         var busca = new URLSearchParams(location.search);
         var app = busca.get("app") || "";
-        // só volta para o app do Docpede (docpede://) ou para o Expo Go do computador de trabalho (exp://)
-        if (!/^(docpede|exp|exps):\/\/[^\s]*$/.test(app)) {
+        // só volta para o app do Docpede (docpede://volta-do-login) ou para o Expo Go de um computador
+        // da rede de casa (exp://192.168.x.x:8081/--/volta-do-login). Endereço de fora (exp://alguem.com,
+        // exps://) nunca recebe o código: com ele, quem armou o link entraria na conta do médico.
+        // Quando o app sair nas lojas, tirar o exp:// daqui.
+        var redeDeCasa = "(?:localhost|127\\.0\\.0\\.1|10(?:\\.\\d{1,3}){3}|192\\.168(?:\\.\\d{1,3}){2}|172\\.(?:1[6-9]|2\\d|3[01])(?:\\.\\d{1,3}){2})";
+        var permitido = new RegExp("^(?:docpede://volta-do-login|exp://" + redeDeCasa + "(?::\\d{2,5})?/--/volta-do-login)(?:\\?[^\\s#]*)?$");
+        if (!permitido.test(app)) {
           document.getElementById("texto").textContent = "Abra o app do Docpede para continuar.";
           return;
         }
