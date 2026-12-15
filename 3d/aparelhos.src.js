@@ -99,6 +99,59 @@ function telaCelular(img) {
   return tela;
 }
 
+// Aparelho com várias telas (páginas novas, como /secretarias/): uma <img> por tela, e a troca é um
+// esmaecer suave de uma para a outra. O desenho é o mesmo de telaCelular e telaQuadro, para ficar igual.
+const TROCA_MS = 700;
+function telaComposta(tipo, imgs) {
+  const mac = tipo === 'mac';
+  const W = mac ? 1512 : 560, H = mac ? 996 : 1214;
+  const tela = telaNova(W, H), c = tela.c;
+  let atual = 0, anterior = 0, t0 = 0;
+  const umaTela = (img, alfa) => {
+    if (!img || !img.naturalWidth || alfa <= 0) return;
+    c.save(); c.globalAlpha = alfa;
+    if (mac) {
+      // cobre a tela abaixo da barra do Mac, sem deformar
+      const k = Math.max(W / img.naturalWidth, (H - 38) / img.naturalHeight);
+      c.beginPath(); c.rect(0, 38, W, H - 38); c.clip();
+      c.drawImage(img, (W - img.naturalWidth * k) / 2, 38, img.naturalWidth * k, img.naturalHeight * k);
+    } else {
+      retangulo(c, 0, 0, W, H, 92); c.clip();
+      c.translate(W, 0); c.scale(-1, 1); // o UV do aparelho girado é espelhado
+      const faixa = 62, k = Math.max(W / img.naturalWidth, (H - faixa) / img.naturalHeight);
+      c.drawImage(img, (W - img.naturalWidth * k) / 2, faixa, img.naturalWidth * k, img.naturalHeight * k);
+    }
+    c.restore();
+  };
+  tela.pintar = () => {
+    const k = t0 ? suave(lim((performance.now() - t0) / TROCA_MS)) : 1;
+    c.imageSmoothingQuality = 'high';
+    if (mac) { c.fillStyle = '#F5F6F7'; c.fillRect(0, 0, W, H); }
+    else {
+      c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+      c.save(); retangulo(c, 0, 0, W, H, 92); c.clip(); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.restore();
+    }
+    if (k < 1) umaTela(imgs[anterior], 1);
+    umaTela(imgs[atual], k);
+    if (mac) barraDoMac(c, W);
+    else { c.fillStyle = '#000'; retangulo(c, W / 2 - 80, 16, 160, 44, 22); c.fill(); }
+    tela.t.needsUpdate = true;
+    if (k >= 1) { t0 = 0; tela.emTroca = false; }
+  };
+  tela.ir = (n) => {
+    n = Math.max(0, Math.min(imgs.length - 1, n | 0));
+    if (n === atual) return;
+    anterior = atual; atual = n;
+    t0 = calmo ? 0 : performance.now();
+    tela.emTroca = !calmo;
+    tela.pintar();
+  };
+  tela.fixar = (n) => { atual = anterior = Math.max(0, Math.min(imgs.length - 1, n | 0)); t0 = 0; tela.emTroca = false; tela.pintar(); };
+  tela.emTroca = false;
+  tela.pintar();
+  return tela;
+}
+
 const carregada = (img) => new Promise((ok, erro) => {
   img.loading = 'eager';
   if (img.complete && img.naturalWidth) return ok(img);
@@ -396,6 +449,7 @@ class Vista {
       if (this.tela.pintar(false)) this.sujo = true;
       mexe = true;
     }
+    if (this.tela.emTroca) { this.tela.pintar(); this.sujo = true; mexe = true; }
     const emTempo = this.op.porTempo && this.inicio && a.e < 1;
     const [w, h] = this.medir();
     if (!w || !h) return false;
@@ -503,8 +557,41 @@ export async function montarAparelhos(base) {
     }).catch(() => {});
   }
 
+  // aparelhos com várias telas: <div data-aparelho="fone|mac" data-tela="0"> com uma <img> por tela.
+  //   data-tela: qual tela aparece (a página troca, e a tela esmaece de uma para a outra)
+  //   data-entrada: "tempo" (entra sozinho quando aparece), um número de 0 a 1 (a página comanda pela rolagem)
+  //   ou nada (entra conforme a rolagem, como os outros aparelhos). data-lado="1" gira do outro lado.
+  const comTelas = (el, raiz) => {
+    const imgs = Array.from(el.querySelectorAll(':scope > img'));
+    if (!imgs.length) return;
+    Promise.all(imgs.map(carregada)).then(() => {
+      const tipo = el.dataset.aparelho === 'mac' ? 'mac' : 'fone';
+      const tela = telaComposta(tipo, imgs);
+      tela.fixar(+el.dataset.tela || 0);
+      const modo = el.dataset.entrada;
+      const v = nova(new Vista(el, tipo, raiz, tela, {
+        porTempo: modo === 'tempo', lado: +el.dataset.lado || -1, giro: +el.dataset.giro || 150, zoom: el.hasAttribute('data-zoom'),
+      }));
+      if (modo && modo !== 'tempo') v.fixo = lim(+modo || 0);
+      if (modo === 'tempo') {
+        new IntersectionObserver((es, o) => {
+          if (!es[0].isIntersecting) return;
+          o.disconnect(); v.inicio = performance.now(); v.atual = null; v.sujo = true; acordar();
+        }, { threshold: 0.15 }).observe(el);
+      }
+      new MutationObserver(() => {
+        tela.ir(+el.dataset.tela || 0);
+        const m = el.dataset.entrada;
+        if (m && m !== 'tempo') v.fixo = lim(+m || 0);
+        v.sujo = true; acordar();
+      }).observe(el, { attributes: true, attributeFilter: ['data-tela', 'data-entrada'] });
+      acordar();
+    }).catch(() => {});
+  };
+  document.querySelectorAll('[data-aparelho="fone"]').forEach((el) => comTelas(el, iphone));
+
   // demais celulares da página
-  const fones = Array.from(document.querySelectorAll('.fone')).filter((el) => !el.closest('.vis-marca'));
+  const fones = Array.from(document.querySelectorAll('.fone')).filter((el) => !el.closest('.vis-marca') && !el.hasAttribute('data-aparelho'));
   for (const el of fones) {
     const img = el.querySelector('img');
     carregada(img).then(() => {
@@ -521,6 +608,7 @@ export async function montarAparelhos(base) {
 
   // notebooks
   const macbook = await modelo(base + 'macbook.glb');
+  document.querySelectorAll('[data-aparelho="mac"]').forEach((el) => comTelas(el, macbook));
   document.querySelectorAll('.visor .tela').forEach((el) => {
     carregada(el.querySelector('img')).then((img) => {
       const zoom = el.classList.contains('zoom');
