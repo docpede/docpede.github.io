@@ -3,8 +3,9 @@
 Peças usadas em mais de uma página. Cada página baixa o código só quando a seção chega perto da tela.
 
 - `calculo.js`: as contas da calculadora de tempo e os textos (plural, "quase 3 dias", "5h30", a mensagem para o médico). Sem tela, só funções.
-- `calculadora.js`: monta a calculadora dentro de `<div data-calculadora="geral">` (página inicial) ou `data-calculadora="secretaria"` (página das secretárias). O texto que já está dentro da div é o exemplo para quem está sem JavaScript e para o Google.
+- `calculadora.js`: monta a calculadora dentro de `<div data-calculadora="geral">` (página inicial), `data-calculadora="secretaria"` (página das secretárias) ou `data-calculadora="clinica"` (página das clínicas: perguntas sobre a recepção e todos os médicos, botões "Testar 14 dias grátis" e "Agendar demonstração"). O texto que já está dentro da div é o exemplo para quem está sem JavaScript e para o Google.
 - `compartilhar.js`: a folha "Mensagem para o médico" (WhatsApp, WhatsApp Web, compartilhar do celular, copiar). Nunca envia nada sozinho, não pede contatos e não guarda telefone.
+- `precoClinica.js`: o preço do Docpede Clínicas (R$ 247 por mês até 5 médicos, R$ 39 por médico a mais, de 1 a 200 médicos; anual = 10 mensalidades) e os links de teste e de demonstração com o número de médicos. A mesma regra está no sistema, em `supabase/functions/_compartilhado/planos.ts`: mudou uma, muda a outra.
 - `componentes.css`: o visual das duas peças. Usa as cores e os botões (`.btn`) da própria página.
 
 ## Contas
@@ -16,7 +17,7 @@ Exemplo que precisa sempre dar certo: 20 pedidos, 3 minutos, 22 dias = 22 horas 
 Mudou uma conta ou um texto? Rode os testes:
 
 ```
-node --test componentes/calculo.test.js
+node --test componentes/*.test.js
 ```
 
 ## Eventos (dataLayer)

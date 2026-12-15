@@ -1,6 +1,7 @@
-// Calculadora de tempo: a tela. Um componente só para as duas páginas.
+// Calculadora de tempo: a tela. Um componente só para as três páginas.
 //   <div data-calculadora="geral">      → página inicial (Testar 14 dias grátis, Ver como funciona)
 //   <div data-calculadora="secretaria"> → /secretarias/ (Mostrar resultado ao médico, Conhecer o Docpede)
+//   <div data-calculadora="clinica">    → /para-clinicas/ (Testar 14 dias grátis, Agendar demonstração)
 // O que estiver dentro do <div> (o exemplo em texto) fica para quem não tem JavaScript e é trocado aqui.
 // Só números: nenhum nome, telefone ou dado do consultório entra na calculadora.
 import {
@@ -8,6 +9,7 @@ import {
   fraseDosDias, fraseDasJornadas, linkComOrigem, mensagemDoResultado,
 } from "./calculo.js";
 import { abrirCompartilhar, medir } from "./compartilhar.js";
+import { linkDoTeste, linkDaDemonstracao } from "./precoClinica.js";
 
 const calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -16,11 +18,16 @@ const PERGUNTAS = {
   minutos: { pergunta: "Quanto tempo leva para organizar cada pedido?", ajuda: "Considere o tempo procurando mensagens, conferindo informações, encaminhando e respondendo.", um: "minuto", varios: "minutos", mudar: "meio minuto por pedido", casas: 1 },
   dias: { pergunta: "Quantos dias por mês o consultório funciona?", um: "dia", varios: "dias", mudar: "dia por mês", casas: 0 },
 };
+// Na página das clínicas, as perguntas falam da recepção e de todos os médicos juntos.
+const PERGUNTAS_CLINICA = Object.assign({}, PERGUNTAS, {
+  pedidos: Object.assign({}, PERGUNTAS.pedidos, { pergunta: "Quantos pedidos a clínica recebe por dia, somando todos os médicos?" }),
+  dias: Object.assign({}, PERGUNTAS.dias, { pergunta: "Quantos dias por mês a recepção funciona?" }),
+});
 
 const icone = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 
-function campoHtml(id, nome) {
-  const c = CAMPOS[nome], p = PERGUNTAS[nome];
+function campoHtml(id, nome, perguntas = PERGUNTAS) {
+  const c = CAMPOS[nome], p = perguntas[nome];
   return `
     <div class="calc-campo" data-campo="${nome}">
       <label class="calc-pergunta" for="${id}-${nome}">${p.pergunta}</label>
@@ -42,13 +49,22 @@ function campoHtml(id, nome) {
 let contador = 0;
 
 export function montarCalculadora(raiz) {
-  const publico = raiz.getAttribute("data-calculadora") === "secretaria" ? "secretaria" : "geral";
+  const tipo = raiz.getAttribute("data-calculadora");
+  const publico = tipo === "secretaria" || tipo === "clinica" ? tipo : "geral";
+  const perguntas = publico === "clinica" ? PERGUNTAS_CLINICA : PERGUNTAS;
   const id = `calc${++contador}`;
   const prefixo = publico === "secretaria" ? "calculadora" : "calculadora";
   const valores = { pedidos: CAMPOS.pedidos.inicial, minutos: CAMPOS.minutos.inicial, dias: CAMPOS.dias.inicial, reducao: 50 };
   let personalizado = false;
 
-  const conversao = publico === "secretaria"
+  const conversao = publico === "clinica"
+    ? `<p class="calc-chamada">Veja como o Docpede Clínicas organiza essa rotina para a recepção e para todos os médicos.</p>
+       <div class="calc-acoes">
+         <a class="btn" href="${linkDoTeste()}" data-calc="teste">Testar 14 dias grátis</a>
+         <a class="btn claro" href="${linkDaDemonstracao()}" target="_blank" rel="noopener" data-calc="demonstracao">Agendar demonstração</a>
+       </div>
+       <button type="button" class="calc-link" data-calc="compartilhar">${icone("M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5")}Compartilhar o resultado</button>`
+    : publico === "secretaria"
     ? `<p class="calc-chamada">Mostre esse número ao médico. A conversa fica mais fácil com ele na mão.</p>
        <div class="calc-acoes">
          <button type="button" class="btn" data-calc="compartilhar">Mostrar resultado ao médico</button>
@@ -64,9 +80,9 @@ export function montarCalculadora(raiz) {
   raiz.innerHTML = `
     <div class="calc-painel">
       <div class="calc-controles">
-        ${campoHtml(id, "pedidos")}
-        ${campoHtml(id, "minutos")}
-        ${campoHtml(id, "dias")}
+        ${campoHtml(id, "pedidos", perguntas)}
+        ${campoHtml(id, "minutos", perguntas)}
+        ${campoHtml(id, "dias", perguntas)}
       </div>
       <div class="calc-resultado">
         <p class="calc-rotulo">Por mês</p>
@@ -121,7 +137,7 @@ export function montarCalculadora(raiz) {
   const campos = {};
   ["pedidos", "minutos", "dias"].forEach((nome) => { campos[nome] = raiz.querySelector(`[data-campo="${nome}"]`); });
   campos.reducao = $(".calc-personalizado");
-  const p = Object.assign({}, PERGUNTAS, { reducao: { um: "%", varios: "%", casas: 0 } });
+  const p = Object.assign({}, perguntas, { reducao: { um: "%", varios: "%", casas: 0 } });
 
   // ---------- desenhar ----------
   let mostrado = null, anima = 0;
@@ -291,6 +307,8 @@ export function montarCalculadora(raiz) {
       medir(`${prefixo}_share_click`, { pagina: publico });
       const link = publico === "secretaria"
         ? linkComOrigem({ fonte: "secretaria", meio: "whatsapp", campanha: "calculadora" })
+        : publico === "clinica"
+        ? linkComOrigem({ fonte: "calculadora", meio: "compartilhar", campanha: "calculadora_clinicas", caminho: "para-clinicas/", ancora: "#calculadora" })
         : linkComOrigem({ fonte: "calculadora", meio: "compartilhar", campanha: "calculadora", ancora: "#calculadora" });
       abrirCompartilhar({
         titulo: publico === "secretaria" ? "Resultado para o médico" : "Compartilhar o resultado",
@@ -305,6 +323,7 @@ export function montarCalculadora(raiz) {
         voltar: alvo,
       });
     } else if (acao === "teste") medir(`${prefixo}_trial_click`, { pagina: publico });
+    else if (acao === "demonstracao") medir("clinicas_cta_conversa", { local: "calculadora" });
     else if (acao === "conhecer") medir("secretarias_cta_click", { local: "calculadora", destino: "inicio" });
   });
 

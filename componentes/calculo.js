@@ -1,5 +1,6 @@
 // Calculadora de tempo do Docpede: as contas e os textos, sem tela.
-// Usada pela página inicial (#calculadora) e pela página para secretárias (/secretarias/#calculadora).
+// Usada pela página inicial (#calculadora), pela página para secretárias (/secretarias/#calculadora)
+// e pela página das clínicas (/para-clinicas/#calculadora).
 // As contas usam o valor exato; só a apresentação arredonda. Testes: node --test componentes/calculo.test.js
 
 /** Limites de cada campo (os mesmos dos controles da tela). */
@@ -148,15 +149,15 @@ export function fraseDaReducao(reducao) {
 const SITE = "https://docpede.com.br/";
 
 /** Link com a origem da campanha (sem nada da pessoa). */
-export function linkComOrigem({ fonte, meio, campanha, ancora = "" }) {
-  const u = new URL(SITE);
+export function linkComOrigem({ fonte, meio, campanha, ancora = "", caminho = "" }) {
+  const u = new URL(caminho, SITE);
   u.searchParams.set("utm_source", fonte);
   u.searchParams.set("utm_medium", meio);
   u.searchParams.set("utm_campaign", campanha);
   return u.toString() + ancora;
 }
 
-/** A mensagem com os números da simulação. publico: "secretaria" (para o médico) ou "geral". */
+/** A mensagem com os números da simulação. publico: "secretaria" (para o médico), "clinica" ou "geral". */
 export function mensagemDoResultado(valores, publico, link) {
   const r = calcular(valores);
   const min = plural(valores.minutos, "minuto", "minutos");
@@ -174,6 +175,13 @@ export function mensagemDoResultado(valores, publico, link) {
     }
     linhas.push("Encontrei uma ferramenta que pode nos ajudar a organizar esses pedidos. Podemos experimentar gratuitamente por 14 dias.", link);
     return linhas.join("\n\n");
+  }
+  if (publico === "clinica") {
+    return [
+      "Fiz uma simulação do tempo que a recepção da clínica dedica aos pedidos dos pacientes.",
+      `Com ${ped} por dia, somando todos os médicos, ${min} para organizar cada um e ${dias} de trabalho no mês, são cerca de ${mes} por mês, ou ${ano} por ano.`,
+      `É uma estimativa. Faça a sua simulação: ${link}`,
+    ].join("\n\n");
   }
   return [
     "Fiz uma simulação do tempo que o consultório dedica aos pedidos dos pacientes pelo WhatsApp.",

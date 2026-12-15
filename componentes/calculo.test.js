@@ -134,6 +134,15 @@ test("mensagens para compartilhar acompanham os números", () => {
   assert.equal(fraseDaReducao(75), "em 75%");
 });
 
+test("mensagem e link da calculadora das clínicas", () => {
+  const link = linkComOrigem({ fonte: "calculadora", meio: "compartilhar", campanha: "calculadora_clinicas", caminho: "para-clinicas/", ancora: "#calculadora" });
+  assert.equal(link, "https://docpede.com.br/para-clinicas/?utm_source=calculadora&utm_medium=compartilhar&utm_campaign=calculadora_clinicas#calculadora");
+  const m = mensagemDoResultado({ pedidos: 60, minutos: 3, dias: 22, reducao: 50 }, "clinica", link);
+  assert.match(m, /^Fiz uma simulação do tempo que a recepção da clínica dedica/);
+  assert.match(m, /60 pedidos por dia, somando todos os médicos, 3 minutos para organizar cada um e 22 dias de trabalho no mês, são cerca de 66 horas por mês, ou 792 horas por ano\./);
+  assert.match(m, /É uma estimativa\. Faça a sua simulação: https:\/\/docpede\.com\.br\/para-clinicas\//);
+});
+
 test("duração por extenso (mensagens)", () => {
   assert.equal(duracaoPorExtenso(22), "22 horas");
   assert.equal(duracaoPorExtenso(5.5), "5 horas e 30 minutos");
