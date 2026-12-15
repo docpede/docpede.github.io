@@ -75,6 +75,7 @@ nav.links > a:hover, .solucoes > summary:hover { color: var(--tinta); background
 .menu-mob > summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--tinta); }
 .menu-mob > summary svg { width: 24px; height: 24px; }
 .menu-mob-painel { position: absolute; left: 0; right: 0; top: 100%; padding: 8px max(var(--lado), env(safe-area-inset-left)) 18px; background: #fff; border-bottom: 1px solid var(--linha); box-shadow: 0 24px 40px -28px rgba(14,21,18,.4); display: grid; max-height: calc(100dvh - var(--topo)); overflow: auto; }
+.menu-mob:not([open]) .menu-mob-painel { display: none; }
 .menu-mob-painel p { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-3); padding: 14px 4px 4px; }
 .menu-mob-painel a { display: flex; align-items: center; min-height: 48px; padding: 0 4px; font-size: 17px; font-weight: 600; text-decoration: none; color: var(--tinta); border-bottom: 1px solid #EFEDE7; }
 .menu-mob-painel a[aria-current] { color: var(--verde-texto); }
