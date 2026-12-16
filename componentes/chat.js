@@ -3,8 +3,10 @@
 // - Pega o botão flutuante (#chat-bt) e todo elemento com data-chat: o toque abre o chat em vez do WhatsApp.
 //   Sem JavaScript, o link do WhatsApp continua funcionando.
 // - data-chat-texto="..." já deixa a mensagem escrita (ex.: "Quero agendar uma demonstração").
-// - Avisa a equipe que tem alguém no site (presença a cada 30 s com a aba visível; "interesse" depois de
+// - Avisa a equipe que tem alguém no site (presença a cada 20 s com a aba visível; "interesse" depois de
 //   30 s, ao chegar nos preços ou ao abrir o chat). A equipe recebe aviso no celular.
+// - A equipe pode abordar quem ainda não escreveu: a presença diz que já existe conversa e a mensagem da
+//   equipe aparece num balão ao lado do botão (toque abre o chat; × fecha).
 // - No aparelho fica só uma chave aleatória (localStorage "docpede:chat"); no servidor ela vira hash.
 //   Nada de IP, nada de cookie. As mensagens não ficam guardadas no aparelho.
 // Servidor: funções publico_chat_* do Supabase (docpede/app, src/aovivo/README.md).
@@ -112,7 +114,14 @@
     ".dpc-nota{padding:0 16px 10px;background:#fff;color:#5B6B63;font-size:12px}.dpc-nota a{color:#05603A}" +
     ".dpc-selo[hidden]{display:none!important}.dpc-selo{display:block;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#DC1F26;color:#fff;font:700 13px/22px 'Manrope',system-ui,sans-serif;text-align:center}" +
     ".chat-bt{position:fixed}.chat-bt .dpc-on-bt{display:block!important;position:absolute;left:10px;top:8px;width:10px;height:10px;border-radius:50%;background:#7CF0B5;box-shadow:0 0 0 2px #077A47}" +
-    "@media print{.dpc-painel{display:none!important}}";
+    ".dpc-balao[hidden]{display:none}.dpc-balao{box-sizing:border-box;position:fixed;z-index:65;right:max(16px,env(safe-area-inset-right));bottom:calc(80px + env(safe-area-inset-bottom));width:300px;max-width:calc(100vw - 32px);display:flex;align-items:flex-start;gap:4px;padding:6px 6px 6px 0;background:#fff;color:#0E1A14;border:1px solid #E3ECE7;border-radius:24px 24px 8px 24px;box-shadow:0 18px 40px -20px rgba(14,26,20,.4);font:400 15px/1.4 'Manrope',ui-sans-serif,system-ui,sans-serif;animation:dpc-sobe .2s ease}" +
+    ".dpc-balao-texto{flex:1;min-height:48px;margin:0;padding:8px 4px 8px 16px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;display:block}" +
+    ".dpc-balao-texto b{display:block;font-size:13px;color:#05603A}" +
+    ".dpc-balao-texto span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}" +
+    ".dpc-balao-x{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:transparent;color:#5B6B63;font-size:22px;line-height:1;cursor:pointer}.dpc-balao-x:hover{background:rgba(14,26,20,.06)}" +
+    "@keyframes dpc-sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}" +
+    "@media (prefers-reduced-motion:reduce){.dpc-balao{animation:none}}" +
+    "@media print{.dpc-painel,.dpc-balao{display:none!important}}";
   var estilo = document.createElement("style");
   estilo.textContent = css;
   document.head.appendChild(estilo);
@@ -142,6 +151,16 @@
   var botaoEnviar = form.querySelector(".dpc-enviar");
   var status = painel.querySelector(".dpc-status");
   var ponto = painel.querySelector(".dpc-ponto");
+
+  // balão: a mensagem da equipe aparece ao lado do botão quando o chat está fechado (equipe abordou ou respondeu)
+  var balao = document.createElement("div");
+  balao.className = "dpc-balao";
+  balao.hidden = true;
+  balao.setAttribute("role", "status");
+  balao.innerHTML = '<button type="button" class="dpc-balao-texto"><b>Docpede</b><span></span></button><button type="button" class="dpc-balao-x" aria-label="Fechar a mensagem">×</button>';
+  document.body.appendChild(balao);
+  var balaoTexto = balao.querySelector(".dpc-balao-texto span");
+  var balaoVisto = null;
 
   var botao = document.getElementById("chat-bt");
   var selo = document.createElement("b");
@@ -268,6 +287,14 @@
     }
     selo.hidden = !estado.naoLidas;
     selo.textContent = String(estado.naoLidas);
+    var daEquipe = novas.filter(function (m) { return m.de === "equipe"; });
+    if (!estado.aberto && !tudo && daEquipe.length) {
+      var ultimaDaEquipe = daEquipe[daEquipe.length - 1];
+      if (ultimaDaEquipe.id !== balaoVisto) {
+        balaoTexto.textContent = ultimaDaEquipe.texto;
+        balao.hidden = false;
+      }
+    }
     mostrarOnline();
     if (estado.aberto || tudo) desenhar();
   }
@@ -285,6 +312,15 @@
       .then(function (r) {
         estado.online = Boolean(r && r.online);
         mostrarOnline();
+        // a equipe abordou quem ainda não tinha escrito: busca a mensagem e passa a acompanhar a conversa
+        if (r && r.conversa && !estado.temConversa) {
+          ler(false).then(function () {
+            if (estado.temConversa && !estado.aberto) {
+              clearInterval(relogio);
+              relogio = setInterval(function () { if (document.visibilityState === "visible") ler(false); }, 15000);
+            }
+          });
+        }
       })
       .catch(function () {});
   }
@@ -294,7 +330,7 @@
     presenca();
   }
   presenca();
-  setInterval(presenca, 30000);
+  setInterval(presenca, 20000);
   setTimeout(comInteresse, 30000);
   document.addEventListener("visibilitychange", presenca);
   if ("IntersectionObserver" in window) {
@@ -314,6 +350,7 @@
     estado.aberto = true;
     estado.naoLidas = 0;
     selo.hidden = true;
+    fecharBalao();
     painel.hidden = false;
     requestAnimationFrame(function () { painel.classList.add("dpc-visivel"); });
     if (texto && !caixa.value) caixa.value = texto;
@@ -335,6 +372,14 @@
     setTimeout(function () { if (!estado.aberto) painel.hidden = true; }, 180);
     if (botao) botao.focus();
   }
+
+  function fecharBalao() {
+    var m = estado.mensagens.filter(function (x) { return x.de === "equipe"; }).pop();
+    balaoVisto = m ? m.id : null;
+    balao.hidden = true;
+  }
+  balao.querySelector(".dpc-balao-texto").addEventListener("click", function () { abrir(""); });
+  balao.querySelector(".dpc-balao-x").addEventListener("click", fecharBalao);
 
   painel.querySelector(".dpc-fechar").addEventListener("click", fechar);
   painel.addEventListener("keydown", function (e) {
