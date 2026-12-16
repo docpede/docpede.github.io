@@ -22,6 +22,8 @@ Página de vendas do Docpede, em https://docpede.com.br: um arquivo só (`index.
 - `secretarias/`: página para a secretária apresentar o Docpede ao médico (ver `secretarias/README.md`).
 - `componentes/`: calculadora de tempo (página inicial, secretárias e clínicas, em `#calculadora`), a folha "Mensagem para o médico" e o preço do Docpede Clínicas. Testes: `node --test componentes/*.test.js`.
 - `3d/`: depois de mudar um `*.src.js`, montar de novo o `docpede3d.js` (esbuild com three@0.187.0, `--bundle --format=esm --minify`).
+- **Reduzir movimento:** quem liga essa opção no aparelho vê os aparelhos 3D parados na pose final (sem entrada, sem seguir o mouse, sem giro na troca de tela), a cena "O problema" como página parada e nenhuma inclinação pelo mouse. Muda na hora se a pessoa trocar a opção com a página aberta (`calmo` em `index.html` e em `3d/aparelhos.src.js`).
+- `docs/juridico/`: rascunhos para o advogado (não adotados). Atenção: com `.nojekyll`, tudo do repositório fica acessível por link; o `robots.txt` só pede para os buscadores não listarem.
 
 ## Docpede Clínicas (`para-clinicas/`)
 

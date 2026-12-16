@@ -8,7 +8,10 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 const G = Math.PI / 180;
 const lim = (v) => Math.min(1, Math.max(0, v));
 const suave = (v) => v * v * (3 - 2 * v);
-const calmo = false;
+// "Reduzir movimento" ligado no aparelho: os aparelhos ficam parados na pose final, sem entrada,
+// sem seguir o mouse, sem giro na troca de tela e sem esmaecer. Muda na hora se a pessoa trocar a preferência.
+const menosMovimento = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+let calmo = !!(menosMovimento && menosMovimento.matches);
 
 let renderer, cena, camera, luzAcento;
 const MAX = 2400; // maior lado desenhado (nítido e fluido)
@@ -152,6 +155,7 @@ function telaComposta(tipo, imgs) {
     tela.pintar();
   };
   tela.fixar = (n) => { atual = anterior = Math.max(0, Math.min(imgs.length - 1, n | 0)); t0 = 0; tela.emTroca = false; tela.pintar(); };
+  tela.terminar = () => { if (t0) { t0 = 0; tela.emTroca = false; tela.pintar(); } };
   tela.emTroca = false;
   tela.pintar();
   return tela;
@@ -322,6 +326,7 @@ class Vista {
   }
 
   trocarTelaComGiro(novaTela, corAcento, sentido) {
+    if (calmo) { this.aplicarTroca({ tela: novaTela, cor: corAcento }); acordar(); return; }
     const dir = sentido || 1;
     const inicio = this.spinAtual;
     this.spinAlvo += dir * 360;
@@ -331,6 +336,7 @@ class Vista {
 
   // gira uma volta inteira e, de costas, troca o que aparece na tela (fn)
   girarETrocar(fn) {
+    if (calmo) { this.aplicarTroca({ fn }); acordar(); return; }
     if (this.trocaPendente && !this.trocaPendente.feito) this.aplicarTroca(this.trocaPendente);
     const inicio = this.spinAtual;
     this.spinAlvo += 360;
@@ -431,6 +437,7 @@ class Vista {
     let mexe = false;
 
     // física de mola para retornar suavemente após soltar o arraste
+    if (calmo && !this.arrastando) { this.dragX = 0; this.dragY = 0; this.velX = 0; this.velY = 0; }
     if (!this.arrastando && (Math.abs(this.dragX) > 0.03 || Math.abs(this.dragY) > 0.03 || Math.abs(this.velX) > 0.03 || Math.abs(this.velY) > 0.03)) {
       const k = 0.085, damp = 0.78;
       this.velX = (this.velX - this.dragX * k) * damp;
@@ -443,7 +450,7 @@ class Vista {
     }
 
     // giro de 360° da troca de marca
-    if (Math.abs(this.spinAlvo - this.spinAtual) > 0.08) {
+    if (!calmo && Math.abs(this.spinAlvo - this.spinAtual) > 0.08) {
       this.spinAtual += (this.spinAlvo - this.spinAtual) * 0.13;
       mexe = true;
       if (this.trocaPendente && !this.trocaPendente.feito) {
@@ -456,7 +463,7 @@ class Vista {
     }
 
     const a = this.alvo(), t = this.atual || (this.atual = Object.assign({}, a));
-    const fator = this.arrastando ? 0.32 : 0.14;
+    const fator = this.arrastando ? 0.32 : calmo ? 1 : 0.14;
     for (const c of ['tampa', 'ry', 'rx', 'z']) {
       const d = a[c] - t[c];
       if (Math.abs(d) > 0.02 * (c === 'z' ? 0.05 : 1)) { t[c] += d * fator; mexe = true; } else t[c] = a[c];
@@ -660,21 +667,38 @@ export async function montarAparelhos(base) {
     carregada(fim.querySelector('img')).then((img) => {
       const emCena = !!fim.closest('.cine.anima');
       const v = nova(new Vista(fim, 'mac', macbook, telaQuadro(img), {}));
-      if (emCena) {
-        v.fixo = +fim.dataset.abre || 0;
-        fim.addEventListener('abre', () => { v.fixo = +fim.dataset.abre; acordar(); });
-      }
+      if (emCena) v.fixo = +fim.dataset.abre || 0;
+      // a cena pode ser ligada ou desligada depois (preferência de movimento): sempre ouve a página
+      fim.addEventListener('abre', () => { v.fixo = +fim.dataset.abre; acordar(); });
       acordar();
     }).catch(() => {});
   }
 
   window.addEventListener('scroll', acordar, { passive: true });
   window.addEventListener('resize', () => { vistas.forEach((v) => (v.sujo = true)); acordar(); });
-  if (window.matchMedia('(hover: hover)').matches && !calmo) {
+  if (window.matchMedia('(hover: hover)').matches) {
     window.addEventListener('mousemove', (e) => {
+      if (calmo) return;
       rato = { x: (e.clientX / window.innerWidth - 0.5) * 2, y: (e.clientY / window.innerHeight - 0.5) * 2 };
       acordar();
     }, { passive: true });
+  }
+  // a pessoa ligou ou desligou "reduzir movimento" com a página aberta
+  if (menosMovimento) {
+    const aoMudar = () => {
+      calmo = menosMovimento.matches;
+      vistas.forEach((v) => {
+        if (calmo) {
+          v.spinAtual = v.spinAlvo;
+          if (v.trocaPendente && !v.trocaPendente.feito) v.aplicarTroca(v.trocaPendente);
+          if (v.tela.terminar) v.tela.terminar();
+        }
+        v.sujo = true;
+      });
+      acordar();
+    };
+    if (menosMovimento.addEventListener) menosMovimento.addEventListener('change', aoMudar);
+    else if (menosMovimento.addListener) menosMovimento.addListener(aoMudar);
   }
   if (document.fonts) document.fonts.ready.then(() => { vistas.forEach((v) => (v.sujo = true)); acordar(); });
 }

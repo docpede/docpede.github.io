@@ -447,9 +447,8 @@
     .plano h3 { font-size: 24px; letter-spacing: -.03em; }
     .tag { font-size: 12.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); }
     .para { color: var(--tinta-2); font-size: 15.5px; }
-    .plano.destaque .para, .plano.destaque .lancamento, .plano.destaque .detalhe { color: rgba(255,255,255,.8); }
-    .lancamento { margin-top: 18px; font-size: 14px; color: var(--tinta-3); }
-    .valor { display: flex; align-items: baseline; gap: 6px; }
+    .plano.destaque .para, .plano.destaque .detalhe { color: rgba(255,255,255,.8); }
+    .valor { display: flex; align-items: baseline; gap: 6px; margin-top: 18px; }
     .valor .n { font-size: 54px; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
     .valor .m { font-size: 17px; color: var(--tinta-2); font-weight: 600; }
     .plano.destaque .valor .m { color: rgba(255,255,255,.8); }
@@ -1583,7 +1582,6 @@
         <div class="plano" data-r>
           <div class="topo-plano"><h3>Essencial</h3></div>
           <p class="para">Para o médico que atende sozinho.</p>
-          <p class="lancamento"><span data-mensal hidden>Preço de lançamento · de <s>R$ 147</s></span><span data-anual>Preço de lançamento · de <s>R$ 147</s> por mês</span></p>
           <div class="valor"><span class="n" data-mensal hidden>R$ 97</span><span class="n" data-anual>R$ 80,83</span><span class="m">/mês</span></div>
           <p class="detalhe"><span data-mensal hidden>Por consultório · sem fidelidade</span><span data-anual>Cobrado uma vez por ano: <strong>R$ 970</strong></span></p>
           <ul>
@@ -1599,7 +1597,6 @@
         <div class="plano destaque" data-r style="--d:.08s">
           <div class="topo-plano"><h3>Personalizado</h3><span class="tag">Recomendado</span></div>
           <p class="para">Para o consultório com a própria marca.</p>
-          <p class="lancamento"><span data-mensal hidden>Preço de lançamento · de <s>R$ 197</s></span><span data-anual>Preço de lançamento · de <s>R$ 197</s> por mês</span></p>
           <div class="valor"><span class="n" data-mensal hidden>R$ 147</span><span class="n" data-anual>R$ 122,50</span><span class="m">/mês</span></div>
           <p class="detalhe"><span data-mensal hidden>Por consultório · sem fidelidade</span><span data-anual>Cobrado uma vez por ano: <strong>R$ 1.470</strong></span></p>
           <ul>
@@ -1691,7 +1688,19 @@
 
 <script>
 (function () {
-  var calmo = false;
+  // "Reduzir movimento" ligado no aparelho: sem cenas comandadas pela rolagem, sem inclinação pelo mouse
+  // e com os aparelhos 3D parados (o 3D cuida de si em /3d/aparelhos.src.js). Muda na hora se a preferência mudar.
+  var menosMovimento = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var calmo = !!(menosMovimento && menosMovimento.matches);
+  var aoMudarMovimento = [];
+  if (menosMovimento) {
+    var mudouMovimento = function () {
+      calmo = menosMovimento.matches;
+      aoMudarMovimento.forEach(function (fn) { fn(calmo); });
+    };
+    if (menosMovimento.addEventListener) menosMovimento.addEventListener("change", mudouMovimento);
+    else if (menosMovimento.addListener) menosMovimento.addListener(mudouMovimento);
+  }
 
   // Topo
   var topo = document.getElementById("topo");
@@ -1848,8 +1857,10 @@
       if (Math.abs(d) > 45) mostrar(Math.min(botoes.length, Math.max(1, atual + (d < 0 ? 1 : -1))));
     });
     // a tela acompanha o mouse
-    if (!calmo && window.matchMedia("(hover: hover)").matches) {
+    if (window.matchMedia("(hover: hover)").matches) {
+      aoMudarMovimento.push(function (c) { if (c) { caixa.style.setProperty("--mx", 0); caixa.style.setProperty("--my", 0); } });
       caixa.addEventListener("pointermove", function (e) {
+        if (calmo) return;
         var r = caixa.getBoundingClientRect();
         caixa.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
         caixa.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3));
@@ -1883,8 +1894,7 @@
   // O problema em cena: a rolagem é a linha do tempo do filme
   (function () {
     var sec = document.getElementById("problema");
-    if (!sec || calmo) return;
-    sec.classList.add("anima");
+    if (!sec) return;
     var q = function (c) { return sec.querySelector(c); };
     var todos = function (c) { return Array.prototype.slice.call(sec.querySelectorAll(c)); };
     var falas = todos(".cine-fala"), notas = todos(".cine-nota"), voam = todos(".cine-voa");
@@ -1985,34 +1995,71 @@
       quadro.style.setProperty("--brilho", (-50 + 200 * faixa(.89, .98)).toFixed(0) + "%");
     }
     function passo() {
+      if (!ligada) { rodando = false; return; }
       var a = alvo(), d = a - p;
       p = Math.abs(d) < .0004 ? a : p + d * .11;
       desenhar();
       if (p !== a) window.requestAnimationFrame(passo); else rodando = false;
     }
-    function acordar() { if (!rodando) { rodando = true; window.requestAnimationFrame(passo); } }
+    var ligada = false, vigiando = false, modelo = null, horaInicial = hora.textContent;
+    function acordar() { if (ligada && !rodando) { rodando = true; window.requestAnimationFrame(passo); } }
     window.addEventListener("scroll", acordar, { passive: true });
-    window.addEventListener("resize", function () { medir(); acordar(); });
-    medir(); p = alvo(); desenhar();
+    window.addEventListener("resize", function () { if (!ligada) return; medir(); acordar(); });
 
     // o 3D só é baixado quando a cena está chegando; sem WebGL, fica o celular desenhado
-    function semModelo() { m3d = null; cel.classList.remove("tresd"); desenhar(); }
-    var vigia = new IntersectionObserver(function (e) {
-      if (!e[0].isIntersecting) return;
-      vigia.disconnect();
-      import("/3d/docpede3d.js").then(function (m) { return m.montar(palco, "/3d/iphone.glb", semModelo); })
-        .then(function (m) { m3d = m; cel.classList.add("tresd"); desenhar(); })
-        .catch(function () { /* mantém o celular em CSS */ });
-    }, { rootMargin: "150% 0px" });
-    vigia.observe(sec);
+    function semModelo() { m3d = modelo = null; cel.classList.remove("tresd"); if (ligada) desenhar(); }
+    function vigiar() {
+      if (vigiando) return;
+      vigiando = true;
+      var vigia = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        vigia.disconnect();
+        import("/3d/docpede3d.js").then(function (m) { return m.montar(palco, "/3d/iphone.glb", semModelo); })
+          .then(function (m) {
+            modelo = m;
+            if (ligada) { m3d = m; cel.classList.add("tresd"); desenhar(); } else m.opacidade(0);
+          })
+          .catch(function () { /* mantém o celular em CSS */ });
+      }, { rootMargin: "150% 0px" });
+      vigia.observe(sec);
+    }
+    // com movimento: a cena comandada pela rolagem
+    function ligar() {
+      if (ligada) return;
+      ligada = true;
+      sec.classList.add("anima");
+      if (modelo) { m3d = modelo; cel.classList.add("tresd"); }
+      medir(); p = alvo(); desenhar();
+      vigiar();
+    }
+    // "reduzir movimento": a cena vira a página parada (textos, celular desenhado e o quadro aberto)
+    function desligar() {
+      if (!ligada) return;
+      ligada = false;
+      sec.classList.remove("anima");
+      cel.classList.remove("tresd");
+      fim.classList.remove("com3d");
+      if (modelo) modelo.opacidade(0);
+      m3d = null;
+      [].concat(falas, notas, voam, [cel, silencio, fim, titulo, quadro, camera]).forEach(function (el) { el.removeAttribute("style"); });
+      palco.style.removeProperty("--luz-cel"); palco.style.removeProperty("--luz-fim");
+      hora.textContent = horaInicial;
+      quadro.dataset.abre = "1"; quadro.dispatchEvent(new Event("abre"));
+    }
+    aoMudarMovimento.push(function (c) { if (c) desligar(); else ligar(); });
+    if (!calmo) ligar();
   })();
 
   // Inclinação 3D dos celulares seguindo o mouse (como no hero de referência)
   (function () {
-    if (calmo || !window.matchMedia("(hover: hover)").matches) return;
+    if (!window.matchMedia("(hover: hover)").matches) return;
     var fones = document.querySelectorAll(".fone"), quadro = 0, ev = null;
+    aoMudarMovimento.push(function (c) {
+      if (c) fones.forEach(function (f) { f.style.removeProperty("--ry"); f.style.removeProperty("--rx"); });
+    });
     function aplicar() {
       quadro = 0;
+      if (calmo) return;
       var x = (ev.clientX / window.innerWidth - 0.5) * 2, y = (ev.clientY / window.innerHeight - 0.5) * 2;
       fones.forEach(function (f) { f.style.setProperty("--ry", (x * 12).toFixed(2) + "deg"); f.style.setProperty("--rx", (-y * 12).toFixed(2) + "deg"); });
     }
@@ -2022,7 +2069,7 @@
   // MacBook e iPhone 3D no resto da página (sem WebGL, ficam as molduras de antes)
   (function () {
     var alvos = document.querySelectorAll(".fone, .visor .tela, .tela-video, .cine-quadro");
-    if (calmo || (navigator.connection && navigator.connection.saveData) || !alvos.length || !("IntersectionObserver" in window)) return;
+    if ((navigator.connection && navigator.connection.saveData) || !alvos.length || !("IntersectionObserver" in window)) return;
     var ja = false, o = new IntersectionObserver(function (es) {
       if (ja || !es.some(function (e) { return e.isIntersecting; })) return;
       ja = true; o.disconnect();

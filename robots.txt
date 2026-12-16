@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /app/
 Disallow: /blog-src/
+Disallow: /docs/
 
 Sitemap: https://docpede.com.br/sitemap.xml
