@@ -25,3 +25,11 @@ node --test componentes/*.test.js
 Só nomes e faixas, nunca o que a pessoa digitou nem a mensagem: `calculadora_view`, `calculadora_started`, `calculadora_result_view` (com a faixa de horas), `calculadora_scenario_selected`, `calculadora_share_click`, `calculadora_trial_click`. A folha manda `*_share_open`, `*_whatsapp_click`, `*_copy_message`, `*_share_native` e `*_share_complete` (este só quando o celular confirma o compartilhamento). Ninguém confirma o envio pelo WhatsApp: o clique é o máximo que dá para saber.
 
 O link que vai na mensagem leva `utm_source=secretaria` (ou `calculadora`) e o `utm_medium` de por onde saiu (`whatsapp`, `copia`, `compartilhar`). A página inicial guarda essa origem em `docpede:origem` e o cadastro do médico leva junto.
+
+## Pixel da Meta (`pixel.js`)
+
+- Só no site de vendas (início, especialidades, clínicas, secretárias, blog, privacidade). Nunca no `/app`, `/c` ou `/painel`: o próprio script confere o endereço.
+- Só liga depois do "Aceitar" no aviso de cookies (LGPD). A resposta fica no aparelho em `docpede:cookies`. Link com `data-cookies` abre o aviso de novo (está na política de privacidade).
+- Conta a visita (`PageView`) e o clique em "Criar conta" (`Lead`). Nunca manda dado digitado.
+- O número do pixel fica em `PIXEL_ID`, no começo do arquivo. Vazio = nada aparece.
+- Página nova do site: pôr `<script src="/componentes/pixel.js" defer></script>` antes do `</body>` (o `blog-src/build.mjs` já põe).

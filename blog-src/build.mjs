@@ -155,6 +155,7 @@ ${jsonld(json)}
 ${cabecalho(atual)}
 ${corpo}
 ${rodape}
+<script src="/componentes/pixel.js" defer></script>
 </body>
 </html>
 `;
