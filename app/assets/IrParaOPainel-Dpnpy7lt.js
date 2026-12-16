@@ -1,0 +1,1 @@
+import{J as e,_ as t,gt as n,ut as r}from"./index-CgDGOZGI.js";var i=n(r(),1),a=e();function o(){return(0,i.useEffect)(()=>{window.location.replace(`/painel/`+window.location.search)},[]),(0,a.jsx)(t,{})}export{o as default};
