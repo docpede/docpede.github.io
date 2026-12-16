@@ -1706,6 +1706,26 @@
   var menosMovimento = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var calmo = !!(menosMovimento && menosMovimento.matches);
   var aoMudarMovimento = [];
+  // WebGL acelerado por placa de vídeo? Sem GPU (renderização por software: testes automáticos, máquinas virtuais,
+  // aceleração desligada) o 3D trava a página. Ali ficam as molduras, sem baixar o 3D. Com GPU, nada muda.
+  var webglRapido = (function () {
+    var ok;
+    return function () {
+      if (ok !== undefined) return ok;
+      try {
+        var gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+        ok = !!gl;
+        if (gl) {
+          var info = gl.getExtension("WEBGL_debug_renderer_info");
+          var nome = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+          if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(nome)) ok = false;
+          var perde = gl.getExtension("WEBGL_lose_context");
+          if (perde) perde.loseContext();
+        }
+      } catch (e) { ok = false; }
+      return ok;
+    };
+  })();
   if (menosMovimento) {
     var mudouMovimento = function () {
       calmo = menosMovimento.matches;
@@ -2022,7 +2042,7 @@
     // o 3D só é baixado quando a cena está chegando; sem WebGL, fica o celular desenhado
     function semModelo() { m3d = modelo = null; cel.classList.remove("tresd"); if (ligada) desenhar(); }
     function vigiar() {
-      if (vigiando) return;
+      if (vigiando || !webglRapido()) return;
       vigiando = true;
       var vigia = new IntersectionObserver(function (e) {
         if (!e[0].isIntersecting) return;
@@ -2082,7 +2102,7 @@
   // MacBook e iPhone 3D no resto da página (sem WebGL, ficam as molduras de antes)
   (function () {
     var alvos = document.querySelectorAll(".fone, .visor .tela, .tela-video, .cine-quadro");
-    if ((navigator.connection && navigator.connection.saveData) || !alvos.length || !("IntersectionObserver" in window)) return;
+    if ((navigator.connection && navigator.connection.saveData) || !alvos.length || !("IntersectionObserver" in window) || !webglRapido()) return;
     var ja = false, o = new IntersectionObserver(function (es) {
       if (ja || !es.some(function (e) { return e.isIntersecting; })) return;
       ja = true; o.disconnect();
