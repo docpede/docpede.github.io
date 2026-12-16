@@ -25,3 +25,7 @@ node --test componentes/*.test.js
 Só nomes e faixas, nunca o que a pessoa digitou nem a mensagem: `calculadora_view`, `calculadora_started`, `calculadora_result_view` (com a faixa de horas), `calculadora_scenario_selected`, `calculadora_share_click`, `calculadora_trial_click`. A folha manda `*_share_open`, `*_whatsapp_click`, `*_copy_message`, `*_share_native` e `*_share_complete` (este só quando o celular confirma o compartilhamento). Ninguém confirma o envio pelo WhatsApp: o clique é o máximo que dá para saber.
 
 O link que vai na mensagem leva `utm_source=secretaria` (ou `calculadora`) e o `utm_medium` de por onde saiu (`whatsapp`, `copia`, `compartilhar`). A página inicial guarda essa origem em `docpede:origem` e o cadastro do médico leva junto.
+
+## Efeito de pixels dos cartões de plano (`pixelCard.js`)
+
+Gerado do sistema (`src/visual/efeitoDePixels.ts`), não edite aqui: rode o comando escrito no topo daquele arquivo. Liga sozinho todo elemento com `data-pixel-card="escuro"` ou `data-pixel-card="verde"` (`data-pixel-atraso` em ms escalona a entrada). A base do estilo (tela dos pixels atrás, borda fina) está em cada página, junto do cartão, para não piscar enquanto o `componentes.css` carrega. Usado nos planos da página inicial e no preço de `/para-clinicas/`.
