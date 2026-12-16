@@ -1,0 +1,385 @@
+// Chat ao vivo do Docpede (no lugar do botão do WhatsApp).
+//
+// - Pega o botão flutuante (#chat-bt) e todo elemento com data-chat: o toque abre o chat em vez do WhatsApp.
+//   Sem JavaScript, o link do WhatsApp continua funcionando.
+// - data-chat-texto="..." já deixa a mensagem escrita (ex.: "Quero agendar uma demonstração").
+// - Avisa a equipe que tem alguém no site (presença a cada 30 s com a aba visível; "interesse" depois de
+//   30 s, ao chegar nos preços ou ao abrir o chat). A equipe recebe aviso no celular.
+// - No aparelho fica só uma chave aleatória (localStorage "docpede:chat"); no servidor ela vira hash.
+//   Nada de IP, nada de cookie. As mensagens não ficam guardadas no aparelho.
+// Servidor: funções publico_chat_* do Supabase (docpede/app, src/aovivo/README.md).
+(function () {
+  "use strict";
+  if (window.__docpedeChat) return;
+  window.__docpedeChat = true;
+
+  var URL_SUPABASE = "https://fxparoevvldavlipakrt.supabase.co";
+  var CHAVE_PUBLICA = "sb_publishable_MlIUd61FxEOAw-HMwV97Kg_FupMXIFz";
+  var CHAVE_LOCAL = "docpede:chat";
+
+  function chave() {
+    var k = null;
+    try {
+      k = localStorage.getItem(CHAVE_LOCAL);
+    } catch (e) {}
+    if (!k || !/^[A-Za-z0-9_-]{32,80}$/.test(k)) {
+      var bytes = new Uint8Array(24);
+      crypto.getRandomValues(bytes);
+      k = Array.prototype.map.call(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      try {
+        localStorage.setItem(CHAVE_LOCAL, k);
+      } catch (e) {}
+    }
+    return k;
+  }
+
+  // de onde veio (a mesma origem que o cadastro do médico leva)
+  function origem() {
+    var o = {};
+    try {
+      var guardada = JSON.parse(localStorage.getItem("docpede:origem") || "null");
+      if (guardada && typeof guardada === "object") o = guardada;
+    } catch (e) {}
+    var p = new URLSearchParams(location.search);
+    [["utm_source", "fonte"], ["utm_medium", "meio"], ["utm_campaign", "campanha"]].forEach(function (par) {
+      if (p.get(par[0])) o[par[1]] = p.get(par[0]);
+    });
+    if (!o.site_anterior && document.referrer) {
+      try {
+        var r = new URL(document.referrer);
+        if (r.host !== location.host) o.site_anterior = r.host;
+      } catch (e) {}
+    }
+    return o;
+  }
+
+  function rpc(nome, args) {
+    return fetch(URL_SUPABASE + "/rest/v1/rpc/" + nome, {
+      method: "POST",
+      headers: { "content-type": "application/json", apikey: CHAVE_PUBLICA, authorization: "Bearer " + CHAVE_PUBLICA },
+      body: JSON.stringify(args),
+      keepalive: nome === "publico_chat_presenca",
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (corpo) {
+        if (!r.ok) throw new Error((corpo && corpo.message) || "Não conseguimos falar com o servidor. Tente de novo.");
+        return corpo;
+      });
+    });
+  }
+
+  var K = chave();
+  var PAGINA = location.pathname + (location.hash && location.hash.length < 40 ? location.hash : "");
+  var estado = {
+    aberto: false,
+    mensagens: [],
+    ultima: null,
+    identificado: false,
+    online: false,
+    espera: 120,
+    temConversa: false,
+    pediuContato: false,
+    interesse: false,
+    naoLidas: 0,
+  };
+
+  // ── Visual ───────────────────────────────────────────────────────────────────────
+  var css =
+    ".dpc-painel{box-sizing:border-box;margin:0;padding:0;position:fixed;z-index:70;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(620px,calc(100dvh - 120px));display:flex;flex-direction:column;background:#fff;color:#0E1A14;border:1px solid #E3ECE7;border-radius:32px;box-shadow:0 24px 60px -24px rgba(14,26,20,.35);overflow:hidden;font:400 16px/1.45 'Manrope',ui-sans-serif,system-ui,sans-serif;opacity:0;transform:translateY(12px);transition:opacity .18s ease,transform .18s ease}" +
+    ".dpc-painel[hidden]{display:none}.dpc-painel.dpc-visivel{opacity:1;transform:none}" +
+    "@media (max-width:600px){.dpc-painel{left:0;right:0;bottom:0;width:100%;max-width:none;height:min(88dvh,100dvh);border-radius:32px 32px 0 0;padding-bottom:env(safe-area-inset-bottom)}}" +
+    "@media (prefers-reduced-motion:reduce){.dpc-painel{transition:none}}" +
+    ".dpc-topo{display:flex;align-items:center;gap:12px;padding:16px 16px 12px 20px;border-bottom:1px solid #E3ECE7;background:linear-gradient(135deg,#F4FCF8 0%,#DDF6EA 45%,#EEF9F6 70%,#F7FBFF 100%)}" +
+    ".dpc-topo b{display:block;font-size:17px}.dpc-topo small{display:flex;align-items:center;gap:6px;color:#5B6B63;font-size:14px}" +
+    ".dpc-ponto{width:8px;height:8px;border-radius:50%;background:#B8C4BE;flex:none}.dpc-ponto.dpc-on{background:#0BA360}" +
+    ".dpc-fechar{margin-left:auto;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#0E1A14;font-size:26px;line-height:1;cursor:pointer}" +
+    ".dpc-fechar:hover{background:rgba(14,26,20,.06)}" +
+    ".dpc-lista{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#FAFCFB;overscroll-behavior:contain}" +
+    ".dpc-m{max-width:85%;padding:10px 14px;border-radius:22px;white-space:pre-wrap;word-wrap:break-word}" +
+    ".dpc-m.dpc-eu{align-self:flex-end;background:#0BA360;color:#fff;border-bottom-right-radius:8px}" +
+    ".dpc-m.dpc-equipe{align-self:flex-start;background:#fff;border:1px solid #E3ECE7;border-bottom-left-radius:8px}" +
+    ".dpc-s{align-self:center;text-align:center;color:#5B6B63;font-size:13px;max-width:92%}" +
+    ".dpc-ficha{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #E3ECE7;border-radius:24px;background:#fff}" +
+    ".dpc-ficha p{margin:0;font-size:15px}.dpc-ficha input{min-height:48px;padding:0 14px;border:1px solid #E3ECE7;border-radius:16px;font:inherit;font-size:16px;color:#0E1A14;background:#fff}" +
+    ".dpc-linha{display:flex;gap:8px;flex-wrap:wrap}" +
+    ".dpc-bt{min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#0BA360;color:#fff;font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}.dpc-bt:hover{background:#078A50}" +
+    ".dpc-bt.dpc-claro{background:transparent;color:#05603A}" +
+    ".dpc-erro{margin:0 16px 8px;padding:10px 14px;border-radius:16px;background:#FEF3F2;color:#B42318;font-size:14px}" +
+    ".dpc-rodape{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid #E3ECE7;background:#fff}" +
+    ".dpc-rodape textarea{flex:1;min-height:48px;max-height:140px;resize:none;padding:12px 16px;border:1px solid #E3ECE7;border-radius:24px;font:inherit;font-size:16px;color:#0E1A14;background:#fff;outline:none}" +
+    ".dpc-rodape textarea:focus,.dpc-ficha input:focus{border-color:#0BA360}" +
+    ".dpc-enviar{width:48px;height:48px;flex:none;border:0;border-radius:50%;background:#0BA360;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}" +
+    ".dpc-enviar:disabled{opacity:.5}.dpc-enviar svg{width:22px;height:22px}" +
+    ".dpc-nota{padding:0 16px 10px;background:#fff;color:#5B6B63;font-size:12px}.dpc-nota a{color:#05603A}" +
+    ".dpc-selo[hidden]{display:none!important}.dpc-selo{display:block;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#DC1F26;color:#fff;font:700 13px/22px 'Manrope',system-ui,sans-serif;text-align:center}" +
+    ".chat-bt{position:fixed}.chat-bt .dpc-on-bt{display:block!important;position:absolute;left:10px;top:8px;width:10px;height:10px;border-radius:50%;background:#7CF0B5;box-shadow:0 0 0 2px #077A47}" +
+    "@media print{.dpc-painel{display:none!important}}";
+  var estilo = document.createElement("style");
+  estilo.textContent = css;
+  document.head.appendChild(estilo);
+
+  var ICONE_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg>';
+  var ICONE_ENVIAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
+
+  var painel = document.createElement("div");
+  painel.className = "dpc-painel";
+  painel.hidden = true;
+  painel.setAttribute("role", "dialog");
+  painel.setAttribute("aria-label", "Chat com o Docpede");
+  painel.innerHTML =
+    '<div class="dpc-topo"><div><b>Fale com o Docpede</b><small><span class="dpc-ponto"></span><span class="dpc-status">Respondemos em poucos minutos</span></small></div>' +
+    '<button type="button" class="dpc-fechar" aria-label="Fechar o chat">×</button></div>' +
+    '<div class="dpc-lista" aria-live="polite"></div>' +
+    '<p class="dpc-erro" hidden></p>' +
+    '<form class="dpc-rodape"><textarea rows="1" maxlength="2000" placeholder="Escreva sua mensagem" aria-label="Sua mensagem" enterkeyhint="send"></textarea>' +
+    '<button type="submit" class="dpc-enviar" aria-label="Enviar">' + ICONE_ENVIAR + "</button></form>" +
+    '<p class="dpc-nota">Para médicos, secretárias e clínicas. Receita e atestado se pedem pelo link do seu médico. <a href="/privacidade/">Privacidade</a></p>';
+  document.body.appendChild(painel);
+
+  var lista = painel.querySelector(".dpc-lista");
+  var erroEl = painel.querySelector(".dpc-erro");
+  var form = painel.querySelector(".dpc-rodape");
+  var caixa = form.querySelector("textarea");
+  var botaoEnviar = form.querySelector(".dpc-enviar");
+  var status = painel.querySelector(".dpc-status");
+  var ponto = painel.querySelector(".dpc-ponto");
+
+  var botao = document.getElementById("chat-bt");
+  var selo = document.createElement("b");
+  selo.className = "dpc-selo";
+  selo.hidden = true;
+  if (botao) {
+    botao.innerHTML = ICONE_CHAT + "<span>Fale com a gente</span>";
+    botao.setAttribute("aria-label", "Abrir o chat com o Docpede");
+    botao.removeAttribute("target");
+    botao.appendChild(selo);
+  }
+
+  function mostrarErro(t) {
+    erroEl.textContent = t || "";
+    erroEl.hidden = !t;
+  }
+
+  function el(tag, classe, texto) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+
+  function fichaDeContato(explica) {
+    var f = el("form", "dpc-ficha");
+    f.appendChild(el("p", null, explica));
+    var nome = el("input");
+    nome.name = "nome";
+    nome.autocomplete = "name";
+    nome.placeholder = "Seu nome";
+    nome.setAttribute("aria-label", "Seu nome");
+    nome.required = true;
+    var zap = el("input");
+    zap.name = "whatsapp";
+    zap.type = "tel";
+    zap.inputMode = "tel";
+    zap.autocomplete = "tel";
+    zap.placeholder = "WhatsApp com DDD";
+    zap.setAttribute("aria-label", "Seu WhatsApp com DDD");
+    zap.required = true;
+    var linha = el("div", "dpc-linha");
+    var ok = el("button", "dpc-bt", "Salvar");
+    ok.type = "submit";
+    var depois = el("button", "dpc-bt dpc-claro", "Agora não");
+    depois.type = "button";
+    depois.addEventListener("click", function () {
+      estado.pediuContato = true;
+      f.remove();
+    });
+    linha.appendChild(ok);
+    linha.appendChild(depois);
+    f.appendChild(nome);
+    f.appendChild(zap);
+    f.appendChild(linha);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      ok.disabled = true;
+      rpc("publico_chat_identificar", { _chave: K, _nome: nome.value, _whatsapp: zap.value })
+        .then(function (r) {
+          mostrarErro("");
+          estado.pediuContato = true;
+          receber(r, true);
+        })
+        .catch(function (err) {
+          ok.disabled = false;
+          mostrarErro(err.message);
+        });
+    });
+    return f;
+  }
+
+  function desenhar() {
+    lista.innerHTML = "";
+    lista.appendChild(el("div", "dpc-m dpc-equipe", "Oi! Aqui é do time do Docpede. Como podemos te ajudar?"));
+    estado.mensagens.forEach(function (m) {
+      if (m.de === "sistema") lista.appendChild(el("p", "dpc-s", m.texto));
+      else lista.appendChild(el("div", "dpc-m " + (m.de === "visitante" ? "dpc-eu" : "dpc-equipe"), m.texto));
+    });
+    var ultimaMinha = null;
+    var respondida = false;
+    estado.mensagens.forEach(function (m) {
+      if (m.de === "visitante") {
+        ultimaMinha = m;
+        respondida = false;
+      } else if (m.de === "equipe") respondida = true;
+    });
+    if (!estado.identificado && ultimaMinha) {
+      var esperando = !respondida && Date.now() - Date.parse(ultimaMinha.em) > estado.espera * 1000;
+      if (esperando)
+        lista.appendChild(fichaDeContato("Nossa equipe está um pouco ocupada. Deixe seu WhatsApp que respondemos por lá, sem você precisar ficar aqui."));
+      else if (!estado.pediuContato && estado.mensagens.filter(function (m) { return m.de === "visitante"; }).length >= 2)
+        lista.appendChild(fichaDeContato("Para não perder a conversa, qual o seu nome e WhatsApp?"));
+    }
+    lista.scrollTop = lista.scrollHeight;
+  }
+
+  function mostrarOnline() {
+    status.textContent = estado.online ? "Online agora" : "Respondemos em poucos minutos";
+    ponto.classList.toggle("dpc-on", estado.online);
+    if (botao) {
+      var p = botao.querySelector(".dpc-on-bt");
+      if (estado.online && !p) {
+        p = el("i", "dpc-on-bt");
+        botao.appendChild(p);
+      } else if (!estado.online && p) p.remove();
+    }
+  }
+
+  function receber(r, tudo) {
+    if (!r || !Array.isArray(r.mensagens)) return;
+    estado.online = Boolean(r.online);
+    estado.identificado = Boolean(r.identificado);
+    if (typeof r.espera_segundos === "number") estado.espera = r.espera_segundos;
+    var novas = tudo ? r.mensagens : r.mensagens.filter(function (m) { return !estado.mensagens.some(function (a) { return a.id === m.id; }); });
+    if (tudo) estado.mensagens = [];
+    novas.forEach(function (m) {
+      estado.mensagens.push(m);
+      if (!estado.aberto && m.de === "equipe" && !tudo) estado.naoLidas++;
+    });
+    if (estado.mensagens.length) {
+      estado.temConversa = true;
+      estado.ultima = estado.mensagens[estado.mensagens.length - 1].em;
+    }
+    selo.hidden = !estado.naoLidas;
+    selo.textContent = String(estado.naoLidas);
+    mostrarOnline();
+    if (estado.aberto || tudo) desenhar();
+  }
+
+  function ler(tudo) {
+    return rpc("publico_chat_ler", { _chave: K, _depois: tudo ? null : estado.ultima })
+      .then(function (r) { receber(r, tudo); })
+      .catch(function () {});
+  }
+
+  // ── Presença ──────────────────────────────────────────────────────────────────────
+  function presenca() {
+    if (document.visibilityState !== "visible") return;
+    rpc("publico_chat_presenca", { _chave: K, _pagina: PAGINA, _origem: origem(), _interesse: estado.interesse })
+      .then(function (r) {
+        estado.online = Boolean(r && r.online);
+        mostrarOnline();
+      })
+      .catch(function () {});
+  }
+  function comInteresse() {
+    if (estado.interesse) return;
+    estado.interesse = true;
+    presenca();
+  }
+  presenca();
+  setInterval(presenca, 30000);
+  setTimeout(comInteresse, 30000);
+  document.addEventListener("visibilitychange", presenca);
+  if ("IntersectionObserver" in window) {
+    var olho = new IntersectionObserver(function (itens) {
+      if (itens.some(function (i) { return i.isIntersecting; })) {
+        comInteresse();
+        olho.disconnect();
+      }
+    });
+    document.querySelectorAll("#precos,#planos,[id*='preco'],[id*='plano']").forEach(function (e) { olho.observe(e); });
+  }
+
+  // ── Abrir, fechar, enviar ─────────────────────────────────────────────────────────
+  var relogio = null;
+  function abrir(texto) {
+    comInteresse();
+    estado.aberto = true;
+    estado.naoLidas = 0;
+    selo.hidden = true;
+    painel.hidden = false;
+    requestAnimationFrame(function () { painel.classList.add("dpc-visivel"); });
+    if (texto && !caixa.value) caixa.value = texto;
+    desenhar();
+    ler(true);
+    clearInterval(relogio);
+    relogio = setInterval(function () {
+      if (document.visibilityState === "visible") ler(false).then(desenhar);
+    }, 3000);
+    setTimeout(function () { caixa.focus(); }, 50);
+  }
+  function fechar() {
+    estado.aberto = false;
+    painel.classList.remove("dpc-visivel");
+    clearInterval(relogio);
+    relogio = setInterval(function () {
+      if (estado.temConversa && document.visibilityState === "visible") ler(false);
+    }, 15000);
+    setTimeout(function () { if (!estado.aberto) painel.hidden = true; }, 180);
+    if (botao) botao.focus();
+  }
+
+  painel.querySelector(".dpc-fechar").addEventListener("click", fechar);
+  painel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") fechar();
+  });
+  function enviar(e) {
+    if (e) e.preventDefault();
+    var t = caixa.value.trim();
+    if (!t) return;
+    botaoEnviar.disabled = true;
+    rpc("publico_chat_enviar", { _chave: K, _texto: t, _pagina: PAGINA, _origem: origem() })
+      .then(function (r) {
+        caixa.value = "";
+        caixa.style.height = "";
+        mostrarErro("");
+        receber(r, true);
+      })
+      .catch(function (err) {
+        // o texto continua na caixa para tentar de novo
+        mostrarErro(navigator.onLine === false ? "Você está sem internet. A mensagem continua aqui para enviar de novo." : err.message);
+      })
+      .then(function () { botaoEnviar.disabled = false; });
+  }
+  form.addEventListener("submit", enviar);
+  caixa.addEventListener("keydown", function (e) {
+    // no computador, Enter envia e Shift+Enter quebra a linha; no celular, o Enter do teclado quebra a linha
+    if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(hover: hover)").matches) enviar(e);
+  });
+  caixa.addEventListener("input", function () {
+    caixa.style.height = "auto";
+    caixa.style.height = Math.min(caixa.scrollHeight, 140) + "px";
+  });
+
+  function ligar(alvo) {
+    alvo.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (estado.aberto && alvo === botao) fechar();
+      else abrir(alvo.getAttribute("data-chat-texto") || "");
+    });
+  }
+  if (botao) ligar(botao);
+  document.querySelectorAll("[data-chat]").forEach(ligar);
+
+  // quem já conversou: confere se a equipe respondeu enquanto estava fora
+  ler(true).then(function () {
+    if (estado.temConversa) relogio = setInterval(function () { if (document.visibilityState === "visible") ler(false); }, 15000);
+  });
+})();

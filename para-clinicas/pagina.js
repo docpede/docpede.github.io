@@ -2,7 +2,7 @@
 // As telas são desenhadas aqui mesmo (./telas.js). O 3D só carrega depois do primeiro gesto.
 // "Experimente com a sua marca" acontece só neste aparelho: nada é enviado nem guardado.
 import { CLINICAS, marcaPropria, desenhar, contraste, letraSobre } from "./telas.js";
-import { precoClinica, reais, lerMedicos, prender, linkDoTeste, linkDaDemonstracao, MIN_MEDICOS, MAX_MEDICOS, INICIAL } from "/componentes/precoClinica.js";
+import { precoClinica, reais, lerMedicos, prender, linkDoTeste, linkDaDemonstracao, mensagemDeDemonstracao, MIN_MEDICOS, MAX_MEDICOS, INICIAL } from "/componentes/precoClinica.js";
 
 const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, r = document) => r.querySelector(s);
@@ -468,6 +468,8 @@ filtro.addEventListener("click", (e) => {
     el("pc-economia").textContent = `${reais(p.economiaAnual)} por ano`;
     const teste = linkDoTeste(medicos, periodo), demo = linkDaDemonstracao(medicos);
     el("pc-teste").href = teste; el("pc-demo").href = demo;
+    // o chat do site abre com a mensagem pronta (o link do WhatsApp fica para quem está sem JavaScript)
+    el("pc-demo").setAttribute("data-chat-texto", mensagemDeDemonstracao(medicos));
     clearTimeout(falar);
     falar = setTimeout(() => {
       leitor.textContent = `${medicos} ${medicos === 1 ? "médico" : "médicos"}: ${anual ? `${reais(p.anualPorMes)} por mês no plano anual, ${reais(p.anual)} por ano` : `${reais(p.mensal)} por mês`}.`;
