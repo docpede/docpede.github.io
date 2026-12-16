@@ -788,6 +788,26 @@ Acho que vale a pena experimentarmos. São 14 dias grátis, sem precisar de cart
 <script>
 (function () {
   var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // WebGL acelerado por placa de vídeo? Sem GPU (renderização por software: testes automáticos, máquinas virtuais,
+  // aceleração desligada) o 3D trava a página. Ali ficam as molduras, sem baixar o 3D. Com GPU, nada muda.
+  var webglRapido = (function () {
+    var ok;
+    return function () {
+      if (ok !== undefined) return ok;
+      try {
+        var gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+        ok = !!gl;
+        if (gl) {
+          var info = gl.getExtension("WEBGL_debug_renderer_info");
+          var nome = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+          if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(nome)) ok = false;
+          var perde = gl.getExtension("WEBGL_lose_context");
+          if (perde) perde.loseContext();
+        }
+      } catch (e) { ok = false; }
+      return ok;
+    };
+  })();
   function medir(evento, dados) {
     window.dataLayer = window.dataLayer || [];
     var d = { event: evento };
@@ -943,7 +963,7 @@ Acho que vale a pena experimentarmos. São 14 dias grátis, sem precisar de cart
   // a mesma tela, e a abertura carrega sem disputar o celular. Sem WebGL ou com economia de dados, ficam as molduras.
   (function () {
     var aparelhos = document.querySelectorAll("[data-aparelho], .fone");
-    if ((navigator.connection && navigator.connection.saveData) || !aparelhos.length || !("IntersectionObserver" in window)) return;
+    if ((navigator.connection && navigator.connection.saveData) || !aparelhos.length || !("IntersectionObserver" in window) || !webglRapido()) return;
     var ja = false, o = new IntersectionObserver(function (es) {
       if (ja || !es.some(function (e) { return e.isIntersecting; })) return;
       ja = true; o.disconnect();
