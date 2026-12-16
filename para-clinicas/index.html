@@ -546,6 +546,22 @@
     } catch (e) {}
   })();
 </script>
-<script src="/componentes/pixelCard.js" defer></script>
+<script>
+(function () {
+  // O efeito de pixels dos cartões só é preparado quando eles estão chegando à tela (antes, tudo era montado na abertura)
+  var alvo = document.querySelector("[data-pixel-card]");
+  if (!alvo) return;
+  var feito = false;
+  function carregar() {
+    if (feito) return; feito = true;
+    var s = document.createElement("script"); s.src = "/componentes/pixelCard.js"; s.async = true; document.head.appendChild(s);
+  }
+  if (!("IntersectionObserver" in window)) return carregar();
+  var o = new IntersectionObserver(function (es) {
+    if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); carregar(); }
+  }, { rootMargin: "1200px 0px" });
+  o.observe(alvo);
+})();
+</script>
 </body>
 </html>

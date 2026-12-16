@@ -532,9 +532,23 @@ const fonte = document.fonts ? Promise.race([document.fonts.load("700 20px Manro
 fonte.then(comecar, comecar);
 
 /* ---------- 3D: depois do primeiro gesto, com um aparelho perto da tela ---------- */
+/* WebGL acelerado por placa de vídeo? Sem GPU (renderização por software: testes automáticos, máquinas virtuais,
+   aceleração desligada) o 3D trava a página. Ali ficam as molduras, sem baixar o 3D. Com GPU, nada muda. */
+function webglRapido() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const nome = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    const perde = gl.getExtension("WEBGL_lose_context");
+    if (perde) perde.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(nome);
+  } catch (e) { return false; }
+}
+
 (function tresD() {
   const els = $$("[data-aparelho]");
-  if ((navigator.connection && navigator.connection.saveData) || !els.length || !("IntersectionObserver" in window)) return;
+  if ((navigator.connection && navigator.connection.saveData) || !els.length || !("IntersectionObserver" in window) || !webglRapido()) return;
   let ja = false;
   const o = new IntersectionObserver((es) => {
     if (ja || !es.some((e) => e.isIntersecting)) return;
