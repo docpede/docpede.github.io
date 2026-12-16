@@ -1700,6 +1700,8 @@
 <div class="sb-trilha" id="sb-trilha" aria-hidden="true"><div class="sb-barra" id="sb-barra"></div></div>
 
 <script>
+// O início da página espera a primeira pintura: a leitura de layout e a montagem das cenas não seguram a abertura
+function iniciarPagina() {
 (function () {
   // "Reduzir movimento" ligado no aparelho: sem cenas comandadas pela rolagem, sem inclinação pelo mouse
   // e com os aparelhos 3D parados (o 3D cuida de si em /3d/aparelhos.src.js). Muda na hora se a preferência mudar.
@@ -2216,6 +2218,11 @@
     }, { threshold: 0.1 }).observe(v);
   })();
 
+})();
+}
+(function () {
+  var ir = function () { window.requestAnimationFrame(function () { window.setTimeout(iniciarPagina, 0); }); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ir); else ir();
 })();
 </script>
 <script>
