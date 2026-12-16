@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /app/
+Disallow: /sus/
 Disallow: /blog-src/
 Disallow: /docs/
 
