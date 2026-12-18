@@ -16,7 +16,7 @@
   var ID = "G-2M2GNW5CG2";
   var CHAVE = "docpede_medicao";
   var VALIDADE = 365 * 24 * 60 * 60 * 1000;
-  var META = ""; // número do pixel da Meta (Gerenciador de Eventos). Vazio = desligado.
+  var META = "41012775158368096"; // número do pixel da Meta (Gerenciador de Eventos). Vazio = desligado.
   var comMeta = /^\d{10,20}$/.test(META) && !/^\/(app|c|painel)(\/|$)/.test(location.pathname);
 
   function ler() {
