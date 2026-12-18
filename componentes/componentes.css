@@ -52,7 +52,7 @@
 .calc-quadros { display: grid; grid-template-columns: repeat(auto-fill, minmax(14px, 1fr)); gap: 5px; max-width: 420px; }
 .calc-quadros i { position: relative; display: block; aspect-ratio: 1; border-radius: 4px; background: #EBEDE9; overflow: hidden; }
 .calc-quadros i::after { content: ""; position: absolute; inset: 0; background: var(--verde); transform-origin: left center; transform: scaleX(var(--f, 0)); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-.calc-mes-legenda { margin-top: 10px; font-size: 14px; color: var(--tinta-3); line-height: 1.45; }
+.calc-mes-legenda { display: none; margin-top: 10px; font-size: 14px; color: var(--tinta-3); line-height: 1.45; }
 .calc-ano { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--linha); }
 .calc-medio { margin-top: 6px; font-size: clamp(40px, 10vw, 58px); font-weight: 600; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .calc-base { margin-top: 18px; font-size: 13.5px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }

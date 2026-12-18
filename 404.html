@@ -22,6 +22,8 @@
         if (p.indexOf("/app/") !== 0 || daEquipe.indexOf(primeiro) < 0)
           document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content", "default");
         if (p.indexOf("/app/") === 0) location.replace("/app/?rota=" + encodeURIComponent(p.slice(4) + location.search + location.hash));
+        // Docpede SUS de teste (montado à parte, em /sus/): mesmo jeito, /sus/?rota=/sus/unidade
+        if (p.indexOf("/sus/") === 0) location.replace("/sus/?rota=" + encodeURIComponent(p + location.search + location.hash));
       })();
     </script>
     <style>

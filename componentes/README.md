@@ -26,10 +26,6 @@ Só nomes e faixas, nunca o que a pessoa digitou nem a mensagem: `calculadora_vi
 
 O link que vai na mensagem leva `utm_source=secretaria` (ou `calculadora`) e o `utm_medium` de por onde saiu (`whatsapp`, `copia`, `compartilhar`). A página inicial guarda essa origem em `docpede:origem` e o cadastro do médico leva junto.
 
-## Pixel da Meta (`pixel.js`)
+## Efeito de pixels dos cartões de plano (`pixelCard.js`)
 
-- Só no site de vendas (início, especialidades, clínicas, secretárias, blog, privacidade). Nunca no `/app`, `/c` ou `/painel`: o próprio script confere o endereço.
-- Só liga depois do "Aceitar" no aviso de cookies (LGPD). A resposta fica no aparelho em `docpede:cookies`. Link com `data-cookies` abre o aviso de novo (está na política de privacidade).
-- Conta a visita (`PageView`) e o clique em "Criar conta" (`Lead`). Nunca manda dado digitado.
-- O número do pixel fica em `PIXEL_ID`, no começo do arquivo. Vazio = nada aparece.
-- Página nova do site: pôr `<script src="/componentes/pixel.js" defer></script>` antes do `</body>` (o `blog-src/build.mjs` já põe).
+Gerado do sistema (`src/visual/efeitoDePixels.ts`), não edite aqui: rode o comando escrito no topo daquele arquivo. Liga sozinho todo elemento com `data-pixel-card="escuro"` ou `data-pixel-card="verde"` (`data-pixel-atraso` em ms escalona a entrada). A base do estilo (tela dos pixels atrás, borda fina) está em cada página, junto do cartão, para não piscar enquanto o `componentes.css` carrega. Usado nos planos da página inicial e no preço de `/para-clinicas/`.
