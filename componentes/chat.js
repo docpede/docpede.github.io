@@ -80,6 +80,7 @@
     espera: 120,
     temConversa: false,
     pediuContato: false,
+    dispensouDepoisDe: null,
     interesse: false,
     naoLidas: 0,
   };
@@ -185,23 +186,43 @@
     return e;
   }
 
-  function fichaDeContato(explica) {
+  // O quadro de nome e WhatsApp é feito uma vez só e nunca é apagado e refeito enquanto aparece:
+  // a conversa é lida a cada 3 s e, se ele fosse refeito, o campo em que a pessoa digita sumiria
+  // junto com o que ela escreveu (no celular, o teclado fechava no meio do nome).
+  var ficha = null;
+  var fichaTexto = null;
+
+  function fichaDeContato() {
     var f = el("form", "dpc-ficha");
-    f.appendChild(el("p", null, explica));
+    fichaTexto = el("p");
+    f.appendChild(fichaTexto);
     var nome = el("input");
     nome.name = "nome";
+    nome.type = "text";
     nome.autocomplete = "name";
+    nome.autocapitalize = "words";
+    nome.maxLength = 120;
     nome.placeholder = "Seu nome";
     nome.setAttribute("aria-label", "Seu nome");
+    nome.setAttribute("enterkeyhint", "next");
     nome.required = true;
     var zap = el("input");
     zap.name = "whatsapp";
     zap.type = "tel";
     zap.inputMode = "tel";
     zap.autocomplete = "tel";
+    zap.maxLength = 30;
     zap.placeholder = "WhatsApp com DDD";
     zap.setAttribute("aria-label", "Seu WhatsApp com DDD");
+    zap.setAttribute("enterkeyhint", "done");
     zap.required = true;
+    // Enter no nome passa para o WhatsApp em vez de mandar o quadro pela metade
+    nome.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        zap.focus();
+      }
+    });
     var linha = el("div", "dpc-linha");
     var ok = el("button", "dpc-bt", "Salvar");
     ok.type = "submit";
@@ -209,7 +230,8 @@
     depois.type = "button";
     depois.addEventListener("click", function () {
       estado.pediuContato = true;
-      f.remove();
+      estado.dispensouDepoisDe = ultimaDoVisitante();
+      tirarFicha();
     });
     linha.appendChild(ok);
     linha.appendChild(depois);
@@ -218,11 +240,13 @@
     f.appendChild(linha);
     f.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (ok.disabled) return;
       ok.disabled = true;
       rpc("publico_chat_identificar", { _chave: K, _nome: nome.value, _whatsapp: zap.value })
         .then(function (r) {
           mostrarErro("");
           estado.pediuContato = true;
+          if (document.activeElement && f.contains(document.activeElement)) document.activeElement.blur();
           receber(r, true);
         })
         .catch(function (err) {
@@ -233,13 +257,45 @@
     return f;
   }
 
+  function tirarFicha() {
+    if (ficha) ficha.remove();
+    ficha = null;
+    fichaTexto = null;
+  }
+
+  function ultimaDoVisitante() {
+    var u = null;
+    estado.mensagens.forEach(function (m) { if (m.de === "visitante") u = m.id; });
+    return u;
+  }
+
+  // Desenha só o que mudou: as mensagens novas entram antes do quadro de contato,
+  // e o quadro (com o que a pessoa já digitou) fica onde está.
+  var boasVindas = null;
+  var desenhadas = [];
+
   function desenhar() {
-    lista.innerHTML = "";
-    lista.appendChild(el("div", "dpc-m dpc-equipe", "Oi! Aqui é do time do Docpede. Como podemos te ajudar?"));
-    estado.mensagens.forEach(function (m) {
-      if (m.de === "sistema") lista.appendChild(el("p", "dpc-s", m.texto));
-      else lista.appendChild(el("div", "dpc-m " + (m.de === "visitante" ? "dpc-eu" : "dpc-equipe"), m.texto));
+
+    var mudou = false;
+    if (!boasVindas) {
+      boasVindas = el("div", "dpc-m dpc-equipe", "Oi! Aqui é do time do Docpede. Como podemos te ajudar?");
+      lista.insertBefore(boasVindas, ficha);
+      mudou = true;
+    }
+    var ids = estado.mensagens.map(function (m) { return m.id; });
+    var mesmoComeco = desenhadas.length <= ids.length && desenhadas.every(function (d, i) { return d.id === ids[i]; });
+    if (!mesmoComeco) {
+      desenhadas.forEach(function (d) { d.no.remove(); });
+      desenhadas = [];
+      mudou = true;
+    }
+    estado.mensagens.slice(desenhadas.length).forEach(function (m) {
+      var no = m.de === "sistema" ? el("p", "dpc-s", m.texto) : el("div", "dpc-m " + (m.de === "visitante" ? "dpc-eu" : "dpc-equipe"), m.texto);
+      lista.insertBefore(no, ficha);
+      desenhadas.push({ id: m.id, no: no });
+      mudou = true;
     });
+
     var ultimaMinha = null;
     var respondida = false;
     estado.mensagens.forEach(function (m) {
@@ -248,14 +304,28 @@
         respondida = false;
       } else if (m.de === "equipe") respondida = true;
     });
+    var explica = null;
     if (!estado.identificado && ultimaMinha) {
       var esperando = !respondida && Date.now() - Date.parse(ultimaMinha.em) > estado.espera * 1000;
-      if (esperando)
-        lista.appendChild(fichaDeContato("Nossa equipe está um pouco ocupada. Deixe seu WhatsApp que respondemos por lá, sem você precisar ficar aqui."));
+      if (esperando && estado.dispensouDepoisDe !== ultimaMinha.id)
+        explica = "Nossa equipe está um pouco ocupada. Deixe seu WhatsApp que respondemos por lá, sem você precisar ficar aqui.";
       else if (!estado.pediuContato && estado.mensagens.filter(function (m) { return m.de === "visitante"; }).length >= 2)
-        lista.appendChild(fichaDeContato("Para não perder a conversa, qual o seu nome e WhatsApp?"));
+        explica = "Para não perder a conversa, qual o seu nome e WhatsApp?";
     }
-    lista.scrollTop = lista.scrollHeight;
+    // Quem está digitando no quadro não perde o quadro, nem quando a equipe responde no meio.
+    var digitando = ficha && ficha.contains(document.activeElement);
+    if (!explica && ficha && !(digitando && !estado.identificado)) {
+      tirarFicha();
+    } else if (explica && !ficha) {
+      ficha = fichaDeContato();
+      fichaTexto.textContent = explica;
+      lista.appendChild(ficha);
+      mudou = true;
+    } else if (explica && fichaTexto.textContent !== explica) {
+      fichaTexto.textContent = explica;
+    }
+    // só desce a conversa quando chegou algo novo, e nunca enquanto a pessoa preenche o quadro
+    if (mudou && !digitando) lista.scrollTop = lista.scrollHeight;
   }
 
   function mostrarOnline() {
@@ -358,7 +428,7 @@
     ler(true);
     clearInterval(relogio);
     relogio = setInterval(function () {
-      if (document.visibilityState === "visible") ler(false).then(desenhar);
+      if (document.visibilityState === "visible") ler(false);
     }, 3000);
     setTimeout(function () { caixa.focus(); }, 50);
   }
