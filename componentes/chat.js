@@ -73,6 +73,7 @@
   var PAGINA = location.pathname + (location.hash && location.hash.length < 40 ? location.hash : "");
   var estado = {
     aberto: false,
+    contatoMedido: false,
     mensagens: [],
     ultima: null,
     identificado: false,
@@ -246,6 +247,7 @@
       rpc("publico_chat_identificar", { _chave: K, _nome: nome.value, _whatsapp: zap.value })
         .then(function (r) {
           mostrarErro("");
+          if (!estado.pediuContato) medir("Lead");
           estado.pediuContato = true;
           if (document.activeElement && f.contains(document.activeElement)) document.activeElement.blur();
           receber(r, true);
@@ -415,9 +417,21 @@
   }
 
   // ── Abrir, fechar, enviar ─────────────────────────────────────────────────────────
+  // Medição (pixel da Meta, só com aceite): o chat avisa que abriu e que deixaram contato, nunca o conteúdo.
+  function medir(nome) {
+    try {
+      if (!window.docpedeMeta) return;
+      var b = new Uint8Array(8);
+      crypto.getRandomValues(b);
+      var id = nome + "-" + Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+      window.docpedeMeta(nome, id);
+    } catch (e) {}
+  }
+
   var relogio = null;
   function abrir(texto) {
     comInteresse();
+    if (!estado.contatoMedido) { estado.contatoMedido = true; medir("Contact"); }
     estado.aberto = true;
     estado.naoLidas = 0;
     selo.hidden = true;

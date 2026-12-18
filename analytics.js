@@ -8,7 +8,8 @@
   - Só liga com META preenchido e depois do mesmo "Aceitar", que então cita a Meta.
   - Quem aceitou antes, quando a faixa ainda não citava a Meta, vê a faixa de novo:
     o aceite antigo vale só para o Google (campo m da escolha).
-  - Conta a visita (PageView) e o clique em "Criar conta" (Lead). Nunca dado digitado.
+  - Conta a visita (PageView), o clique em "Criar conta" (CriarContaClique) e, no chat, abrir (Contact) e
+    deixar nome e WhatsApp (Lead). O pixel nunca recebe o que a pessoa digita: só o fato de o evento ter ocorrido.
   - Este arquivo só está nas páginas de venda: nunca no /app, /c ou /painel.
 */
 (function () {
@@ -49,8 +50,15 @@
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="/app/criar-conta"]');
-    if (a && metaLigada && window.fbq) window.fbq("track", "Lead");
+    if (a && metaLigada && window.fbq) window.fbq("trackCustom", "CriarContaClique");
   }, true);
+  // Para o chat: window.docpedeMeta("Contact" | "Lead", id) só dispara com a Meta ligada (aceite dado).
+  // O id evita contar duas vezes o mesmo evento se ele também chegar pelo servidor.
+  window.docpedeMeta = function (nome, id) {
+    if (!metaLigada || !window.fbq || !/^(Contact|Lead)$/.test(nome)) return false;
+    window.fbq("track", nome, {}, id ? { eventID: String(id) } : undefined);
+    return true;
+  };
   function limpar() {
     try { localStorage.removeItem(CHAVE); } catch (e) {}
   }
