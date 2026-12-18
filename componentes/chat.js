@@ -113,6 +113,7 @@
     ".dpc-enviar{width:48px;height:48px;flex:none;border:0;border-radius:50%;background:#0BA360;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}" +
     ".dpc-enviar:disabled{opacity:.5}.dpc-enviar svg{width:22px;height:22px}" +
     ".dpc-nota{padding:0 16px 10px;background:#fff;color:#5B6B63;font-size:12px}.dpc-nota a{color:#05603A}" +
+    ".dpc-teclado .dpc-nota{display:none}.dpc-painel.dpc-teclado{padding-bottom:0}" +
     ".dpc-selo[hidden]{display:none!important}.dpc-selo{display:block;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#DC1F26;color:#fff;font:700 13px/22px 'Manrope',system-ui,sans-serif;text-align:center}" +
     ".chat-bt{position:fixed}.chat-bt .dpc-on-bt{display:block!important;position:absolute;left:10px;top:8px;width:10px;height:10px;border-radius:50%;background:#7CF0B5;box-shadow:0 0 0 2px #077A47}" +
     ".dpc-balao[hidden]{display:none}.dpc-balao{box-sizing:border-box;position:fixed;z-index:65;right:max(16px,env(safe-area-inset-right));bottom:calc(80px + env(safe-area-inset-bottom));width:300px;max-width:calc(100vw - 32px);display:flex;align-items:flex-start;gap:4px;padding:6px 6px 6px 0;background:#fff;color:#0E1A14;border:1px solid #E3ECE7;border-radius:24px 24px 8px 24px;box-shadow:0 18px 40px -20px rgba(14,26,20,.4);font:400 15px/1.4 'Manrope',ui-sans-serif,system-ui,sans-serif;animation:dpc-sobe .2s ease}" +
@@ -429,9 +430,38 @@
     clearInterval(relogio);
     relogio = setInterval(function () {
       if (document.visibilityState === "visible") ler(false);
-    }, 3000);
+    }, 2000);
     setTimeout(function () { caixa.focus(); }, 50);
   }
+  // Celular: o teclado não pode cobrir a caixa de escrever nem o quadro de contato. O chat fica do tamanho
+  // da parte da tela que sobra acima do teclado (o iPhone não encolhe a página quando o teclado abre).
+  var vv = window.visualViewport;
+  function ajustarAoTeclado() {
+    if (!vv || painel.hidden || !window.matchMedia("(max-width:600px)").matches) {
+      painel.classList.remove("dpc-teclado");
+      painel.style.height = "";
+      painel.style.bottom = "";
+      return;
+    }
+    var teclado = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    painel.classList.toggle("dpc-teclado", teclado >= 80);
+    if (teclado < 80) {
+      painel.style.height = "";
+      painel.style.bottom = "";
+      return;
+    }
+    painel.style.bottom = teclado + "px";
+    painel.style.height = Math.max(240, vv.height - 8) + "px";
+    var foco = document.activeElement;
+    if (foco && painel.contains(foco) && foco.scrollIntoView && lista.contains(foco)) foco.scrollIntoView({ block: "nearest" });
+  }
+  if (vv) {
+    vv.addEventListener("resize", ajustarAoTeclado);
+    vv.addEventListener("scroll", ajustarAoTeclado);
+  }
+  painel.addEventListener("focusin", function () { setTimeout(ajustarAoTeclado, 300); });
+  painel.addEventListener("focusout", function () { setTimeout(ajustarAoTeclado, 300); });
+
   function fechar() {
     estado.aberto = false;
     painel.classList.remove("dpc-visivel");
@@ -458,7 +488,8 @@
   function enviar(e) {
     if (e) e.preventDefault();
     var t = caixa.value.trim();
-    if (!t) return;
+    // dois toques (ou Enter duas vezes) não mandam a mesma mensagem duas vezes
+    if (!t || botaoEnviar.disabled) return;
     botaoEnviar.disabled = true;
     rpc("publico_chat_enviar", { _chave: K, _texto: t, _pagina: PAGINA, _origem: origem() })
       .then(function (r) {
