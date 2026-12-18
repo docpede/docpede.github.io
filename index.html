@@ -1041,6 +1041,377 @@
       .faixa-clinicas { grid-template-columns: 1fr auto auto; gap: 32px; padding: 22px 28px; }
     }
     @media (max-width: 899px) { .faixa-clinicas .btn { width: 100%; } }
+.nv .nv-w{max-width:1288px;margin:0 auto;padding:0 20px}
+.nv .nv-pilula{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;background:#2A2A2D;color:var(--txt)}
+.nv .nv-pilula.nv-verde{background:var(--v);color:#fff}
+.nv .nv-pilula.nv-branca{background:#fff;color:#0E1A14}
+.nv .nv-acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.nv .nv-sobre{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.nv /* mosaico */
+.nv-mosaico{padding:24px 0 32px}
+.nv .nv-grade{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.nv .nv-grade.nv-b{grid-template-columns:1fr 1.9fr;margin-top:24px}
+.nv .nv-card{position:relative;border-radius:32px;background:var(--cartao);overflow:hidden;min-height:640px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 32px 0;border:1px solid #232326}
+.nv .nv-card .nv-nome{font-weight:800;font-size:18px;display:flex;gap:6px;align-items:center}
+.nv .nv-card .nv-nome span{color:var(--vtxt)}
+.nv .nv-card h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.1;font-weight:800;margin:10px 0 22px}
+.nv .nv-card .nv-preco{margin-top:16px;color:var(--txt2);font-size:16px}
+.nv .nv-card .nv-arte{margin-top:auto;width:100%;display:flex;justify-content:center;gap:18px;align-items:flex-end;padding-top:32px}
+.nv .nv-card .nv-tela{border-radius:28px 28px 0 0;border:8px solid #0b0b0c;border-bottom:0;width:200px}
+.nv .nv-card .nv-tela img{border-radius:20px 20px 0 0}
+.nv .nv-card .nv-larga{border-radius:18px 18px 0 0;border:1px solid #2c2c2f;border-bottom:0;width:112%;max-width:none;margin-right:-24%;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.nv .nv-card.nv-esq{align-items:flex-start;text-align:left}
+.nv .nv-card.nv-esq .nv-acoes{justify-content:flex-start}
+.nv .nv-card.nv-foto{padding:0;justify-content:flex-end;align-items:flex-start;text-align:left}
+.nv .nv-card.nv-foto img.nv-bg{position:absolute;inset:0 0 auto;width:100%;height:128%;object-fit:cover;object-position:left top}
+.nv .nv-card.nv-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,19,0) 35%,rgba(17,17,19,.86))}
+.nv .nv-card.nv-foto .nv-rotulo{position:absolute;top:40px;left:40px;z-index:2;color:#fff}
+.nv .nv-card.nv-foto .nv-base{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;width:100%;padding:0 40px 40px}
+.nv .nv-card.nv-foto h2{color:#fff;margin:0;max-width:16ch}
+.nv .nv-play{width:64px;height:64px;border-radius:50%;background:rgba(40,40,42,.72);backdrop-filter:blur(10px);display:grid;place-items:center;flex:none;border:1px solid rgba(255,255,255,.12)}
+.nv /* começar */
+.nv-secao{padding:96px 0 32px}
+.nv .nv-secao .nv-sobre{color:var(--txt2)}
+.nv .nv-secao h2.nv-grande{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.035em;line-height:1.05;font-weight:800;margin:10px 0 40px;max-width:16ch}
+.nv .nv-dupla{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.nv .nv-midia{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1.2;background:linear-gradient(135deg,#F4FCF8 0%,#DDF6EA 45%,#EEF9F6 70%,#F7FBFF 100%)}
+.nv .nv-midia img.nv-cobre{width:100%;height:100%;object-fit:cover;object-position:left top}
+.nv .nv-midia .nv-fones{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;gap:20px;padding-top:36px}
+.nv .nv-midia .nv-fones img{width:36%;border-radius:26px 26px 0 0;border:7px solid #0b0b0c;border-bottom:0;box-shadow:0 20px 50px rgba(5,96,58,.18)}
+.nv .nv-midia .nv-play{position:absolute;right:24px;bottom:24px}
+.nv .nv-dupla h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;margin:22px 0 8px}
+.nv .nv-dupla p{color:var(--txt2);font-size:16px;line-height:1.55;max-width:34em}
+.nv /* blog */
+.nv-blog{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;align-items:start}
+.nv .nv-blog .nv-intro h2{font-size:clamp(32px,3.4vw,46px);letter-spacing:-.035em;line-height:1.08;font-weight:800;margin:10px 0 18px}
+.nv .nv-blog .nv-intro p{color:var(--txt2);font-size:17px;line-height:1.55;margin-bottom:24px}
+.nv .nv-capa{border-radius:24px;aspect-ratio:1.78;display:flex;align-items:flex-end;padding:24px;font-weight:800;font-size:28px;letter-spacing:-.03em;line-height:1.05;color:#05603A;overflow:hidden;position:relative}
+.nv .nv-capa.nv-a{background:linear-gradient(135deg,#F4FCF8 0%,#DDF6EA 45%,#EEF9F6 70%,#F7FBFF 100%)}
+.nv .nv-capa.nv-b{background:#E8F8F0}
+.nv .nv-capa .nv-selo{position:absolute;top:20px;left:20px;font-size:12px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;font-weight:800}
+.nv .nv-blog .nv-meta{margin:18px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.nv .nv-blog .nv-meta b{color:var(--txt);margin-right:10px}
+.nv .nv-blog h3{font-size:22px;line-height:1.3;letter-spacing:-.015em}
+.nv /* fecho e rodapé */
+.nv-fecho{margin:96px 0 0;padding:96px 20px;text-align:center;border-top:1px solid #222225}
+.nv .nv-fecho h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.035em;font-weight:800;line-height:1.05;margin-bottom:28px}
+.nv .nv-rodape{border-top:1px solid #222225;padding:48px 0 calc(48px + env(safe-area-inset-bottom));color:var(--txt2);font-size:15px}
+.nv .nv-rodape .nv-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.nv .nv-rodape h4{color:var(--txt);font-size:14px;margin-bottom:14px}
+.nv .nv-rodape li{list-style:none;margin-bottom:10px}
+.nv .nv-rodape .nv-fim{margin-top:40px;padding-top:24px;border-top:1px solid #222225;font-size:13px}
+@media (max-width:760px){.nv .nv-grade,.nv .nv-grade.nv-b,.nv .nv-dupla,.nv .nv-blog{grid-template-columns:1fr;gap:16px}
+.nv .nv-card{min-height:560px;padding:36px 20px 0;border-radius:28px}
+.nv .nv-card.nv-foto{min-height:440px}
+.nv .nv-card.nv-foto .nv-rotulo{top:28px;left:24px}
+.nv .nv-card.nv-foto .nv-base{padding:0 24px 28px}
+.nv .nv-card .nv-tela{width:150px}
+.nv .nv-secao{padding:72px 0 16px}
+.nv .nv-secao h2.nv-grande{margin-bottom:28px}
+.nv .nv-dupla{gap:40px}
+.nv .nv-blog .nv-intro{margin-bottom:12px}
+.nv .nv-rodape .nv-cols{grid-template-columns:1fr 1fr}
+.nv .nv-rodape .nv-cols>div:first-child{grid-column:1/-1}}
+
+/* ===== Prévia 5: base escura (sem preto puro) ===== */
+.nv{--v:#0BA360;--vh:#078A50;--fundo:#111113;--cartao:#1C1C1E;--flut:#242426;--linha:#323235;--txt:#F5F5F7;--txt2:#A1A1A6;--vtxt:#75D6AA;font-family:Manrope,system-ui,sans-serif}
+.nv :where(h1,h2,h3,h4,p,ul,li){margin:0;padding:0}
+.nv ul{list-style:none}.nv img{display:block;max-width:100%}.nv a{color:inherit;text-decoration:none}
+.nv *,.nv *::before,.nv *::after{box-sizing:border-box}
+.nv-oculto{display:none!important}
+.nv-pg{background:#111113;color:#F5F5F7;padding:64px 0 16px}
+.nv-pg .nv-mosaico{padding-top:0}
+.nv-pg-fim{background:linear-gradient(90deg,rgba(11,163,96,0),rgba(11,163,96,.7) 50%,rgba(11,163,96,0)) top/100% 1px no-repeat,#111113;color:#F5F5F7;padding:24px 0 0;overflow:hidden}
+:where(img[width][height]){height:auto}
+.nv-pg-fim .nv-secao{padding-top:72px}
+.nv .nv-pilula:hover{background:#323235}.nv .nv-pilula.nv-verde:hover{background:#078A50}
+.nv .nv-card .nv-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nv .nv-blog article a{display:block}
+.nv .nv-blog article a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.nv-sobe{height:200px;background:linear-gradient(180deg,#F8F7F4 0%,#E9ECEA 22%,#7B827E 58%,#26272A 86%,#111113 100%)}
+#planos{padding-top:40px!important}
+@media (max-width:760px){.nv-pg{padding:48px 0 8px}.nv-sobe{height:130px}}
+
+/* A cena do WhatsApp no mesmo cinza da página, sem emenda */
+section.cine,.cine-palco{background:#111113!important}
+section.cine{position:relative}
+section.cine::before{content:"";position:absolute;left:0;right:0;top:0;height:200px;z-index:6;pointer-events:none;background:linear-gradient(#111113,rgba(17,17,19,0))}
+header.topo{position:relative!important}
+/* Fale com a gente: verde liso, sem brilho */
+.chat-bt{background:#0BA360!important;box-shadow:0 10px 28px -14px rgba(0,0,0,.45)!important;transition:transform .2s ease,background .2s ease!important}
+.chat-bt:hover{background:#078A50!important}
+/* Voltar ao topo: pílula discreta no centro, só depois de rolar */
+.voltar-topo{position:fixed;z-index:55;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(28,28,30,.74);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:#F5F5F7;font:600 14px/1 Manrope,system-ui,sans-serif;cursor:pointer;opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .25s ease,transform .35s cubic-bezier(.16,1,.3,1),background .15s}
+.voltar-topo svg{width:18px;height:18px}
+.voltar-topo.mostra{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.voltar-topo:hover{background:rgba(44,44,46,.86)}
+.voltar-topo:focus-visible{outline:2px solid #75D6AA;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.voltar-topo{transition:opacity .2s}.voltar-topo,.voltar-topo.mostra{transform:translate(-50%,0)}}
+@media print{.voltar-topo{display:none}}
+header.topo.no-escuro::before{background:#111113}
+@media (max-width:820px){header.topo.no-escuro::before{background:rgba(17,17,19,.92)}}
+
+/* ===== Seções que voltaram da prévia 2, no escuro ===== */
+.nz{padding:120px 0 0}
+.nz .w{max-width:1240px;margin:0 auto;padding:0 20px}
+.nz-marcador{font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#A1A1A6;display:flex;align-items:center;gap:8px}
+.nz-marcador i{width:8px;height:8px;border-radius:2px;background:#0BA360;flex:none}
+.nz-titulo{font-size:clamp(34px,4.6vw,58px);line-height:1.06;letter-spacing:-.04em;font-weight:700;margin-top:16px;color:#F5F5F7}
+.nz-titulo span{display:block;color:#6E6E73}
+.nz-cabeca{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.nz-explorar{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;display:inline-flex;gap:10px;align-items:center;min-height:48px;color:#A1A1A6}
+.nz-explorar:hover{color:#F5F5F7}
+.nz-lado{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.nz-pontos li{position:relative;border-radius:20px}
+.nz-pontos button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:14px 16px 14px 44px;border-radius:20px;min-height:48px}
+.nz-pontos button:focus-visible{outline:2px solid #75D6AA;outline-offset:2px}
+.nz-pontos li::before{content:"";position:absolute;left:16px;top:21px;width:10px;height:10px;border-radius:50%;border:2px solid #0BA360;transition:background .2s}
+.nz-pontos li.ativo{background:#1C1C1E}
+.nz-pontos li.ativo::before{background:#0BA360}
+.nz-pontos b{font-size:19px;letter-spacing:-.015em;display:block;color:#6E6E73;transition:color .2s}
+.nz-pontos p{color:#6E6E73;font-size:16px;line-height:1.55;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s,opacity .3s,margin .3s}
+.nz-pontos li.ativo b{color:#F5F5F7}
+.nz-pontos li.ativo p{color:#A1A1A6;max-height:120px;opacity:1;margin-top:6px}
+.nz-moldura{border-radius:32px;padding:36px 0 0 36px;overflow:hidden;border:1px solid #323235;background:radial-gradient(70% 60% at 100% 0%,rgba(11,163,96,.16),transparent 70%),#1C1C1E}
+.nz-moldura img{border-radius:16px 0 0 0;border:1px solid #323235;border-right:0;border-bottom:0}
+.nz-seg{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:56px 0;border-top:1px solid #323235;border-bottom:1px solid #323235}
+.nz-seg h2{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.035em;font-weight:700;margin-bottom:22px;max-width:18ch;color:#F5F5F7}
+.nz-seg .nz-acoes{display:flex;gap:10px;flex-wrap:wrap}
+.nz .nz-borda{background:transparent;border:1px solid #323235}
+.nz .nz-borda:hover{background:#1C1C1E}
+.nz .nz-clara{background:#F5F5F7;color:#111113}
+.nz .nz-clara:hover{background:#fff}
+.nz-escudos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:center}
+.nz-escudos div{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px;color:#A1A1A6;font-weight:600;max-width:130px}
+.nz-escudos svg{width:40px;height:40px}
+.nz-risco{position:relative;padding-bottom:40px}
+.nz-risco .nz-curva{position:absolute;right:20px;bottom:0;width:60%;height:78%}
+.nz-numeros{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:40px 24px;margin-top:48px;position:relative}
+.nz-numeros div{border-left:1px solid #323235;padding-left:20px}
+.nz-numeros b{font-size:clamp(36px,4vw,52px);letter-spacing:-.04em;font-weight:600;display:block;color:#F5F5F7}
+.nz-numeros small{color:#A1A1A6;font-size:14px}
+@media (max-width:820px){
+  .nz{padding-top:88px}
+  .nz-cabeca{flex-direction:column;align-items:flex-start;margin-bottom:28px;gap:8px}
+  .nz-lado{grid-template-columns:1fr;gap:32px}
+  .nz-moldura{padding:20px 0 0 20px;border-radius:28px}
+  .nz-seg{flex-direction:column;align-items:flex-start}
+  .nz-escudos{grid-template-columns:repeat(2,1fr);width:100%;gap:28px 12px}
+  .nz-escudos div{max-width:none}
+  .nz-numeros{grid-template-columns:1fr 1fr;gap:32px 16px}
+  .nz-risco{display:flex;flex-direction:column}
+  .nz-risco .nz-curva{position:relative;right:auto;width:100%;height:120px;margin-top:24px;order:2}
+}
+
+/* ===== Faixa em onda: a passagem do escuro para os planos ===== */
+.nv-dupla>a.nv-cartao-link{display:block;color:inherit;text-decoration:none;border-radius:28px;-webkit-tap-highlight-color:transparent}.nv-cartao-link .nv-midia{transition:transform .25s ease}.nv-cartao-link .nv-play{transition:transform .2s ease,background .2s ease}.nv-cartao-link:hover .nv-midia{transform:translateY(-3px)}.nv-cartao-link:hover .nv-play{transform:scale(1.08);background:#0BA360}.nv-cartao-link:hover h3{color:#75D6AA}.nv-cartao-link:focus-visible{outline:2px solid #75D6AA;outline-offset:6px}@media (prefers-reduced-motion:reduce){.nv-cartao-link .nv-midia,.nv-cartao-link .nv-play{transition:none}.nv-cartao-link:hover .nv-midia,.nv-cartao-link:hover .nv-play{transform:none}}
+.faixa-passagem{position:relative;background:linear-gradient(180deg,#111113 0 50%,#F8F7F4 50% 100%);height:clamp(290px,30vw,400px);overflow:hidden}
+.faixa-passagem .faixa-onda,.faixa-passagem .faixa-onda-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ===== Fecho com o feixe de luz ===== */
+.nv .nv-fecho{position:relative;isolation:isolate;margin:56px 0 0;padding:clamp(220px,26vw,320px) 20px 120px;border-top:0;text-align:center}
+.nv .nv-fecho .feixe{position:absolute;inset:0;z-index:0;pointer-events:none}
+.nv .nv-fecho .feixe-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nv .nv-fecho-cartao{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:56px 32px;border-radius:32px;background:#1C1C1E;border:1px solid #323235}
+.nv .nv-fecho-cartao h2{margin-bottom:12px}
+.nv .nv-fecho-cartao p{color:#A1A1A6;font-size:17px;line-height:1.55;margin:0 auto 28px;max-width:30em}
+.nv .nv-fecho .nv-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media (max-width:820px){.nv .nv-fecho{padding:200px 16px 88px}.nv .nv-fecho-cartao{padding:40px 20px;border-radius:28px}.nv .nv-fecho .nv-acoes{flex-direction:column;align-items:stretch}}
+
+
+/* ===== Vidro líquido (componentes/vidro.js) ===== */
+.vidro--lente{background:rgba(255,255,255,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:var(--vidro-filtro) saturate(1.25)!important;border-color:transparent!important;box-shadow:inset 0 0 2px 1px rgba(255,255,255,.34),inset 0 0 10px 4px rgba(255,255,255,.12),0 10px 30px -10px rgba(0,0,0,.35)!important}
+.vidro--fosco{background:rgba(255,255,255,.07)!important;-webkit-backdrop-filter:blur(12px) saturate(1.4) brightness(1.04)!important;backdrop-filter:blur(12px) saturate(1.4) brightness(1.04)!important;border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 2px 1px rgba(255,255,255,.18),0 10px 30px -10px rgba(0,0,0,.35)!important}
+.vidro--lente.vidro--claro{background:rgba(255,255,255,.22)!important;box-shadow:inset 0 0 2px 1px rgba(14,26,20,.14),inset 0 0 10px 4px rgba(255,255,255,.5),0 10px 30px -12px rgba(5,96,58,.25)!important}
+.vidro--fosco.vidro--claro{background:rgba(255,255,255,.6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 2px 1px rgba(14,26,20,.08),0 10px 30px -12px rgba(5,96,58,.25)!important}
+.nv-ab .chip.vidro--lente{background:rgba(17,17,19,.22)!important}
+.voltar-topo.vidro--lente{background:rgba(28,28,30,.72)!important}
+#docpede-medicao.vidro--lente{background:rgba(22,22,24,.62)!important}
+.nz-passo-img{position:relative}
+.nz-passo-selo{position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;font:700 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.01em;color:#05603A}
+.nz-sf-legenda{position:absolute;left:20px;bottom:20px;z-index:3;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;color:#0E1A14;font:700 15px/1 Manrope,system-ui,sans-serif;transition:opacity .2s}
+.nz-sf-legenda i{width:8px;height:8px;border-radius:50%;background:#0BA360;box-shadow:0 0 0 4px rgba(11,163,96,.18)}
+.nz-sf-legenda.troca{opacity:0}
+@media (max-width:820px){.nz-sf-legenda{left:14px;bottom:14px;height:42px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.nz-sf-legenda{transition:none}}
+
+/* ===== Faixas claras ===== */
+.nz-claro{--recuo:84px;--trilha:34px;position:relative;color:#0E1A14;margin:0;padding:8px 0 128px;overflow:hidden;background:linear-gradient(90deg,rgba(11,163,96,0),rgba(11,163,96,.85) 50%,rgba(11,163,96,0)) top/100% 1px no-repeat,linear-gradient(90deg,rgba(11,163,96,0),rgba(11,163,96,.45) 50%,rgba(11,163,96,0)) bottom/100% 1px no-repeat,#FAFCFB}
+.nz-claro+.nv-mosaico,.nz-claro+section{padding-top:128px}
+.nz+.nz-claro{margin-top:128px}
+.nz-claro::after{content:"";position:absolute;inset:0 0 auto;height:360px;pointer-events:none;background:radial-gradient(46% 100% at 50% 0%,#DDF6EA,rgba(221,246,234,0) 72%)}
+.nz-claro .nz{position:relative;z-index:1}
+.nz-claro .nz-marcador{position:relative;color:#5B6B63}
+.nz-claro .nz-titulo{color:#0E1A14}
+.nz-claro .nz-titulo span{color:#7C8A83}
+.nz-claro .nz-explorar{color:#5B6B63}.nz-claro .nz-explorar:hover{color:#0E1A14}
+.nz-claro .nz-passos li{background:#fff;border-color:#E3ECE7}
+.nz-claro .nz-passo-img{background:linear-gradient(135deg,#F4FCF8 0%,#DDF6EA 45%,#EEF9F6 70%,#F7FBFF 100%)}
+.nz-claro .nz-passo-img img{box-shadow:0 20px 40px rgba(5,96,58,.16)}
+.nz-claro .nz-num{color:#05603A}
+.nz-claro h3,.nz-claro .nz-passos h3{color:#0E1A14}
+.nz-claro .nz-passos p,.nz-claro .nz-sf-corpo p{color:#5B6B63}
+.nz-claro .nz-sf-lista li{border-color:#E3ECE7}
+.nz-claro .nz-sf-lista button{color:#5B6B63}
+.nz-claro .nz-sf-lista button:hover,.nz-claro .nz-sf-lista li.ativo button{color:#0E1A14}
+.nz-claro .nz-sf-lista button i{border-top-color:#0BA360}
+.nz-claro .nz-sf-lista button:focus-visible,.nz-claro .nz-sf-link:focus-visible{outline-color:#0BA360}
+.nz-claro .nz-sf-link{color:#05603A!important}
+.nz-claro .nz-sf-tela{border-color:#E3ECE7;background:linear-gradient(135deg,#F4FCF8 0%,#DDF6EA 45%,#EEF9F6 70%,#F7FBFF 100%)}
+.nz-claro .nz-sf-quadro .nz-fone{box-shadow:0 30px 60px rgba(5,96,58,.18)}
+.nz-claro .nz-sf-quadro .nz-largo{border-color:#E3ECE7;box-shadow:0 20px 50px rgba(5,96,58,.12)}
+.nz-claro .nz-cobrar>p{color:#5B6B63}
+.nz-claro .nz-cobrar div{background:#fff;border-color:#E3ECE7}
+.nz-claro .nz-cobrar b,.nz-claro .nz-cobrar span{color:#0E1A14}
+.nz-claro .nz-cobrar small{color:#5B6B63}.nz-claro .nz-cobrar span small{color:#05603A}
+.nz-chips-titulo{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#5B6B63;margin:56px 0 0}
+.nz-claro .nz-chips{margin-top:14px}
+.nz-claro .nz-chips li{background:#fff;border-color:#E3ECE7;color:#0E1A14}
+.nz-claro .nz-seg{border-color:#E3ECE7}
+.nz-claro .nz-seg h2{color:#0E1A14;margin-top:16px}
+.nz-claro .nz-escudos div{color:#5B6B63}
+.nz-claro .nz-escudos [fill="#A1A1A6"]{fill:#0BA360}.nz-claro .nz-escudos [stroke="#A1A1A6"]{stroke:#0BA360}
+.nz-claro .nz-escudos [fill="#111113"]{fill:#fff}.nz-claro .nz-escudos [stroke="#111113"]{stroke:#fff}
+.nz-claro .nz-clara{background:#0E1A14;color:#fff}.nz-claro .nz-clara:hover{background:#05603A}
+.nz-claro .nz-borda{border-color:#E3ECE7;color:#0E1A14}.nz-claro .nz-borda:hover{background:#fff}
+.nz-claro .nz-calc-caixa{background:none;padding:0;--linha:#E3ECE7}
+@media (max-width:820px){
+  .nz-claro{--recuo:44px;--trilha:4px;padding-bottom:88px}
+  .nz+.nz-claro{margin-top:88px}
+  .nz-claro+.nv-mosaico,.nz-claro+section{padding-top:88px}
+}
+
+/* Sanfona do "Tudo o que vem junto": cada item troca a tela ao lado */
+.nz-sanfona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:center}
+.nz-sf-lista{list-style:none;margin:0;padding:0}
+.nz-sf-lista li{border-bottom:1px solid #323235}
+.nz-sf-lista button{all:unset;box-sizing:border-box;width:100%;min-height:64px;padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;font-size:clamp(19px,1.7vw,23px);font-weight:600;letter-spacing:-.015em;color:#A1A1A6;transition:color .2s}
+.nz-sf-lista button:hover,.nz-sf-lista li.ativo button{color:#F5F5F7}
+.nz-sf-lista button:focus-visible{outline:2px solid #75D6AA;outline-offset:4px;border-radius:8px}
+.nz-sf-lista button i{flex:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #75D6AA;transition:transform .25s}
+.nz-sf-lista li.ativo button i{transform:rotate(180deg)}
+.nz-sf-lista .nz-selo{position:static;margin-left:8px;vertical-align:3px;font-size:11px}
+.nz-sf-corpo{padding:0 40px 24px 0}
+.nz-sf-corpo p{color:#A1A1A6;font-size:16px;line-height:1.6;margin:0}
+.nz-sf-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-weight:700;font-size:15px;color:#75D6AA!important}
+.nz-sf-link:hover{text-decoration:underline;text-underline-offset:4px}
+.nz-sf-tela{position:relative;aspect-ratio:1/1;border-radius:32px;overflow:hidden;border:1px solid #323235;background:radial-gradient(70% 60% at 100% 0%,rgba(11,163,96,.16),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(117,214,170,.08),transparent 70%),#1C1C1E}
+.nz-sf-quadro{position:absolute;inset:0;opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.nz-sf-quadro.ativo{opacity:1;transform:none}
+.nz-sf-quadro .nz-fone{position:absolute;left:50%;top:9%;width:46%;transform:translateX(-50%);border-radius:28px 28px 0 0;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.nz-sf-quadro .nz-largo{position:absolute;left:9%;top:11%;width:150%;max-width:none;border-radius:14px 0 0 0;border:1px solid #323235;border-right:0;border-bottom:0}
+.nz-cobrar{position:absolute;left:9%;right:9%;top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.nz-cobrar>p{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#A1A1A6;margin:0 0 6px}
+.nz-cobrar div{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#242426;border:1px solid #323235;border-radius:20px;padding:18px 20px}
+.nz-cobrar b{font-size:16px;color:#F5F5F7}.nz-cobrar span{font-size:20px;font-weight:700;color:#F5F5F7;text-align:right}
+.nz-cobrar small{display:block;font-size:13px;font-weight:500;color:#A1A1A6;margin-top:4px}
+.nz-cobrar span small{color:#75D6AA}
+@media (max-width:820px){
+  .nz-sanfona{grid-template-columns:1fr;gap:24px}
+  .nz-sf-tela{order:-1;aspect-ratio:auto;height:340px;border-radius:28px}
+  .nz-sf-corpo{padding-right:0}
+  .nz-sf-quadro .nz-fone{width:52%;top:24px}
+  .nz-sf-quadro .nz-largo{left:20px;top:24px;width:190%}
+  .nz-cobrar{left:16px;right:16px}
+  .nz-cobrar div{padding:14px 16px}
+}
+@media (prefers-reduced-motion:reduce){.nz-sf-quadro,.nz-sf-lista button i{transition:none}.nz-sf-quadro{transform:none}}
+
+/* ===== Seções novas: explicação do produto ===== */
+.nz-passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:p}
+.nz-passos li{background:#1C1C1E;border:1px solid #323235;border-radius:28px;padding:16px 16px 28px;display:flex;flex-direction:column}
+.nz-passo-img{height:240px;border-radius:20px;overflow:hidden;background:radial-gradient(80% 70% at 50% 0%,rgba(11,163,96,.18),transparent 70%),#242426;display:flex;justify-content:center;align-items:flex-start;padding-top:22px;margin-bottom:22px}
+.nz-passo-img img{width:56%;border-radius:18px 18px 0 0;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.nz-passo-img.nz-largo{padding:22px 0 0 22px;justify-content:flex-start}
+.nz-passo-img.nz-largo img{width:auto;min-width:130%;border-radius:12px 0 0 0}
+.nz-num{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#75D6AA;padding:0 8px}
+.nz-passos h3,.nz-recurso h3,.nz-objecoes h3{font-size:22px;letter-spacing:-.02em;font-weight:700;color:#F5F5F7;margin:10px 8px 8px}
+.nz-passos p{color:#A1A1A6;font-size:16px;line-height:1.55;margin:0 8px}
+.nz-recursos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.nz-recurso{position:relative;background:#1C1C1E;border:1px solid #323235;border-radius:28px;padding:26px 24px 12px}
+.nz-recurso h3{margin:18px 0 6px}
+.nz-recurso>p{color:#A1A1A6;font-size:16px;line-height:1.55}
+.nz-ic{width:48px;height:48px;border-radius:14px;background:#242426;border:1px solid #323235;display:grid;place-items:center;color:#75D6AA}
+.nz-ic svg{width:24px;height:24px}
+.nz-selo{position:absolute;top:26px;right:24px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#2563EB;color:#fff}
+.nz-recurso details{margin-top:8px;border-top:1px solid #323235}
+.nz-recurso summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px;color:#F5F5F7}
+.nz-recurso summary::-webkit-details-marker{display:none}
+.nz-recurso summary::after{content:"+";font-size:22px;font-weight:400;color:#75D6AA;transition:transform .2s}
+.nz-recurso details[open] summary::after{transform:rotate(45deg)}
+.nz-recurso summary:focus-visible{outline:2px solid #75D6AA;outline-offset:4px;border-radius:8px}
+.nz-recurso details p{color:#A1A1A6;font-size:15px;line-height:1.6;padding:0 0 16px}
+.nz-chips{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nz-chips li{font-size:14px;font-weight:600;color:#A1A1A6;border:1px solid #323235;border-radius:999px;padding:9px 14px}
+.nz-calc-caixa{background:#F8F7F4;border-radius:32px;padding:clamp(12px,2.4vw,28px);color:#0E1A14}
+.nz-objecoes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;position:relative}
+.nz-objecoes>div{background:#1C1C1E;border:1px solid #323235;border-radius:28px;padding:24px}
+.nz-objecoes h3{margin:0 0 8px;font-size:19px}
+.nz-objecoes p{color:#A1A1A6;font-size:15px;line-height:1.6}
+.nz-risco-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;position:relative}
+.nz-esp{padding:96px 0 0}
+.nz-esp-lista{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.nz-esp-lista a{display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:0 24px;border-radius:999px;background:#1C1C1E;border:1px solid #323235;font-size:18px;font-weight:700;color:#F5F5F7;transition:background .2s,border-color .2s}
+.nz-esp-lista a span{color:#75D6AA}
+.nz-esp-lista a:hover{background:#242426;border-color:#0BA360}
+.nz-esp-lista a:focus-visible{outline:2px solid #75D6AA;outline-offset:3px}
+.nz-esp-mais{color:#A1A1A6;font-size:15px;margin-top:18px}
+.nv-pg-fim .nz-esp+.nv-fecho{margin-top:0}
+@media (max-width:980px){.nz-recursos{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){
+  .nz-passos,.nz-recursos,.nz-objecoes{grid-template-columns:1fr}
+  .nz-passo-img{height:200px}
+  .nz-esp-lista{grid-template-columns:1fr 1fr}
+  .nz-esp-lista a{font-size:16px;padding:0 18px;min-height:56px}
+  .nz-risco-acoes{flex-direction:column;align-items:stretch}
+  .nz-calc-caixa{border-radius:28px}
+}
+@media (max-width:400px){.nz-esp-lista{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.nz-recurso summary::after,.nz-esp-lista a{transition:none}}
+
+
+.nv-ab{position:relative;isolation:isolate;overflow:hidden;background:#111113;color:#fff;margin-top:-68px;padding-top:68px;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+.nv-ab::before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;background:linear-gradient(180deg,rgba(17,17,19,.55) 0,transparent 110px,transparent 48%,rgba(17,17,19,.55) 66%,#111113 88%)}
+.nv-ab .fone{position:absolute;left:50%;z-index:-2;will-change:auto;transform-style:flat;-webkit-mask-image:linear-gradient(#000 45%,transparent 80%);mask-image:linear-gradient(#000 45%,transparent 80%)}
+.nv-ab .fone::before{box-shadow:inset 0 0 0 0.714cqw #52525B,inset 0 0 0 2.5cqw #000,0 7cqw 14cqw rgba(0,0,0,.3)}
+.nv-ab .fone.um{top:92px;width:230px;transform:translateX(-62%) rotate(-6deg)}
+.nv-ab .fone.dois{top:136px;width:196px;transform:translateX(30%) rotate(7deg)}
+.nv-ab .texto{position:relative;padding:330px 20px 56px}
+.nv-ab .texto::before{content:"";position:absolute;inset:220px 0 0;z-index:-1;background:linear-gradient(180deg,transparent,rgba(17,17,19,.9) 40%)}
+.nv-ab .chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:3px 12px 3px 3px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600;color:#fff;text-decoration:none;backdrop-filter:blur(10px)}
+.nv-ab .chip b{background:#fff;color:#05603A;padding:5px 9px;border-radius:999px;font-size:11px}
+.nv-ab h1{font-size:clamp(34px,4.2vw,58px);line-height:1.05;letter-spacing:-.04em;font-weight:700;margin:18px auto 14px;max-width:17ch;color:#fff}
+.nv-ab h1 span{color:#75D6AA}
+.nv-ab .sub{font-size:17px;line-height:1.55;color:rgba(255,255,255,.8);max-width:34em;margin:0 auto 24px}
+.nv-ab .acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nv-ab .p{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.nv-ab .p-v{background:#0BA360;color:#fff}.nv-ab .p-v:hover{background:#078A50}
+.nv-ab .p-c{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.nv-ab .notas{margin-top:14px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.6)}
+.nv-ab .notas a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.nv-ab .notas + .notas{margin-top:6px}
+header.topo.no-escuro.no-topo::before{background:transparent}
+@media (max-width:820px){
+  .nv-ab{margin-top:-60px;padding-top:60px}
+  .nv-ab .fone.um{top:76px;width:168px;transform:translateX(-50%) rotate(-6deg)}
+  .nv-ab .fone.dois{display:none}
+  .nv-ab .texto{padding:236px 20px 40px}
+  .nv-ab .texto::before{inset:150px 0 0}
+  .nv-ab .chip{font-size:12px;white-space:nowrap}
+  .nv-ab h1{margin-top:14px}
+  .nv-ab h1{font-size:34px;max-width:13ch}
+  .nv-ab .sub{font-size:16px}
+  .nv-ab .acoes{flex-direction:column;align-items:stretch;gap:8px}
+}
+@media (max-width:380px){.nv-ab .chip{font-size:11px}.nv-ab h1{font-size:32px}.nv-ab .sub{font-size:15px}}
+
+
+/* Fundo da abertura: degradê em letras (verde Docpede com um toque de azul) */
+.nv-ab .ascii{position:absolute;inset:0;z-index:-4;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,rgba(56,189,248,.28),transparent 60%),radial-gradient(90% 60% at 50% 18%,rgba(11,163,96,.5),transparent 70%),#111113}
+.nv-ab .ascii.anima{background:#111113}
+.nv-ab .degrade-ascii-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:760px){.nv-ab::before{background:linear-gradient(180deg,rgba(17,17,19,.7) 0,rgba(17,17,19,.25) 120px,rgba(17,17,19,.25) 40%,rgba(17,17,19,.6) 58%,#111113 80%)}}
+
   </style>
   <link rel="stylesheet" href="/componentes/componentes.css" media="print" onload="this.media=&#39;all&#39;" />
   <noscript><link rel="stylesheet" href="/componentes/componentes.css" /></noscript>
@@ -1122,87 +1493,23 @@
 
 <main id="conteudo" tabindex="-1">
 
-  <section class="abertura">
-    <div class="w">
-      <div class="duas">
-        <div class="esq">
-          <a class="chip-novo" href="#como-funciona"><b>De médico</b> para médicos <svg width="14" height="14" aria-hidden="true"><use href="#i-next"/></svg></a>
-          <h1>Toda a burocracia do <span class="nb">consultório médico</span> dominada. <span class="linha2 grad">Sua <span class="nb">vida <span class="peca" aria-hidden="true"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#BFEBD6"/></svg></span></span> facilitada.</span></h1>
-        </div>
-        <div class="dir">
-          <p class="sub">O app do seu consultório: receita, atestado e laudo em poucos cliques, sem WhatsApp. Seu paciente merece você inteiro.</p>
-          <div class="acoes" id="acoes-abertura">
-            <a class="btn" href="/app/criar-conta">Quero testar grátis por 14 dias</a>
-            <a class="btn claro" href="#planos">Ver planos</a>
-          </div>
-          <p class="nota">Sem cartão · Sem fidelidade · Cancele quando quiser</p><p class="nota acesso-medico">Feito por médico, para médicos. Só com CRM ativo.</p>
-          <p class="nota para-clinicas"><a href="/para-clinicas/">Tem uma clínica? Conheça o Docpede Clínicas&nbsp;→</a></p>
-          <p class="conversar"><a href="#como-funciona">Veja como funciona</a> ou <a href="https://ig.me/m/doc.pede" rel="noopener">chame no Instagram</a>.</p>
-        </div>
+<section class="nv nv-ab nv-escuro" id="abertura">
+        <div class="ascii" data-degrade-ascii data-cores="#05603A,#0BA360,#3DD68C,#38BDF8,#E6F7FF" data-forma="horizon" data-letras=" ·∙:+✚℞" data-celula="16" data-densidade="0.75" data-opacidade-letras="0.8" data-opacidade-degrade="0.85" data-brilho="0.25" data-cintilar="0.2" data-fluxo="0.5" data-velocidade="0.7" data-grao="0.06" aria-hidden="true"></div>
+    <div class="fone um" aria-hidden="true"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-inicio.webp" alt="" fetchpriority="high" width="640" height="1385"></div>
+    <div class="fone dois" aria-hidden="true"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-pedido.webp" alt="" width="480" height="1039"></div>
+    <div class="texto">
+      <a class="chip" href="#acompanhamento" data-vidro><b>Novo</b> Calendário de acompanhamento terapêutico →</a>
+      <h1>Os pedidos dos seus pacientes, <span>fora do seu WhatsApp.</span></h1>
+      <p class="sub">Seus pacientes solicitam receitas, atestados, laudos e exames por um link. Você e sua secretária organizam os pedidos em um só lugar. A decisão clínica continua sendo sua.</p>
+      <div class="acoes" id="acoes-abertura">
+        <a class="p p-v" href="/app/criar-conta">Testar 14 dias grátis</a>
+        <a class="p p-c" href="#planos" data-vidro>Ver planos</a>
       </div>
+      <p class="notas">14 dias grátis · Sem cartão · Sem fidelidade<br>Exclusivo para médicos com CRM ativo. Seus pacientes não precisam baixar um app.</p>
+      <p class="notas cl"><a href="/para-clinicas/">Tem uma clínica? Conheça o Docpede Clínicas&nbsp;→</a></p>
+      <p class="notas">Veja como funciona ou <a href="https://ig.me/m/doc.pede" rel="noopener">chame no Instagram</a>.</p>
     </div>
   </section>
-
-  <section class="noite" aria-labelledby="produto-titulo">
-    <div class="w">
-      <div class="muesca"><span><svg aria-hidden="true"><use href="#i-spark"/></svg> O Docpede por dentro</span></div>
-      <h2 class="sr" id="produto-titulo">O Docpede por dentro: pedidos, acompanhamento de retornos, anamnese, evolução e a sua marca</h2>
-      <div class="visor" id="vis" data-r>
-        <div class="vis-palco">
-          <div class="vis-cena cena-0 ativa">
-            <div class="tela"><img src="/img/quadro.webp" width="1440" height="740" alt="Quadro de pedidos do Docpede com receitas, atestados, laudos e exames organizados por etapa, com pacientes de exemplo" fetchpriority="high"></div>
-            <div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-inicio.webp" width="480" height="1039" alt="Tela do paciente no celular, com os pedidos que ele pode fazer" loading="lazy"></div>
-          </div>
-          <div class="vis-cena cena-1"><div class="tela zoom"><img src="/img/quadro.webp" width="1440" height="740" alt="" loading="lazy"></div></div>
-          <div class="vis-cena cena-2"><div class="acomp" role="img" aria-label="Calendário de acompanhamento do Docpede: pacientes de exemplo com o prazo de cada receita e quem precisa voltar"><div class="acomp-topo" aria-hidden="true"><b>Quem precisa voltar</b><span>Exemplos</span></div><ul aria-hidden="true"><li><span class="n">Marina S.<small>Receita de 180 dias</small></span><span class="barra"><i class="r" style="width:100%"></i></span><span class="as r">Não pediu · 12 dias</span></li><li><span class="n">Carlos A.<small>Receita de 90 dias</small></span><span class="barra"><i class="a" style="width:92%"></i></span><span class="as a">Acaba em 7 dias</span></li><li><span class="n">Roberto M.<small>Receita de 60 dias</small></span><span class="barra"><i class="z" style="width:100%"></i></span><span class="as z">Consulta pedida</span></li><li><span class="n">Júlia P.<small>Receita de 180 dias</small></span><span class="barra"><i class="v" style="width:38%"></i></span><span class="as v">Em dia · 112 dias</span></li></ul></div></div>
-          <div class="vis-cena cena-3"><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/anamnese.webp" width="480" height="1039" alt="Anamnese no celular do paciente, com perguntas respondidas com calma antes da consulta" loading="lazy"></div></div>
-          <div class="vis-cena cena-4"><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/evolucao.webp" width="480" height="1039" alt="Consulta gravada e transcrita em balões de conversa, com a paciente de exemplo e o médico" loading="lazy"></div></div>
-          <div class="vis-cena cena-5"><div class="vis-marca">
-            <div class="fone ativa"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-cor.webp" width="480" height="1039" alt="Tela do paciente na cor roxa do consultório" loading="lazy"></div>
-            <div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-inicio.webp" width="480" height="1039" alt="Tela do paciente na cor azul-petróleo do consultório" loading="lazy"></div>
-            <div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-simples.webp" width="480" height="1039" alt="Tela do paciente na cor terracota do consultório" loading="lazy"></div>
-          </div></div>
-        </div>
-        <div class="vis-menu">
-          <div class="vis-tabs-mob" role="tablist" aria-label="Recursos do Docpede">
-            <button type="button" role="tab" aria-selected="false" data-tab="1">Pedidos</button>
-            <button type="button" role="tab" aria-selected="false" data-tab="2">Acompanhamento</button>
-            <button type="button" role="tab" aria-selected="false" data-tab="3">Anamnese</button>
-            <button type="button" role="tab" aria-selected="false" data-tab="4">Evolução</button>
-            <button type="button" role="tab" aria-selected="false" data-tab="5">Sua marca</button>
-          </div>
-          <div class="vis-setas">
-            <button type="button" data-passo="-1" aria-label="Item anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
-            <button type="button" data-passo="1" aria-label="Próximo item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          </div>
-          <ul>
-            <li class="vis-item">
-              <button type="button" class="vis-btn" aria-expanded="false" aria-controls="vd-1" data-cena="1"><i aria-hidden="true"></i><span>Pedidos</span></button>
-              <div class="vis-det" id="vd-1"><div><p><strong>O app do médico: todos os pedidos num lugar só.</strong> Sem WhatsApp, sem pedido perdido.</p><a href="#como-funciona">Ver o passo a passo</a></div></div>
-            </li>
-            <li class="vis-item">
-              <button type="button" class="vis-btn" aria-expanded="false" aria-controls="vd-2" data-cena="2"><i aria-hidden="true"></i><span>Acompanhamento</span></button>
-              <div class="vis-det" id="vd-2"><div><p><strong>Quem precisa voltar sobe para o topo.</strong> O retorno não escapa.</p><a href="#agenda">Ver o acompanhamento</a></div></div>
-            </li>
-            <li class="vis-item">
-              <button type="button" class="vis-btn" aria-expanded="false" aria-controls="vd-3" data-cena="3"><i aria-hidden="true"></i><span>Anamnese</span></button>
-              <div class="vis-det" id="vd-3"><div><p><strong>O paciente chega com a história contada.</strong> Você monta as perguntas uma vez.</p><a href="#anamnese">Ver a anamnese</a></div></div>
-            </li>
-            <li class="vis-item">
-              <button type="button" class="vis-btn" aria-expanded="false" aria-controls="vd-4" data-cena="4"><i aria-hidden="true"></i><span>Evolução</span></button>
-              <div class="vis-det" id="vd-4"><div><p><strong>A consulta vira evolução, sem digitar.</strong> Com o sim do paciente, toque em gravar.</p><a href="#evolucao">Ver a evolução</a></div></div>
-            </li>
-            <li class="vis-item">
-              <button type="button" class="vis-btn" aria-expanded="false" aria-controls="vd-5" data-cena="5"><i aria-hidden="true"></i><span>Sua marca</span></button>
-              <div class="vis-det" id="vd-5"><div><p><strong>O paciente vê o seu consultório, não o nosso.</strong> Seu logo, sua cor, seus botões.</p><div class="vis-cores" role="group" aria-label="Exemplos de cor do consultório"><button type="button" data-cor="0" aria-pressed="true" aria-label="Roxo" style="--c:#7b3fa0"></button><button type="button" data-cor="1" aria-pressed="false" aria-label="Azul-petróleo" style="--c:#1f7a8c"></button><button type="button" data-cor="2" aria-pressed="false" aria-label="Terracota" style="--c:#b4532a"></button></div><a href="#sua-marca">Ver a sua marca</a></div></div>
-            </li>
-          </ul>
-        </div>
-        <button type="button" class="vis-fechar" aria-label="Fechar e voltar à visão geral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-      </div>
-    </div>
-  </section>
-
   <section class="cine" id="problema" aria-labelledby="cine-titulo">
     <div class="cine-palco">
       <div class="cine-textos">
@@ -1275,311 +1582,198 @@
     </div>
   </section>
 
-  <section id="papeis">
-    <div class="w">
-      <div class="papeis-topo" data-r>
-        <div>
-          <p class="rotulo">Para cada pessoa do consultório</p>
-          <h2>Cada um no seu lugar, <br class="so-pc">sem ruído.</h2>
+<div class="nv nv-pg nv-escuro">
+<div class="nz-claro">
+<section class="nz" id="como-funciona" aria-labelledby="nz-como">
+  <div class="w">
+    <div class="nz-cabeca">
+      <div><p class="nz-marcador"><i></i>Como funciona</p>
+        <h2 class="nz-titulo" id="nz-como">Pede. Decide. Recebe. <span>Três passos, e o WhatsApp fica livre.</span></h2></div>
+      <a class="nz-explorar" href="/video/docpede.mp4">Ver o vídeo de 1 minuto →</a>
+    </div>
+    <ol class="nz-passos">
+      <li><div class="nz-passo-img"><span class="nz-passo-selo" data-vidro data-vidro-claro data-vidro-fosco="1.5">Passo 1</span><img src="/img/paciente-inicio.webp" alt="O app do consultório no celular do paciente" loading="lazy" width="640" height="1385"></div>
+        <h3>O paciente pede</h3>
+        <p>Pelo seu link, no celular. Receita, atestado, laudo ou pedido de exame. Sem baixar app e sem senha.</p></li>
+      <li><div class="nz-passo-img nz-largo"><span class="nz-passo-selo" data-vidro data-vidro-claro data-vidro-fosco="1.5">Passo 2</span><img src="/img/quadro.webp" alt="O quadro de pedidos do consultório" loading="lazy" width="1440" height="740"></div>
+        <h3>Você decide</h3>
+        <p>Tudo chega num quadro. A secretária organiza o que pode. Prescrever e decidir ficam com você, pelo Memed ou anexando o documento.</p></li>
+      <li><div class="nz-passo-img"><span class="nz-passo-selo" data-vidro data-vidro-claro data-vidro-fosco="1.5">Passo 3</span><img src="/img/paciente-pedido.webp" alt="O pedido pronto no celular do paciente" loading="lazy" width="480" height="1039"></div>
+        <h3>Ele recebe</h3>
+        <p>O documento chega no celular dele com segurança. O aviso só diz que o pedido foi atualizado, nunca o remédio.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="nz" id="tudo" aria-labelledby="nz-tudo">
+  <div class="w">
+    <div class="nz-cabeca">
+      <div><p class="nz-marcador"><i></i>Tudo o que vem junto</p>
+        <h2 class="nz-titulo" id="nz-tudo">Um consultório inteiro <span>cabe no seu celular.</span></h2></div>
+    </div>
+    <div class="nz-sanfona">
+      <ul class="nz-sf-lista">
+        <li class="ativo"><button type="button" id="sf-b-receita" aria-expanded="true" aria-controls="sf-p-receita" data-alvo="receita"><span>Receita pelo Memed</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-receita" role="region" aria-labelledby="sf-b-receita"><p>Você prescreve com o seu CRM, e o documento fica guardado no pedido. Cada médico tem o próprio cadastro no Memed, e a receita sai com o endereço do seu local de atendimento. Se preferir, anexe um documento pronto.</p><a class="nz-sf-link" href="/blog/receita-digital-controlada-azul-amarela-rdc-1000-2025/">Receita digital controlada: o que muda <span aria-hidden="true">›</span></a></div></li>
+        <li><button type="button" id="sf-b-documento" aria-expanded="false" aria-controls="sf-p-documento" data-alvo="documento"><span>Documento entregue com segurança</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-documento" role="region" aria-labelledby="sf-b-documento" hidden><p>O paciente abre no celular dele, sem código no WhatsApp. Em outro aparelho, abre com protocolo, CPF e data de nascimento, e errou 5 vezes, trava. Na farmácia, a receita abre com um toque no aparelho em que ele pediu.</p><a class="nz-sf-link" href="/privacidade/">Como protegemos os dados <span aria-hidden="true">›</span></a></div></li>
+        <li><button type="button" id="sf-b-anamnese" aria-expanded="false" aria-controls="sf-p-anamnese" data-alvo="anamnese"><span>Anamnese antes da consulta</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-anamnese" role="region" aria-labelledby="sf-b-anamnese" hidden><p>O paciente chega com a história já contada. Você monta as perguntas uma vez e as respostas caem na ficha. Há modelos prontos de Psiquiatria, Clínica geral, Psicologia e Endocrinologia, e só o médico lê as respostas.</p></div></li>
+        <li><button type="button" id="sf-b-evolucao" aria-expanded="false" aria-controls="sf-p-evolucao" data-alvo="evolucao"><span>Evolução pronta no fim da consulta</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-evolucao" role="region" aria-labelledby="sf-b-evolucao" hidden><p>Grave a consulta, com o sim do paciente, e revise a evolução. Reconhece quem fala: médico, paciente e acompanhante. A transcrição é feita no seu aparelho, o som não sai dele, e não há custo por minuto.</p></div></li>
+        <li><button type="button" id="sf-b-marca" aria-expanded="false" aria-controls="sf-p-marca" data-alvo="marca"><span>Sua marca e seu link <span class="nz-selo">Personalizado</span></span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-marca" role="region" aria-labelledby="sf-b-marca" hidden><p>O paciente vê o seu consultório, não o nosso. Logo, foto, cor e capa do seu jeito, e uma página de link na bio para o Instagram.</p><a class="nz-sf-link" href="#planos">Ver o plano Personalizado <span aria-hidden="true">›</span></a></div></li>
+        <li><button type="button" id="sf-b-cobranca" aria-expanded="false" aria-controls="sf-p-cobranca" data-alvo="cobranca"><span>Cobrança do pedido</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-cobranca" role="region" aria-labelledby="sf-b-cobranca" hidden><p>Defina o preço de cada pedido. O paciente paga por Pix ou cartão e o dinheiro cai na sua conta, com taxa de 5% por pagamento e sem mensalidade a mais. Cada pedido continua passando pela sua avaliação.</p></div></li>
+      </ul>
+      <div class="nz-sf-tela" aria-hidden="true">
+        <div class="nz-sf-quadro ativo" data-quadro="receita"><img class="nz-largo" src="/img/secretarias/ficha-medico.webp" alt="A ficha do pedido no app do médico, com o botão Prescrever" loading="lazy" width="1600" height="1000"></div>
+        <div class="nz-sf-quadro" data-quadro="documento"><img class="nz-fone" src="/img/secretarias/paciente-enviado.webp" alt="O pedido enviado no celular do paciente, com o protocolo" loading="lazy" width="600" height="1298"></div>
+        <div class="nz-sf-quadro" data-quadro="anamnese"><img class="nz-fone" src="/img/anamnese.webp" alt="A anamnese no celular do paciente" loading="lazy" width="480" height="1039"></div>
+        <div class="nz-sf-quadro" data-quadro="evolucao"><img class="nz-fone" src="/img/evolucao.webp" alt="A consulta em balões de conversa. A paciente da imagem é de exemplo" loading="lazy" width="480" height="1039"></div>
+        <div class="nz-sf-quadro" data-quadro="marca"><img class="nz-fone" src="/img/paciente-cor.webp" alt="O app do paciente com a cor e a foto do consultório" loading="lazy" width="480" height="1039"></div>
+        <div class="nz-sf-quadro" data-quadro="cobranca"><div class="nz-cobrar" role="img" aria-label="Exemplos de pedidos pagos pelo app"><p>Exemplos</p><div><b>Renovação de receita<small>Você define o valor</small></b><span>R$ 60<small>Pix · Pago</small></span></div><div><b>Laudos e relatórios<small>Avaliação antes de liberar</small></b><span>R$ 120<small>Cartão · Pago</small></span></div><div><b>Atestados e exames<small>Cai direto na sua conta</small></b><span>R$ 50<small>Pix · Pago</small></span></div></div></div>
+        <span class="nz-sf-legenda" data-vidro data-vidro-claro data-vidro-fosco="2"><i></i><b>Receita pelo Memed</b></span>
+      </div>
+    </div>
+    <p class="nz-chips-titulo">E também vem junto</p>
+    <ul class="nz-chips"><li>Preço máximo do remédio</li><li>Grátis na Farmácia Popular</li><li>Selo de controlado</li><li>Triagem de um toque</li><li>CID-10</li><li>Avisos no celular</li><li>Exportação dos dados</li></ul>
+  </div>
+</section>
+</div>
+<section class="nv-mosaico">
+  <div class="nv-w">
+    <div class="nv-grade">
+      <article class="nv-card">
+        <p class="nv-nome">docpede <span>Quadro</span></p>
+        <h2>Tudo que chega, num quadro só.</h2>
+        <div class="nv-acoes"><a class="nv-pilula" href="/secretarias/">Saiba mais</a><a class="nv-pilula nv-verde" href="/app/criar-conta">Testar grátis</a></div>
+        <p class="nv-preco">A partir de R$ 97 por mês.</p>
+        <div class="nv-arte"><img class="nv-larga" src="/img/secretarias/painel-depois.webp" alt="Quadro de pedidos do Docpede" width="1600" height="1000"></div>
+      </article>
+      <article class="nv-card">
+        <p class="nv-nome">docpede <span>Paciente</span></p>
+        <h2>Seu paciente pede pelo celular.</h2>
+        <div class="nv-acoes"><a class="nv-pilula" href="#acompanhamento">Saiba mais</a><a class="nv-pilula nv-verde" href="/app/criar-conta">Testar grátis</a></div>
+        <p class="nv-preco">Sem baixar app. Com a sua marca.</p>
+        <div class="nv-arte">
+          <div class="nv-tela"><img src="/img/paciente-cor.webp" alt="Tela do paciente com a cor do médico" width="480" height="1039"></div>
+          <div class="nv-tela"><img src="/img/agenda-paciente.webp" alt="Agenda do paciente" width="480" height="1039"></div>
         </div>
-        <div class="setas" aria-label="Navegar pelos papéis">
-          <button type="button" id="papel-ant" aria-label="Anterior"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
-          <button type="button" id="papel-prox" aria-label="Próximo"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      </article>
+    </div>
+    <div class="nv-grade nv-b">
+      <article class="nv-card nv-esq">
+        <p class="nv-nome">docpede <span>Clínicas</span></p>
+        <h2>Vários médicos, sigilo entre eles.</h2>
+        <div class="nv-acoes"><a class="nv-pilula" href="/para-clinicas/">Saiba mais</a><a class="nv-pilula nv-verde" href="https://ig.me/m/doc.pede" rel="noopener">Falar com a gente</a></div>
+        <p class="nv-preco">R$ 247 por mês com 5 médicos.</p>
+        <div class="nv-arte" style="justify-content:flex-start"><div class="nv-tela"><img src="/img/clinicas/portal-valecor.webp" alt="Portal de uma clínica" width="480" height="987"></div></div>
+      </article>
+      <article class="nv-card nv-foto">
+        <img class="nv-bg" src="/img/video-capa.webp" alt="" width="1600" height="1000">
+        <p class="nv-rotulo nv-sobre">✦ Em 1 minuto</p>
+        <div class="nv-base">
+          <h2>Veja o Docpede funcionando do começo ao fim.</h2>
+          <a class="nv-play" href="/video/docpede.mp4" aria-label="Assistir ao vídeo de 1 minuto"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#fff"/></svg></a>
         </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="nv-secao">
+  <div class="nv-w">
+    <p class="nv-sobre">Para a sua equipe</p>
+    <h2 class="nv-grande">Tudo o que você precisa para começar.</h2>
+    <div class="nv-dupla">
+      <a class="nv-cartao-link" href="/secretarias/">
+        <div class="nv-midia"><img class="nv-cobre" src="/img/secretarias/acompanhamento.webp" alt="Tela de acompanhamento da secretária" width="1600" height="1000">
+          <span class="nv-play" aria-label="Assistir"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#fff"/></svg></span></div>
+        <h3>Guia da secretária&nbsp;→</h3>
+        <p>Como receber, separar e devolver os pedidos sem passar o dia no WhatsApp.</p>
+      </a>
+      <a class="nv-cartao-link" href="/blog/o-que-e-o-docpede/">
+        <div class="nv-midia"><div class="nv-fones"><img src="/img/anamnese.webp" alt="" width="480" height="1039"><img src="/img/evolucao.webp" alt="" width="480" height="1039"></div>
+          <span class="nv-play" aria-label="Abrir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        <h3>Anamnese e evolução&nbsp;→</h3>
+        <p>O paciente responde antes da consulta, e a evolução fica pronta quando você termina.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="nz" id="acompanhamento" aria-labelledby="nz-acomp">
+  <div class="w">
+    <div class="nz-cabeca">
+      <div><p class="nz-marcador"><i></i>Calendário de acompanhamento terapêutico · novo</p>
+        <h2 class="nz-titulo" id="nz-acomp">Agenda todo mundo tem. <span>Controlar quem volta, quase ninguém.</span></h2></div>
+      <a class="nz-explorar" href="/app/criar-conta">Conhecer o calendário →</a>
+    </div>
+    <div class="nz-lado">
+      <ul class="nz-pontos">
+        <li class="ativo"><button type="button" aria-expanded="true"><b>Quem não renovou sobe para o topo</b><p>Receita, laudo e atestado marcam o dia do retorno, sem ninguém precisar lembrar.</p></button></li>
+        <li><button type="button" aria-expanded="false"><b>A secretária agenda com um toque</b><p>O paciente confirma o convite e escolhe um dos seus horários livres.</p></button></li>
+        <li><button type="button" aria-expanded="false"><b>Convite automático, se você quiser</b><p>Dá para ligar o convite quando a receita está acabando.</p></button></li>
+        <li><button type="button" aria-expanded="false"><b>Convive com a sua agenda</b><p>Ela cuida do horário. O Docpede cuida do retorno.</p></button></li>
+      </ul>
+      <div class="nz-moldura"><img src="/img/secretarias/acompanhamento.webp" alt="Tela de acompanhamento: quem precisa renovar aparece primeiro" loading="lazy" width="1600" height="1000"></div>
+    </div>
+  </div>
+</section>
+
+<div class="nz-claro">
+<section class="nz" id="seguranca" aria-labelledby="nz-seg">
+  <div class="w">
+    <div class="nz-seg">
+      <div>
+        <p class="nz-marcador"><i></i>Segurança</p>
+        <h2 id="nz-seg">Feito para dado de saúde desde o primeiro dia.</h2>
+        <div class="nz-acoes"><a class="nv-pilula nz-clara" href="/privacidade/">Ver segurança ↗</a><a class="nv-pilula nz-borda" href="/blog/lgpd-no-consultorio-dados-de-saude/">Guia da LGPD</a></div>
       </div>
-      <div class="trilho" id="trilho-papeis" style="margin-top:36px" tabindex="0" role="group" aria-label="Papéis no consultório" data-r>
-        <article class="papel">
-          <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="20" y="92" width="160" height="92"/><use href="#cubo" x="20" y="62" width="160" height="92"/><use href="#cubo-v" x="20" y="32" width="160" height="92"/></svg></div>
-          <h3>Médico</h3>
-          <p>Você decide cada pedido. Só você prescreve e lê a anamnese.</p>
-        </article>
-        <article class="papel">
-          <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="0" y="70" width="100" height="57"/><use href="#cubo" x="100" y="70" width="100" height="57"/><use href="#cubo-v" x="50" y="40" width="100" height="57"/><use href="#cubo" x="50" y="100" width="100" height="57"/></svg></div>
-          <h3>Secretária</h3>
-          <p>Organiza os pedidos e fala com o paciente, sem custo extra.</p>
-          <p class="leia-mais papel-mais"><a href="/secretarias/">Página para secretárias</a></p>
-        </article>
-        <article class="papel">
-          <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><rect x="30" y="30" width="86" height="140" rx="14" fill="#fff" stroke="#C5D1CB" stroke-width="2"/><rect x="50" y="22" width="86" height="140" rx="14" fill="#fff" stroke="#C5D1CB" stroke-width="2"/><rect x="70" y="14" width="86" height="140" rx="14" fill="#0BA360"/><rect x="86" y="40" width="40" height="8" rx="4" fill="rgba(255,255,255,.9)"/><rect x="86" y="58" width="54" height="6" rx="3" fill="rgba(255,255,255,.5)"/><rect x="86" y="72" width="46" height="6" rx="3" fill="rgba(255,255,255,.5)"/><rect x="86" y="118" width="54" height="22" rx="8" fill="#fff"/></svg></div>
-          <h3>Paciente</h3>
-          <p>Tem o app do seu consultório, aberto por um link. Sem baixar em loja.</p>
-        </article>
-        <article class="papel">
-          <div class="arte"><svg class="iso" viewBox="0 0 200 190" aria-hidden="true"><use href="#cubo" x="20" y="82" width="160" height="92"/><use href="#cubo-v" x="20" y="48" width="160" height="92"/><circle cx="52" cy="30" r="9" fill="#0BA360"/><circle cx="82" cy="22" r="9" fill="#F2B544"/><circle cx="112" cy="22" r="9" fill="#2A4A9B"/><circle cx="142" cy="30" r="9" fill="#E04E8B"/></svg></div>
-          <h3>Sua marca</h3>
-          <p>Logo, cor e botões do seu jeito.</p>
-        </article>
+      <div class="nz-escudos">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#A1A1A6"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#111113" stroke-width="2" fill="none"/></svg>LGPD</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3" fill="#A1A1A6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#A1A1A6" stroke-width="2" fill="none"/></svg>Errou 5 vezes, trava</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" fill="#A1A1A6"/><path d="M10 20a2 2 0 0 0 4 0" fill="#A1A1A6"/></svg>Aviso discreto</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#A1A1A6"/><circle cx="12" cy="10" r="2.6" fill="#111113"/><path d="M7.8 16a4.6 4.6 0 0 1 8.4 0" fill="#111113"/></svg>Cada consultório só vê o seu</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="acende" id="acende" aria-label="Como o pedido chega até o paciente">
-    <div class="acende-palco">
-      <p class="w" id="acende-frase">O paciente pede pelo seu link. Você decide em poucos cliques. Ele recebe o documento no celular.</p>
+
+<section class="nz" id="calculadora" aria-labelledby="nz-calc">
+  <div class="w">
+    <div class="nz-cabeca">
+      <div><p class="nz-marcador"><i></i>Calculadora de tempo</p>
+        <h2 class="nz-titulo" id="nz-calc">Quanto tempo o WhatsApp <span>está levando do seu consultório?</span></h2></div>
     </div>
-  </section>
-
-  <section id="como-funciona">
-    <div class="w">
-      <div class="cabeca" data-r>
-        <div><p class="rotulo">Como funciona</p><h2>Pede. Decide. Recebe.</h2>
-          <p class="leia-mais"><a href="/blog/como-organizar-pedidos-de-receita-no-consultorio/">Guia: como organizar os pedidos sem depender do WhatsApp</a></p></div>
-      </div>
-      <div class="passos">
-        <div class="passo" data-r><h3>Pede</h3><p>O paciente pede pelo app do seu consultório, aberto por um link. Sem baixar em loja.</p></div>
-        <div class="passo" data-r style="--d:.08s"><h3>Decide</h3><p>No app do consultório. Você resolve em poucos cliques.</p></div>
-        <div class="passo" data-r style="--d:.16s"><h3>Recebe</h3><p>O documento chega no celular dele. Prescreva pelo Memed ou anexe.</p></div>
-      </div>
-      <figure class="video-moldura" style="margin-bottom:0" data-r>
-        <div class="tela-video">
-          <video id="video-sistema" muted loop playsinline preload="none" controls poster="/img/video-capa.webp" width="1600" height="1000" title="Demonstração do Docpede" aria-label="Vídeo do Docpede funcionando (toque para pausar): o quadro de pedidos, a ficha do paciente, anexar e concluir, a sua marca e a anamnese. Pacientes de exemplo.">
-            <source src="/video/docpede.mp4" type="video/mp4">
-            <source src="/video/docpede.webm" type="video/webm">
-          </video>
-          <div class="progresso-video" aria-hidden="true"><i id="video-barra"></i></div>
-        </div>
-      </figure>
-      <p class="exemplo">Os pacientes do vídeo são de exemplo.</p>
-    </div>
-  </section>
-
-  <section id="tudo" style="padding-top:0">
-    <div class="w">
-      <div class="cabeca" data-r>
-        <div><p class="rotulo">Tudo o que vem junto</p><h2>Um consultório inteiro cabe no seu celular.</h2>
-          <p class="sub" style="margin-top:14px;max-width:640px">Um app para você e outro para o seu paciente, na sua marca. Pedidos, retornos, anamnese, evolução e cobrança num lugar só.</p>
-          <p class="leia-mais"><a href="/blog/renovacao-de-receita-regras-para-pacientes-cronicos/">Guia: regras claras para renovar receita de pacientes crônicos</a></p></div>
-      </div>
-      <div class="bento">
-        <article class="cartao verde c3" data-r>
-          <div class="arte" aria-hidden="true"><span class="selo vermelho">Consulta vencida</span><span class="selo ambar">Limite de renovações</span><span class="selo verdao">Pode renovar</span></div>
-          <h3 class="tit-novo">Renovação com as suas regras <span class="selo novo">Novo</span></h3>
-          <p>Você define as regras. O app avisa antes de você decidir.</p>
-        </article>
-        <article class="cartao c3" data-r style="--d:.06s">
-          <div class="arte" aria-hidden="true"><span class="selo escuro">Controlado</span><span class="selo ambar">Retém receita</span><span class="selo">Antibiótico</span></div>
-          <h3>Selo de controlado</h3>
-          <p>Controlados e antibióticos sinalizados no pedido.</p>
-        </article>
-        <article class="cartao c2" data-r>
-          <div class="arte" aria-hidden="true"><div class="linha-fake"><span>Preço máximo (Anvisa)</span><strong>R$ 28,40</strong></div><div class="linha-fake"><span>Genérico mais barato</span><strong style="color:var(--verde-texto)">R$ 7,90</strong></div><div class="linha-fake"><span>Gasto por mês</span><strong>R$ 15,80</strong></div></div>
-          <h3 class="tit-novo">Quanto o remédio custa <span class="selo novo">Novo</span></h3>
-          <p>O paciente vê o preço máximo e o genérico mais barato.</p>
-        </article>
-        <article class="cartao c2" data-r style="--d:.06s">
-          <div class="arte" aria-hidden="true"><span class="selo verdao">Grátis na Farmácia Popular</span><span class="selo">Dose indicada</span></div>
-          <h3>Grátis na Farmácia Popular</h3>
-          <p>Avisa quando o remédio sai de graça.</p>
-        </article>
-        <article class="cartao c2" data-r style="--d:.12s">
-          <div class="arte" aria-hidden="true"><span class="selo">Melhorou</span><span class="selo ambar">Igual</span><span class="selo vermelho">Piorou</span></div>
-          <h3>Triagem de um toque</h3>
-          <p>O pedido já chega sinalizado.</p>
-        </article>
-      </div>
-      <ul class="chips" data-r><li>Prescrição pelo Memed</li><li>Ficha do paciente</li><li>Respostas prontas</li><li>CID-10</li><li>Resumo do mês</li><li>Avisos no celular</li><li>Prazos por tipo de pedido</li><li>Exportação dos dados</li></ul>
-    </div>
-  </section>
-
-  <section id="calculadora" class="calculadora" aria-labelledby="calc-titulo">
-    <div class="w">
-      <div class="cabeca" data-r>
-        <div><p class="rotulo">Calculadora de tempo</p><h2 id="calc-titulo">Quanto tempo o WhatsApp está consumindo do seu consultório?</h2></div>
-        <p class="lead">Simule e veja quanto tempo vai embora nos pedidos.</p>
-      </div>
+    <div class="nz-calc-caixa">
       <div class="calc" data-calculadora="geral">
         <p class="calc-exemplo">Exemplo: <strong>20 pedidos por dia</strong> × <strong>3 minutos</strong> = <strong>22 horas por mês</strong>. São <strong>264 horas por ano</strong>, o equivalente a 33 jornadas de 8 horas.</p>
       </div>
     </div>
-  </section>
-
-    <section class="escuro sem-risco" id="sem-risco" aria-labelledby="num-titulo">
-    <div class="w centro">
-      <div class="topo-sr">
-        <p class="rotulo" data-r>Sem risco para começar</p>
-        <h2 id="num-titulo" data-r>Teste 14 dias. Sem cartão, sem fidelidade.</h2>
-      </div>
-      <div class="numeros" data-r>
-        <div class="numero"><b data-conta="14">14</b><span>dias de teste grátis, sem cartão</span></div>
-        <div class="numero"><b>R$ <span data-conta="97">97</span></b><span>por mês no plano Essencial</span></div>
-        <div class="numero"><b data-conta="0">0</b><span>downloads em loja para o paciente</span></div>
-        <div class="numero"><b><span data-conta="5">5</span>%</b><span>só sobre os pagamentos que você cobrar pelo app</span></div>
-      </div>
-      <ul class="garantias" data-r>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sem cartão para testar</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sem fidelidade</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Seus dados exportáveis</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Implantação com guia e vídeo</li>
-      </ul>
-      <div class="acoes" data-r>
-        <a class="btn" href="/app/criar-conta">Quero testar grátis</a>
-        <a class="btn claro" href="#planos">Ver os planos</a>
-      </div>
+  </div>
+</section>
+</div>
+<section class="nz" aria-labelledby="nz-risco">
+  <div class="w nz-risco">
+    <h2 class="nz-titulo" id="nz-risco" style="margin-top:0">Teste 14 dias. <span>Sem cartão, sem fidelidade.</span></h2>
+    <svg class="nz-curva" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="nz-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0BA360" stop-opacity=".22"/><stop offset="1" stop-color="#0BA360" stop-opacity="0"/></linearGradient></defs><path d="M0 298C260 296 420 220 600 8V300H0Z" fill="url(#nz-g)"/><path d="M0 298C260 296 420 220 600 8" fill="none" stroke="#0BA360" stroke-width="1.6"/></svg>
+    <div class="nz-numeros">
+      <div><b>14 dias</b><small>grátis, sem cartão</small></div>
+      <div><b>R$ 0</b><small>a mais pela secretária</small></div>
+      <div><b>0 apps</b><small>para o paciente baixar</small></div>
+      <div><b>100%</b><small>dos seus dados exportáveis</small></div>
     </div>
-  </section>
 
-  <section id="anamnese">
-    <div class="w">
-      <div class="recurso">
-        <div class="texto" data-r>
-          <p class="rotulo">Anamnese · nos dois planos</p>
-          <h2>O paciente chega à consulta com a história já contada.</h2>
-          <p class="lead" style="margin-top:14px">Você monta as perguntas uma vez. O paciente responde antes e tudo cai na ficha.</p>
-          <ul class="checks">
-            <li>Modelos prontos de Psiquiatria, Clínica geral, Psicologia e Endocrinologia</li>
-            <li>Sigilo: só o médico lê as respostas</li>
-          </ul>
-        </div>
-        <div class="palco" data-r><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/anamnese.webp" width="480" height="1039" alt="A anamnese no celular do paciente" loading="lazy"></div></div>
-      </div>
-
-      <div class="recurso inverso" id="agenda">
-        <div class="texto" data-r>
-          <p class="rotulo">Calendário de acompanhamento terapêutico · novo · nos dois planos</p>
-          <h2>Agenda todo mundo tem. Controlar quem volta, quase ninguém.</h2>
-          <p class="lead" style="margin-top:14px">Receita, laudo e atestado abrem um prazo de retorno. Quem não renovou sobe para o topo. Convive com a sua agenda: ela cuida do horário, o Docpede do retorno.</p>
-          <ul class="checks">
-            <li>A secretária vê quem precisa voltar e agenda com um toque</li>
-            <li>Convite automático quando a receita está acabando (você liga)</li>
-          </ul>
-        </div>
-        <div class="palco" data-r><div class="acomp" role="img" aria-label="Calendário de acompanhamento do Docpede: pacientes de exemplo com o prazo de cada receita e quem precisa voltar"><div class="acomp-topo" aria-hidden="true"><b>Quem precisa voltar</b><span>Exemplos</span></div><ul aria-hidden="true"><li><span class="n">Marina S.<small>Receita de 180 dias</small></span><span class="barra"><i class="r" style="width:100%"></i></span><span class="as r">Não pediu · 12 dias</span></li><li><span class="n">Carlos A.<small>Receita de 90 dias</small></span><span class="barra"><i class="a" style="width:92%"></i></span><span class="as a">Acaba em 7 dias</span></li><li><span class="n">Roberto M.<small>Receita de 60 dias</small></span><span class="barra"><i class="z" style="width:100%"></i></span><span class="as z">Consulta pedida</span></li><li><span class="n">Júlia P.<small>Receita de 180 dias</small></span><span class="barra"><i class="v" style="width:38%"></i></span><span class="as v">Em dia · 112 dias</span></li></ul></div></div>
-      </div>
+    <div class="nz-objecoes">
+      <div><h3>O paciente idoso consegue?</h3><p>Consegue. Ele abre pelo link, sem baixar app e sem senha. Na farmácia, a receita abre com um toque no celular em que ele pediu.</p></div>
+      <div><h3>Preciso largar a minha agenda?</h3><p>Não. Ela continua cuidando do horário. O Docpede cuida dos pedidos e de quem precisa voltar.</p></div>
+      <div><h3>E se eu não gostar?</h3><p>Você testa 14 dias sem cartão e sai quando quiser, sem multa. Seus dados podem ser exportados.</p></div>
     </div>
-  </section>
-
-  <section class="escuro" id="evolucao">
-    <div class="w">
-      <div class="recurso">
-        <div class="texto" data-r>
-          <p class="rotulo">Evolução · nova · nos dois planos</p>
-          <h2>Concentre-se no paciente. Revise a evolução gerada a partir da consulta.</h2>
-          <p class="lead" style="margin-top:14px">Toque em gravar, com o sim do paciente. A consulta vira balões de conversa e você monta o SOAP.</p>
-          <ul class="checks">
-            <li>Reconhece quem fala: médico, paciente e acompanhante</li>
-            <li>A transcrição é feita no seu aparelho: o som não sai dele</li>
-            <li>Sem custo por minuto, incluso no plano</li>
-          </ul>
-        </div>
-        <div class="palco" data-r><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/evolucao.webp" width="480" height="1039" alt="A consulta em balões, enquanto você atende. A paciente da imagem é de exemplo" loading="lazy"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="sua-marca">
-    <div class="w">
-      <div class="cabeca" data-r>
-        <div><p class="rotulo">Sua marca · plano Personalizado</p><h2>O paciente vê o seu consultório, não o nosso.</h2></div>
-        <p class="lead">Logo, foto, cor, capa e botões do seu jeito, e uma página de link na bio para o Instagram.</p>
-      </div>
-      <div class="palco dupla" style="margin-top:14px" data-r><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-cor.webp" width="480" height="1039" alt="Sua cor, em quadrados" loading="lazy"></div><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-simples.webp" width="480" height="1039" alt="Simples, nome próprio" loading="lazy"></div></div>
-    </div>
-  </section>
-
-  <section id="cobrar" style="padding-top:0">
-    <div class="w">
-      <div class="cabeca" data-r>
-        <div><p class="rotulo">Receba pelo app <span class="selo novo" style="margin-left:6px">Novo</span></p><h2>Organize também a cobrança pelos seus serviços.</h2></div>
-        <p class="lead">Defina o preço de cada pedido. O paciente paga por Pix ou cartão e cai na sua conta.</p>
-      </div>
-      <div class="cobrar-demo" data-r aria-label="Exemplos de pedidos pagos pelo app">
-        <div class="cobrar-item"><div><b>Renovação de receita</b><small>Você define o valor</small></div><div class="cobrar-val"><strong>R$ 60</strong><span>Pix · Pago</span></div></div>
-        <div class="cobrar-item"><div><b>Laudos e relatórios</b><small>Avaliação antes de liberar</small></div><div class="cobrar-val"><strong>R$ 120</strong><span>Cartão · Pago</span></div></div>
-        <div class="cobrar-item"><div><b>Atestados e exames</b><small>Cai direto na sua conta</small></div><div class="cobrar-val"><strong>R$ 50</strong><span>Pix · Pago</span></div></div>
-      </div>
-      <p class="nota-cobrar">Taxa de 5% por pagamento, sem mensalidade a mais. Cada pedido continua passando pela sua avaliação.</p>
-    </div>
-  </section>
-
-    <section class="seguranca" id="seguranca" aria-labelledby="seg-titulo">
-    <div class="w centro">
-      <div class="cadeado" aria-hidden="true"><img src="/img/cadeado.webp" width="380" height="474" alt="" loading="lazy"></div>
-      <p class="rotulo" data-r>Segurança e sigilo</p>
-      <h2 id="seg-titulo" data-r>Feito para dado de saúde desde o primeiro dia.</h2>
-      <p class="leia-mais" data-r><a href="/blog/lgpd-no-consultorio-dados-de-saude/">Guia: LGPD e dados de saúde no consultório</a></p>
-
-      <div class="seg-grade">
-        <article class="sc a" data-r>
-          <div class="tx">
-            <div class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
-            <h3>Documento só para quem é dele</h3>
-            <p>Abre só com protocolo, CPF e data de nascimento.</p>
-          </div>
-          <div class="demo" aria-hidden="true">
-            <div class="acesso">
-              <div class="campo"><small>Protocolo</small><span>DP-4H8N2C</span></div>
-              <div class="campo"><small>CPF</small><span>•••.•••.•••-••</span></div>
-              <div class="campo"><small>Data de nascimento</small><span>••/••/••••</span></div>
-              <div class="tent"><i class="e"></i><i class="e"></i><i class="e"></i><i></i><i></i><span>Errou 5 vezes, trava</span></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="sc b" data-r style="--d:.06s">
-          <div class="ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></div>
-          <h3>Aviso discreto</h3>
-          <p>Nada de remédio ou nome do médico.</p>
-          <div class="demo" aria-hidden="true">
-            <div class="notif"><span class="app"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/></svg></span><div><div class="l1"><b>Docpede</b><span>agora</span></div><p>Seu pedido foi atualizado</p></div></div>
-          </div>
-        </article>
-
-        <article class="sc c" data-r>
-          <div class="ic"><svg aria-hidden="true"><use href="#i-build"/></svg></div>
-          <h3>Cada consultório só vê o seu</h3>
-          <p>Pedidos separados dos de qualquer outro médico.</p>
-        </article>
-        <article class="sc d" data-r style="--d:.06s">
-          <div class="ic"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
-          <h3>Você decide sempre</h3>
-          <p>Cada pedido passa pelo seu olhar.</p>
-        </article>
-        <article class="sc e" data-r style="--d:.12s">
-          <div class="ic"><svg aria-hidden="true"><use href="#i-user"/></svg></div>
-          <h3>Cadastro que não vaza</h3>
-          <p>Quem abre o link nunca vê o que já está guardado.</p>
-        </article>
-        <article class="sc f" data-r>
-          <div class="ic"><svg aria-hidden="true"><use href="#i-mic"/></svg></div>
-          <h3>Gravação que fica com você</h3>
-          <p>Transcrição no seu aparelho. Gravação em pasta privada.</p>
-        </article>
-        <article class="sc g" data-r style="--d:.06s">
-          <div class="ic"><svg aria-hidden="true"><use href="#i-down"/></svg></div>
-          <h3>Seus dados são seus</h3>
-          <p>Exporte tudo quando quiser.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  
-
-  <section class="esp" id="especialidades" aria-labelledby="esp-titulo" style="padding-bottom:56px">
-    <p class="rotulo" id="esp-titulo" style="text-align:center">Para quem renova receita todo mês</p>
-    <div class="marquee">
-      <a href="/para-psiquiatras/">Psiquiatria</a><a href="/para-endocrinologistas/">Endocrinologia</a><a href="/para-cardiologistas/">Cardiologia</a><a href="/para-clinica-medica/">Clínica médica</a><a href="/para-neurologistas/">Neurologia</a><a href="/para-clinicas/">Clínicas</a><span class="p">Dermatologia</span><span class="p">Ginecologia</span><span class="p">Geriatria</span><span class="p">Pediatria</span>
-      <a href="/para-psiquiatras/" aria-hidden="true" tabindex="-1">Psiquiatria</a><a href="/para-endocrinologistas/" aria-hidden="true" tabindex="-1">Endocrinologia</a><a href="/para-cardiologistas/" aria-hidden="true" tabindex="-1">Cardiologia</a><a href="/para-clinica-medica/" aria-hidden="true" tabindex="-1">Clínica médica</a><a href="/para-neurologistas/" aria-hidden="true" tabindex="-1">Neurologia</a><a href="/para-clinicas/" aria-hidden="true" tabindex="-1">Clínicas</a><span class="p" aria-hidden="true">Dermatologia</span><span class="p" aria-hidden="true">Ginecologia</span><span class="p" aria-hidden="true">Geriatria</span><span class="p" aria-hidden="true">Pediatria</span>
-    </div>
-  </section>
-
-  <section class="clinicas-chamada" id="docpede-clinicas" aria-labelledby="clinicas-titulo">
-    <div class="w">
-      <div class="cc-cartao" data-r>
-        <div class="cc-texto">
-          <p class="selo-cc">Docpede Clínicas</p>
-          <h2 id="clinicas-titulo">Vários médicos. Uma clínica. Tudo conectado.</h2>
-          <p class="lead">Centralize os pedidos da sua equipe e ofereça aos pacientes uma experiência digital com a identidade da sua clínica.</p>
-          <a class="btn" href="/para-clinicas/">Conhecer o Docpede Clínicas&nbsp;→</a>
-        </div>
-        <div>
-          <div class="palco dupla"><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/clinicas/portal-valecor.webp" width="480" height="987" alt="Portal do paciente de uma clínica de cardiologia fictícia, com a cor e o logotipo da clínica" loading="lazy"></div><div class="fone"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/clinicas/portal-calmaris.webp" width="480" height="987" alt="Portal do paciente de uma clínica de psiquiatria fictícia, com a cor e o logotipo da clínica" loading="lazy"></div></div>
-          <p class="exemplo-cc">Clínicas fictícias.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+    <div class="nz-risco-acoes"><a class="nv-pilula nv-verde" href="/app/criar-conta">Testar 14 dias grátis</a><a class="nv-pilula nz-borda" href="#planos">Ver os planos</a></div>
+  </div>
+</section>
+</div>
+<div class="faixa-passagem" aria-hidden="true">
+  <div class="faixa-onda" data-texto="Receita ✦ Atestado ✦ Laudo ✦ Pedido de exame" data-texto-cruzada="Fora do WhatsApp ✦ Com a sua marca ✦ 14 dias grátis" data-cor="#0BA360" data-cruzada="#D3F2E3" data-cor-texto="#ffffff" data-velocidade="70" data-onda="30" data-angulo="10" data-letra="40" data-largura="80"></div>
+</div>
   <section id="planos" style="padding-top:56px">
     <div class="w">
       <div class="cabeca" data-r>
@@ -1621,7 +1815,7 @@
         </div>
       </div>
       <p class="nos-dois"><strong>Nos dois planos:</strong> pedidos, retorno, anamnese, evolução e exportação dos seus dados. Sem taxa de implantação.</p>
-      <p class="nos-dois"><span class="selo novo">Novo</span> <a href="#cobrar">Cobre pelos pedidos direto pelo app</a>, com taxa de 5% por pagamento.</p>
+      <p class="nos-dois"><span class="selo novo">Novo</span> <a href="#tudo">Cobre pelos pedidos direto pelo app</a>, com taxa de 5% por pagamento.</p>
       <div class="faixa-clinicas" data-r>
         <div><p class="fc-nome">Docpede Clínicas</p><p class="fc-para">Para equipes com vários médicos e uma identidade própria.</p></div>
         <p class="fc-preco">A partir de R$ 247/mês<small>Até 5 médicos incluídos.</small></p>
@@ -1647,19 +1841,32 @@
     </div>
   </section>
 
-  <section class="fecho" aria-labelledby="fecho-titulo">
-    <div class="w">
-      <div class="cartao-fecho" data-r>
-        <span class="peca" aria-hidden="true"><svg viewBox="3.6 4.5 37 39"><circle cx="16.5" cy="30" r="8.4" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 9a3 3 0 0 1 3-3h5.5l6.5 6.5V39a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/><path d="M32.5 6v4.3a2.2 2.2 0 0 0 2.2 2.2H39Z" fill="#BFEBD6"/></svg></span>
-        <h2 id="fecho-titulo">Mais tempo. Mais retorno. Mais valor.</h2>
-        <p class="lead">14 dias grátis, sem cartão. Seu paciente merece você inteiro.</p>
-        <div class="acoes">
-          <a class="btn" href="/app/criar-conta">Quero testar grátis por 14 dias</a>
-          <a class="btn claro" href="/app/entrar">Já tenho conta · Entrar</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="nv nv-pg-fim nv-escuro">
+
+<section class="nz nz-esp" id="especialidades" aria-labelledby="nz-esp">
+  <div class="w">
+    <p class="nz-marcador"><i></i>Para quem renova receita todo mês</p>
+    <h2 class="nz-titulo" id="nz-esp">Feito para a sua especialidade.</h2>
+    <ul class="nz-esp-lista">
+      <li><a href="/para-psiquiatras/">Psiquiatria <span>→</span></a></li>
+      <li><a href="/para-endocrinologistas/">Endocrinologia <span>→</span></a></li>
+      <li><a href="/para-cardiologistas/">Cardiologia <span>→</span></a></li>
+      <li><a href="/para-clinica-medica/">Clínica médica <span>→</span></a></li>
+      <li><a href="/para-neurologistas/">Neurologia <span>→</span></a></li>
+      <li><a href="/para-clinicas/">Clínicas <span>→</span></a></li>
+    </ul>
+    <p class="nz-esp-mais">Também usam: dermatologia, ginecologia, geriatria e pediatria.</p>
+  </div>
+</section>
+<section class="nv-fecho">
+  <div class="feixe" data-feixe data-alvo="#cartao-fecho" data-cor="#0BA360" data-posicao="0.5" data-intensidade="1.4"></div>
+  <div class="nv-fecho-cartao" id="cartao-fecho">
+    <h2>Comece hoje. <br>Seus pacientes agradecem.</h2>
+    <p>14 dias grátis, sem cartão e sem fidelidade. Seu paciente merece você inteiro.</p>
+    <div class="nv-acoes"><a class="nv-pilula nv-verde" href="/app/criar-conta">Testar 14 dias grátis</a><a class="nv-pilula" href="/app/entrar">Já tenho conta · Entrar</a></div>
+  </div>
+</section>
+</div>
 </main>
 
 <footer>
@@ -1671,7 +1878,7 @@
         <p><a href="https://www.instagram.com/doc.pede/" rel="noopener">Instagram @doc.pede</a></p>
       </div>
       <nav aria-label="Produto"><p class="t">Produto</p><ul>
-        <li><a href="#como-funciona">Como funciona</a></li><li><a href="#agenda">Calendário de acompanhamento</a></li><li><a href="#evolucao">Evolução da consulta</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#calculadora">Calculadora de tempo</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul></nav>
+        <li><a href="#como-funciona">Como funciona</a></li><li><a href="#acompanhamento">Calendário de acompanhamento</a></li><li><a href="#tudo">Evolução da consulta</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#calculadora">Calculadora de tempo</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul></nav>
       <nav aria-label="Para quem"><p class="t">Para quem</p><ul>
         <li><a href="/para-clinicas/">Docpede Clínicas</a></li><li><a href="/secretarias/">Para secretárias</a></li><li><a href="/para-psiquiatras/">Psiquiatras</a></li><li><a href="/para-endocrinologistas/">Endocrinologistas</a></li><li><a href="/para-cardiologistas/">Cardiologistas</a></li><li><a href="/para-clinica-medica/">Clínica médica</a></li><li><a href="/para-neurologistas/">Neurologistas</a></li></ul></nav>
       <nav aria-label="Conteúdo e conta"><p class="t">Conteúdo e conta</p><ul>
@@ -1734,7 +1941,7 @@ function iniciarPagina() {
   function aoRolar() {
     topo.classList.toggle("rolou", window.scrollY > 8);
     var cena = document.getElementById("problema");
-    if (cena) { var c = cena.getBoundingClientRect(); topo.classList.toggle("no-escuro", c.top <= 23 && c.bottom > 23); }
+    var esc = false; [cena].concat(Array.prototype.slice.call(document.querySelectorAll(".nv-escuro"))).forEach(function (el) { if (!el) return; var c = el.getBoundingClientRect(); if (c.top <= 23 && c.bottom > 23) esc = true; }); topo.classList.toggle("no-escuro", esc); topo.classList.toggle("no-topo", window.scrollY < 40);
   }
   window.addEventListener("scroll", aoRolar, { passive: true });
   // Enquanto a página rola, a barra fica fina; parou, volta ao tamanho normal
@@ -2296,5 +2503,53 @@ function iniciarPagina() {
 })();
 </script>
 <script src="/componentes/chat.js" defer></script>
+<script src="/componentes/degradeAscii.js" defer></script><script src="/componentes/vidro.js" defer></script>
+<script src="/componentes/faixaEmOnda.js" defer></script>
+<script>
+(function () {
+  // lista do calendário: um item aberto por vez
+  document.querySelectorAll(".nz-pontos button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".nz-pontos li").forEach(function (li) { var on = li.contains(b); li.classList.toggle("ativo", on); li.querySelector("button").setAttribute("aria-expanded", on); });
+    });
+  });
+  // "Tudo o que vem junto": um item aberto por vez, e a tela ao lado acompanha
+  var sf = document.querySelector(".nz-sanfona");
+  if (sf) sf.querySelectorAll(".nz-sf-lista button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      sf.querySelectorAll(".nz-sf-lista li").forEach(function (li) {
+        var on = li.contains(b), bt = li.querySelector("button");
+        li.classList.toggle("ativo", on); bt.setAttribute("aria-expanded", on); li.querySelector(".nz-sf-corpo").hidden = !on;
+      });
+      var lg = sf.querySelector(".nz-sf-legenda b"), nome = b.querySelector("span").firstChild.textContent.trim();
+      if (lg && lg.textContent !== nome) { lg.parentNode.classList.add("troca"); setTimeout(function () { lg.textContent = nome; lg.parentNode.classList.remove("troca"); }, 180); }
+      sf.querySelectorAll(".nz-sf-quadro").forEach(function (q) { q.classList.toggle("ativo", q.getAttribute("data-quadro") === b.getAttribute("data-alvo")); });
+    });
+  });
+  // voltar ao topo
+  var vt = document.createElement("button");
+  vt.type = "button"; vt.className = "voltar-topo"; vt.setAttribute("data-vidro-fosco", "6");
+  vt.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Voltar ao topo';
+  vt.tabIndex = -1;
+  document.body.appendChild(vt);
+  if (window.docpedeVidro) window.docpedeVidro(vt); else document.addEventListener("DOMContentLoaded", function () { if (window.docpedeVidro) window.docpedeVidro(vt); });
+  var calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var olhaTopo = function () { var on = window.scrollY > window.innerHeight * 1.2; vt.classList.toggle("mostra", on); vt.tabIndex = on ? 0 : -1; };
+  window.addEventListener("scroll", olhaTopo, { passive: true }); olhaTopo();
+  vt.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: calmo ? "auto" : "smooth" });
+    var l = document.querySelector("header.topo a"); if (l) l.focus({ preventScroll: true });
+  });
+  // feixe de luz: só carrega quando o fecho chega perto da tela
+  var f = document.querySelector("[data-feixe]");
+  if (!f || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    var sc = document.createElement("script"); sc.src = "/componentes/feixeDeLuz.js"; sc.async = true; document.head.appendChild(sc);
+  }, { rootMargin: "600px 0px" });
+  io.observe(f);
+})();
+</script>
 </body>
 </html>
