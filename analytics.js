@@ -4,12 +4,20 @@
   - "Recusar" guarda só a escolha neste navegador e não carrega nada.
   - Sem dados clínicos ou pessoais: só páginas vistas e cliques de intenção (teste, planos, clínicas).
   - A escolha vale por 12 meses e pode ser trocada em /privacidade/#cookies.
+  Pixel da Meta (decisão do Fabrício em 16/12/2026):
+  - Só liga com META preenchido e depois do mesmo "Aceitar", que então cita a Meta.
+  - Quem aceitou antes, quando a faixa ainda não citava a Meta, vê a faixa de novo:
+    o aceite antigo vale só para o Google (campo m da escolha).
+  - Conta a visita (PageView) e o clique em "Criar conta" (Lead). Nunca dado digitado.
+  - Este arquivo só está nas páginas de venda: nunca no /app, /c ou /painel.
 */
 (function () {
   "use strict";
   var ID = "G-2M2GNW5CG2";
   var CHAVE = "docpede_medicao";
   var VALIDADE = 365 * 24 * 60 * 60 * 1000;
+  var META = ""; // número do pixel da Meta (Gerenciador de Eventos). Vazio = desligado.
+  var comMeta = /^\d{10,20}$/.test(META) && !/^\/(app|c|painel)(\/|$)/.test(location.pathname);
 
   function ler() {
     try {
@@ -18,9 +26,31 @@
     } catch (e) {}
     return null;
   }
-  function gravar(r) {
-    try { localStorage.setItem(CHAVE, JSON.stringify({ r: r, t: Date.now() })); } catch (e) {}
+  function aceitouMeta() {
+    try { var v = JSON.parse(localStorage.getItem(CHAVE) || "null"); return !!(v && v.r === "sim" && v.m === 1); } catch (e) { return false; }
   }
+  function gravar(r) {
+    try { localStorage.setItem(CHAVE, JSON.stringify({ r: r, t: Date.now(), m: comMeta ? 1 : 0 })); } catch (e) {}
+  }
+
+  var metaLigada = false;
+  function carregarMeta() {
+    if (!comMeta || metaLigada) return;
+    metaLigada = true;
+    var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!window._fbq) window._fbq = n;
+    n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(s);
+    n("init", META);
+    n("track", "PageView");
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="/app/criar-conta"]');
+    if (a && metaLigada && window.fbq) window.fbq("track", "Lead");
+  }, true);
   function limpar() {
     try { localStorage.removeItem(CHAVE); } catch (e) {}
   }
@@ -74,7 +104,7 @@
     dominios.push("." + partes.slice(-2).join("."));
     document.cookie.split(";").forEach(function (c) {
       var nome = c.split("=")[0].replace(/^\s+/, "");
-      if (nome.indexOf("_ga") !== 0) return;
+      if (nome.indexOf("_ga") !== 0 && nome.indexOf("_fb") !== 0) return;
       dominios.forEach(function (d) {
         document.cookie = nome + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + (d ? "; domain=" + d : "");
       });
@@ -83,7 +113,8 @@
   function escolher(r) {
     gravar(r);
     fechar();
-    if (r === "sim") carregar(); else apagarCookies();
+    if (r === "sim") { carregar(); carregarMeta(); }
+    else { apagarCookies(); if (metaLigada) location.reload(); }
   }
 
   function mostrar() {
@@ -106,7 +137,9 @@
     faixa.setAttribute("role", "dialog");
     faixa.setAttribute("aria-label", "Medição do site");
     faixa.innerHTML =
-      '<p>Podemos medir como o site é usado (Google Analytics) para melhorá-lo? Sem dados de saúde e sem anúncios. ' +
+      (comMeta
+        ? '<p>Podemos medir como o site é usado (Google Analytics) e as visitas que chegam pelo Instagram e pelo Facebook (pixel da Meta)? Sem dados de saúde e nada nas telas do paciente. '
+        : '<p>Podemos medir como o site é usado (Google Analytics) para melhorá-lo? Sem dados de saúde e sem anúncios. ') +
       '<a href="/privacidade/#cookies">Saiba mais</a>.</p>' +
       '<div class="dm-bt"><button type="button" class="dm-sim">Aceitar</button><button type="button" class="dm-nao">Recusar</button></div>';
     faixa.appendChild(css);
@@ -123,7 +156,8 @@
 
   var r = ler();
   if (r === "sim") carregar();
-  else if (r === null) {
+  if (r === "sim" && aceitouMeta()) carregarMeta();
+  if (r === null || (r === "sim" && comMeta && !aceitouMeta())) {
     var abrir = function () { window.setTimeout(mostrar, 1200); };
     if (document.readyState === "complete") abrir();
     else window.addEventListener("load", abrir);

@@ -42,3 +42,10 @@ Página de vendas do Docpede, em https://docpede.com.br: um arquivo só (`index.
 A pasta `app/` é o sistema do Docpede já montado (painel da equipe e app do paciente), publicado em `docpede.com.br/app/`. Não mexa nela à mão: ela é gerada pelo repositório do sistema com `npm run montar-para-pages -- <esta-pasta>/app`.
 
 O `404.html` leva os endereços das telas do sistema (ex.: `/app/painel/quadro`, `/app/<link-do-medico>/`) para dentro dele. Endereço que não é do sistema mostra "Página não encontrada".
+
+## Pixel da Meta (`analytics.js`)
+
+- Usa a mesma faixa de aceite do Google Analytics: só liga depois do "Aceitar", e só com o número em `META` (vazio = desligado).
+- Quem aceitou antes, quando a faixa não citava a Meta, vê a faixa de novo (o aceite antigo vale só para o Google).
+- Conta a visita (PageView) e o clique em "Criar conta" (Lead). Nunca dado digitado, nunca no `/app`, `/c` ou `/painel`.
+- Ao pôr o número, atualizar a política (`privacidade/`, `#cookies`) na mesma mudança.
