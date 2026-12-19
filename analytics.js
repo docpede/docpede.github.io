@@ -12,6 +12,8 @@
     no chat, abrir (Contact) e deixar nome e WhatsApp (Lead). O pixel nunca recebe o que a pessoa digita: só o fato de o
     evento ter ocorrido. Conta criada, teste e assinatura saem pelo servidor (função meta-capi).
   - Este arquivo só está nas páginas de venda: nunca no /app, /c ou /painel.
+  - A Meta só é carregada nas páginas de venda (home e secretárias). No blog e nas páginas por especialidade só roda o
+    Google Analytics, para o endereço e o título dessas páginas não irem para a Meta (assunto clínico).
 */
 (function () {
   "use strict";
@@ -19,7 +21,8 @@
   var CHAVE = "docpede_medicao";
   var VALIDADE = 365 * 24 * 60 * 60 * 1000;
   var META = "41012775158368096"; // número do pixel da Meta (Gerenciador de Eventos). Vazio = desligado.
-  var comMeta = /^\d{10,20}$/.test(META) && !/^\/(app|c|painel)(\/|$)/.test(location.pathname);
+  var paginaDeVenda = /^\/(index\.html|secretarias(\/.*)?)?$/.test(location.pathname);
+  var comMeta = /^\d{10,20}$/.test(META) && paginaDeVenda && !/^\/(app|c|painel)(\/|$)/.test(location.pathname);
 
   function ler() {
     try {
