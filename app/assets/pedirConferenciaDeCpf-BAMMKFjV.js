@@ -1,1 +1,0 @@
-import{i as e}from"./erros-DIwoxDdv.js";function t(){try{e().functions.invoke(`conta`,{body:{acao:`cpf`}}).catch(()=>void 0)}catch{}}export{t};
