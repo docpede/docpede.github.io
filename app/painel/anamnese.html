@@ -20,8 +20,36 @@
     </script>
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/svg+xml" href="/app/icone.svg" />
-    <!-- app instalado: no link do médico, a tela troca o manifesto e o ícone pelos dele -->
-    <link rel="manifest" href="/app/manifesto.webmanifest" />
+    <!-- App instalado: o manifesto é escolhido aqui, antes de qualquer coisa carregar.
+         No link do médico já vem o manifesto dele (nome, ícone e abre no link dele); no resto, o do painel.
+         Se viesse o do painel e a tela trocasse depois, o Chrome do Android já teria preparado o
+         "Instalar" com o do painel, e o paciente instalava o painel (abria no login do médico).
+         A lista de palavras reservadas vem de src/comum/link.ts (vite.config.ts › palavrasReservadasNoHtml). -->
+    <script>
+      (function () {
+        var base = "/app/";
+        var href = base + "manifesto.webmanifest";
+        try {
+          var caminho = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : location.pathname.slice(1);
+          var rota = new URLSearchParams(location.search).get("rota");
+          if (rota && rota.charAt(0) === "/") caminho = rota.slice(1);
+          var link = caminho.split(/[/?#]/)[0];
+          var reservadas = ["acompanhar","admin","administracao","ajuda","amostra","api","app","assets","assinar","auth","cadastro","cidadao","conta","convite","criar-conta","docpede","entrar","equipe","esqueci-senha","excluir-conta","farmacia","functions","gestao","imprimir","instalar","login","manifesto","medico","meus-pedidos","municipio","nova-senha","painel","pedido","pedidos","primeiro-acesso","privacidade","public","rest","sair","static","storage","suporte","sus","sw","termos","totem","ubs","unidade","www"];
+          var supabase = "https://fxparoevvldavlipakrt.supabase.co";
+          if (
+            /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(link) && link.indexOf("--") < 0 &&
+            reservadas.indexOf(link) < 0 && /^https?:\/\//.test(supabase)
+          ) {
+            href = supabase.replace(/\/$/, "") + "/functions/v1/paciente?manifesto=" + encodeURIComponent(link) +
+              "&origem=" + encodeURIComponent(location.origin + base.replace(/\/$/, ""));
+          }
+        } catch (e) {}
+        var l = document.createElement("link");
+        l.rel = "manifest";
+        l.href = href;
+        document.head.appendChild(l);
+      })();
+    </script>
     <link rel="apple-touch-icon" sizes="180x180" href="/app/icone-180.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
