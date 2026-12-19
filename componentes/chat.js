@@ -100,6 +100,8 @@
     ".dpc-lista{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#FAFCFB;overscroll-behavior:contain}" +
     ".dpc-m{max-width:85%;padding:10px 14px;border-radius:22px;white-space:pre-wrap;word-wrap:break-word}" +
     ".dpc-m.dpc-eu{align-self:flex-end;background:#0BA360;color:#fff;border-bottom-right-radius:8px}" +
+    // os tiques como no WhatsApp: um (não chegou), dois (chegou), dois azuis (a equipe viu)
+    ".dpc-tq{display:inline-flex;vertical-align:-3px;margin-left:6px;color:rgba(255,255,255,.72)}.dpc-tq svg{width:16px;height:16px}.dpc-tq.dpc-lida{color:#a8e3ff}" +
     ".dpc-m.dpc-equipe{align-self:flex-start;background:#fff;border:1px solid #E3ECE7;border-bottom-left-radius:8px}" +
     ".dpc-s{align-self:center;text-align:center;color:#5B6B63;font-size:13px;max-width:92%}" +
     ".dpc-ficha{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #E3ECE7;border-radius:24px;background:#fff}" +
@@ -266,6 +268,29 @@
     fichaTexto = null;
   }
 
+  // ── Tiques ────────────────────────────────────────────────────────────────────────
+  var SVG_UM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var SVG_DOIS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>';
+  function estadoDoTique(m) {
+    var r = estado.recibos;
+    var t = Date.parse(m.em);
+    if (r && r.leu_em && Date.parse(r.leu_em) >= t) return "lida";
+    if (r && r.recebeu_em && Date.parse(r.recebeu_em) >= t) return "entregue";
+    return "enviada";
+  }
+  function atualizarTiques() {
+    desenhadas.forEach(function (d) {
+      if (!d.tique) return;
+      var e = estadoDoTique(d.m);
+      if (d.tique.getAttribute("data-estado") === e) return;
+      d.tique.setAttribute("data-estado", e);
+      d.tique.className = "dpc-tq" + (e === "lida" ? " dpc-lida" : "");
+      d.tique.innerHTML = e === "enviada" ? SVG_UM : SVG_DOIS;
+      d.tique.setAttribute("aria-label", e === "lida" ? "Vista" : e === "entregue" ? "Entregue" : "Enviada");
+      d.tique.setAttribute("role", "img");
+    });
+  }
+
   function ultimaDoVisitante() {
     var u = null;
     estado.mensagens.forEach(function (m) { if (m.de === "visitante") u = m.id; });
@@ -294,8 +319,13 @@
     }
     estado.mensagens.slice(desenhadas.length).forEach(function (m) {
       var no = m.de === "sistema" ? el("p", "dpc-s", m.texto) : el("div", "dpc-m " + (m.de === "visitante" ? "dpc-eu" : "dpc-equipe"), m.texto);
+      var tique = null;
+      if (m.de === "visitante") {
+        tique = el("span", "dpc-tq");
+        no.appendChild(tique);
+      }
       lista.insertBefore(no, ficha);
-      desenhadas.push({ id: m.id, no: no });
+      desenhadas.push({ id: m.id, no: no, m: m, tique: tique });
       mudou = true;
     });
 
@@ -327,6 +357,7 @@
     } else if (explica && fichaTexto.textContent !== explica) {
       fichaTexto.textContent = explica;
     }
+    atualizarTiques();
     // só desce a conversa quando chegou algo novo, e nunca enquanto a pessoa preenche o quadro
     if (mudou && !digitando) lista.scrollTop = lista.scrollHeight;
   }
@@ -346,6 +377,7 @@
   function receber(r, tudo) {
     if (!r || !Array.isArray(r.mensagens)) return;
     estado.online = Boolean(r.online);
+    if (r.recibos) estado.recibos = r.recibos;
     estado.identificado = Boolean(r.identificado);
     if (typeof r.espera_segundos === "number") estado.espera = r.espera_segundos;
     var novas = tudo ? r.mensagens : r.mensagens.filter(function (m) { return !estado.mensagens.some(function (a) { return a.id === m.id; }); });
@@ -373,7 +405,8 @@
   }
 
   function ler(tudo) {
-    return rpc("publico_chat_ler", { _chave: K, _depois: tudo ? null : estado.ultima })
+    // com o chat aberto na tela, a equipe vê os dois tiques azuis nas mensagens dela
+    return rpc("publico_chat_ler", { _chave: K, _depois: tudo ? null : estado.ultima, _aberto: estado.aberto && document.visibilityState === "visible" })
       .then(function (r) { receber(r, tudo); })
       .catch(function () {});
   }
