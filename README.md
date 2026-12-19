@@ -47,5 +47,6 @@ O `404.html` leva os endereços das telas do sistema (ex.: `/app/painel/quadro`,
 
 - Usa a mesma faixa de aceite do Google Analytics: só liga depois do "Aceitar", e só com o número em `META` (vazio = desligado).
 - Quem aceitou antes, quando a faixa não citava a Meta, vê a faixa de novo (o aceite antigo vale só para o Google).
-- Conta a visita (PageView) e o clique em "Criar conta" (Lead). Nunca dado digitado, nunca no `/app`, `/c` ou `/painel`.
+- Conta a visita (PageView), chegar na seção de planos (ViewContent, uma vez por visita), o clique em "Criar conta" (evento próprio `CriarContaClique`) e, no chat, abrir (Contact) e deixar contato (Lead). Nunca dado digitado, nunca no `/app`, `/c` ou `/painel`.
+- Conta criada (CompleteRegistration), teste de 14 dias (StartTrial) e assinatura (Subscribe) saem pelo servidor, pela função `meta-capi` do repositório do sistema.
 - Ao pôr o número, atualizar a política (`privacidade/`, `#cookies`) na mesma mudança.

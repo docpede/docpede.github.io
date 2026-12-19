@@ -8,8 +8,9 @@
   - Só liga com META preenchido e depois do mesmo "Aceitar", que então cita a Meta.
   - Quem aceitou antes, quando a faixa ainda não citava a Meta, vê a faixa de novo:
     o aceite antigo vale só para o Google (campo m da escolha).
-  - Conta a visita (PageView), o clique em "Criar conta" (CriarContaClique) e, no chat, abrir (Contact) e
-    deixar nome e WhatsApp (Lead). O pixel nunca recebe o que a pessoa digita: só o fato de o evento ter ocorrido.
+  - Conta a visita (PageView), chegar na seção de planos (ViewContent), o clique em "Criar conta" (CriarContaClique) e,
+    no chat, abrir (Contact) e deixar nome e WhatsApp (Lead). O pixel nunca recebe o que a pessoa digita: só o fato de o
+    evento ter ocorrido. Conta criada, teste e assinatura saem pelo servidor (função meta-capi).
   - Este arquivo só está nas páginas de venda: nunca no /app, /c ou /painel.
 */
 (function () {
@@ -47,6 +48,19 @@
     document.head.appendChild(s);
     n("init", META);
     n("track", "PageView");
+    medirPlanos();
+  }
+  // ViewContent: a pessoa chegou na seção de planos (interesse real). Só uma vez por visita e só onde a
+  // seção existe. Não leva nada além do nome da seção.
+  function medirPlanos() {
+    var alvo = document.getElementById("planos");
+    if (!alvo || !("IntersectionObserver" in window)) return;
+    var olho = new IntersectionObserver(function (itens) {
+      if (!itens.some(function (i) { return i.isIntersecting; })) return;
+      olho.disconnect();
+      if (window.fbq) window.fbq("track", "ViewContent", { content_name: "Planos" });
+    }, { threshold: 0.35 });
+    olho.observe(alvo);
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="/app/criar-conta"]');
