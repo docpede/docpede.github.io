@@ -1412,7 +1412,19 @@ header.topo.no-escuro.no-topo::before{background:transparent}
 .nv-ab .degrade-ascii-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-width:760px){.nv-ab::before{background:linear-gradient(180deg,rgba(17,17,19,.7) 0,rgba(17,17,19,.25) 120px,rgba(17,17,19,.25) 40%,rgba(17,17,19,.6) 58%,#111113 80%)}}
 
-  </style>
+  /* Botão principal: "Quero meu tempo de volta" (19/12/2026). Barra fixa só no celular, ao alcance do polegar. */
+.nz-cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:40px;text-align:center}
+.nz-cta p{margin:0;font-size:14px;line-height:1.5;color:#5B6B63}
+.nw{white-space:nowrap}
+.cta-fixa{position:fixed;z-index:58;left:max(16px,env(safe-area-inset-left));right:calc(max(16px,env(safe-area-inset-right)) + 58px);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:#0BA360;color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 28px -14px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+.cta-fixa.mostra{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .2s ease,transform .2s ease,visibility 0s}
+.cta-fixa:hover{background:#078A50}
+.cta-fixa:focus-visible{outline:2px solid #75D6AA;outline-offset:3px}
+body.cta-fixa-on .voltar-topo{opacity:0!important;pointer-events:none!important}
+@media (min-width:900px){.cta-fixa{display:none}}
+@media (prefers-reduced-motion:reduce){.cta-fixa,.cta-fixa.mostra{transform:none}}
+@media print{.cta-fixa{display:none}}
+</style>
   <link rel="stylesheet" href="/componentes/componentes.css" media="print" onload="this.media=&#39;all&#39;" />
   <noscript><link rel="stylesheet" href="/componentes/componentes.css" /></noscript>
 <script src="/analytics.js" defer></script>
@@ -1470,7 +1482,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
     </nav>
     <div class="topo-acoes">
       <a class="btn texto pequeno entrar-topo" href="/app/entrar">Entrar</a>
-      <a class="btn pequeno" href="/app/criar-conta"><span class="so-mob">Testar grátis</span><span class="so-pc-inline">Testar 14 dias grátis</span></a>
+      <a class="btn pequeno" href="/app/criar-conta"><span class="so-mob">Meu tempo de volta</span><span class="so-pc-inline">Quero meu tempo de volta</span></a>
       <details class="menu-mob">
         <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
         <nav class="menu-mob-painel" aria-label="Menu">
@@ -1501,11 +1513,11 @@ header.topo.no-escuro.no-topo::before{background:transparent}
       <a class="chip" href="#acompanhamento" data-vidro><b>Novo</b> Calendário de retornos →</a>
       <h1>Toda a burocracia do consultório médico dominada. <span>Sua vida facilitada.</span></h1>
       <p class="sub">O app do seu consultório: os pedidos chegam organizados e saem em poucos cliques, sem depender do WhatsApp. Seu paciente merece você inteiro.</p>
-      <div class="acoes" id="acoes-abertura">
-        <a class="p p-v" href="/app/criar-conta">Testar 14 dias grátis</a>
-        <a class="p p-c" href="#planos" data-vidro>Ver planos</a>
+      <div class="acoes" id="acoes-abertura" data-cta-principal>
+        <a class="p p-v" href="/app/criar-conta">Quero meu tempo de volta</a>
+        <a class="p p-c" href="#como-funciona" data-vidro>Ver como funciona</a>
       </div>
-      <p class="notas">14 dias grátis · Sem cartão · Sem fidelidade<br>Exclusivo para médicos com CRM ativo. Seus pacientes não precisam baixar um app.</p>
+      <p class="notas"><span class="nw">Só o CRM e o WhatsApp</span> · <span class="nw">Pronto em 2 minutos</span> · <span class="nw">14 dias sem custo</span><br>Exclusivo para médicos com CRM ativo. Seus pacientes não precisam baixar um app.</p>
       <p class="notas cl"><a href="/para-clinicas/">Tem uma clínica? Conheça o Docpede Clínicas&nbsp;→</a></p>
       <p class="notas">Veja como funciona ou <a href="https://ig.me/m/doc.pede" rel="noopener">chame no Instagram</a>.</p>
     </div>
@@ -1602,6 +1614,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
         <h3>Ele recebe</h3>
         <p>O documento chega no celular dele com segurança. O aviso só diz que o pedido foi atualizado, nunca o conteúdo.</p></li>
     </ol>
+    <div class="nz-cta" data-cta-principal><a class="nv-pilula nv-verde" href="/app/criar-conta">Quero meu tempo de volta</a><p><span class="nw">Só o CRM e o WhatsApp</span> · <span class="nw">Pronto em 2 minutos</span> · <span class="nw">14 dias sem custo</span></p></div>
   </div>
 </section>
 
@@ -1641,14 +1654,14 @@ header.topo.no-escuro.no-topo::before{background:transparent}
       <article class="nv-card">
         <p class="nv-nome">docpede <span>Quadro</span></p>
         <h2>Tudo que chega, num quadro só.</h2>
-        <div class="nv-acoes"><a class="nv-pilula" href="/secretarias/">Saiba mais</a><a class="nv-pilula nv-verde" href="/app/criar-conta">Testar grátis</a></div>
+        <div class="nv-acoes" data-cta-principal><a class="nv-pilula" href="/secretarias/">Saiba mais</a><a class="nv-pilula nv-verde" href="/app/criar-conta">Quero meu tempo de volta</a></div>
         <p class="nv-preco">A partir de R$ 97 por mês.</p>
         <div class="nv-arte"><img class="nv-larga" src="/img/secretarias/painel-depois.webp" alt="Quadro de pedidos do Docpede" width="1600" height="1000"></div>
       </article>
       <article class="nv-card">
         <p class="nv-nome">docpede <span>Paciente</span></p>
         <h2>Seu paciente pede pelo celular.</h2>
-        <div class="nv-acoes"><a class="nv-pilula" href="#acompanhamento">Saiba mais</a><a class="nv-pilula nv-verde" href="/app/criar-conta">Testar grátis</a></div>
+        <div class="nv-acoes" data-cta-principal><a class="nv-pilula" href="#acompanhamento">Saiba mais</a><a class="nv-pilula nv-verde" href="/app/criar-conta">Quero meu tempo de volta</a></div>
         <p class="nv-preco">Sem baixar app. Com a sua marca.</p>
         <div class="nv-arte">
           <div class="nv-tela"><img src="/img/paciente-cor.webp" alt="Tela do paciente com a cor do médico" width="480" height="1039"></div>
@@ -1744,7 +1757,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
         <h2 class="nz-titulo" id="nz-calc">Quanto tempo o WhatsApp <span>está levando do seu consultório?</span></h2></div>
     </div>
     <div class="nz-calc-caixa">
-      <div class="calc" data-calculadora="geral">
+      <div class="calc" data-calculadora="geral" data-cta-principal>
         <p class="calc-exemplo">Exemplo: <strong>20 pedidos por dia</strong> × <strong>3 minutos</strong> = <strong>22 horas por mês</strong>. São <strong>264 horas por ano</strong>, o equivalente a 33 jornadas de 8 horas.</p>
       </div>
     </div>
@@ -1767,12 +1780,12 @@ header.topo.no-escuro.no-topo::before{background:transparent}
       <div><h3>Preciso largar a minha agenda?</h3><p>Não. Ela continua cuidando do horário. O Docpede cuida dos pedidos e de quem precisa voltar.</p></div>
       <div><h3>E se eu não gostar?</h3><p>Você testa 14 dias sem cartão e sai quando quiser, sem multa. Seus dados podem ser exportados.</p></div>
     </div>
-    <div class="nz-risco-acoes"><a class="nv-pilula nv-verde" href="/app/criar-conta">Testar 14 dias grátis</a><a class="nv-pilula nz-borda" href="#planos">Ver os planos</a></div>
+    <div class="nz-risco-acoes" data-cta-principal><a class="nv-pilula nv-verde" href="/app/criar-conta">Quero meu tempo de volta</a><a class="nv-pilula nz-borda" href="#planos">Ver os planos</a></div>
   </div>
 </section>
 </div>
 <div class="faixa-passagem" aria-hidden="true">
-  <div class="faixa-onda" data-texto="Receita ✦ Atestado ✦ Laudo ✦ Pedido de exame" data-texto-cruzada="Fora do WhatsApp ✦ Com a sua marca ✦ 14 dias grátis" data-cor="#0BA360" data-cruzada="#D3F2E3" data-cor-texto="#ffffff" data-velocidade="70" data-onda="30" data-angulo="10" data-letra="40" data-largura="80"></div>
+  <div class="faixa-onda" data-texto="Pedidos organizados ✦ Decisão em poucos cliques ✦ Seu tempo de volta" data-texto-cruzada="Fora do WhatsApp ✦ Com a sua marca ✦ 14 dias grátis" data-cor="#0BA360" data-cruzada="#D3F2E3" data-cor-texto="#ffffff" data-velocidade="70" data-onda="30" data-angulo="10" data-letra="40" data-largura="80"></div>
 </div>
   <section id="planos" style="padding-top:56px">
     <div class="w">
@@ -1784,7 +1797,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
         <button type="button" data-periodo="anual" aria-pressed="true">Anual <small>2 meses grátis</small></button>
         <button type="button" data-periodo="mensal" aria-pressed="false">Mensal</button>
       </div>
-      <div class="planos">
+      <div class="planos" data-cta-principal>
         <div class="plano plano-escuro" data-r data-pixel-card="escuro">
           <div class="topo-plano"><h3>Essencial</h3></div>
           <p class="para">Para o médico que atende sozinho.</p>
@@ -1797,7 +1810,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
             <li>Implantação com guia e vídeo, suporte em horário comercial</li>
           </ul>
           <a class="btn claro largo" href="/app/criar-conta?plano=essencial&amp;periodo=anual" data-assinar="essencial">Assinar o Essencial</a>
-          <a class="btn largo teste-plano" href="/app/criar-conta">Quero testar grátis</a>
+          <a class="btn largo teste-plano" href="/app/criar-conta">Quero meu tempo de volta</a>
         </div>
         <div class="plano destaque" data-r style="--d:.08s" data-pixel-card="verde" data-pixel-atraso="120">
           <div class="topo-plano"><h3>Personalizado</h3><span class="tag">Recomendado</span></div>
@@ -1811,7 +1824,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
             <li><strong>Implantação feita junto</strong>, em chamada, com relatórios completos e suporte prioritário</li>
           </ul>
           <a class="btn largo" href="/app/criar-conta?plano=personalizado&amp;periodo=anual" data-assinar="personalizado">Assinar o Personalizado</a>
-          <a class="btn largo teste-plano" href="/app/criar-conta">Quero testar grátis</a>
+          <a class="btn largo teste-plano" href="/app/criar-conta">Quero meu tempo de volta</a>
         </div>
       </div>
       <p class="nos-dois"><strong>Nos dois planos:</strong> pedidos, retorno, anamnese, evolução e exportação dos seus dados. Sem taxa de implantação.</p>
@@ -1860,10 +1873,10 @@ header.topo.no-escuro.no-topo::before{background:transparent}
 </section>
 <section class="nv-fecho">
   <div class="feixe" data-feixe data-alvo="#cartao-fecho" data-cor="#0BA360" data-posicao="0.5" data-intensidade="1.4"></div>
-  <div class="nv-fecho-cartao" id="cartao-fecho">
+  <div class="nv-fecho-cartao" id="cartao-fecho" data-cta-principal>
     <h2>Comece hoje. <br>Seus pacientes agradecem.</h2>
-    <p>14 dias grátis, sem cartão e sem fidelidade. Seu paciente merece você inteiro.</p>
-    <div class="nv-acoes"><a class="nv-pilula nv-verde" href="/app/criar-conta">Testar 14 dias grátis</a><a class="nv-pilula" href="/app/entrar">Já tenho conta · Entrar</a></div>
+    <p>Só o CRM e o WhatsApp, pronto em 2 minutos. 14 dias sem custo e sem fidelidade. Seu paciente merece você inteiro.</p>
+    <div class="nv-acoes"><a class="nv-pilula nv-verde" href="/app/criar-conta">Quero meu tempo de volta</a><a class="nv-pilula" href="/app/entrar">Já uso o Docpede · Entrar</a></div>
   </div>
 </section>
 </div>
@@ -2540,6 +2553,24 @@ function iniciarPagina() {
     window.scrollTo({ top: 0, behavior: calmo ? "auto" : "smooth" });
     var l = document.querySelector("header.topo a"); if (l) l.focus({ preventScroll: true });
   });
+  // barra fixa do botão principal, só no celular: aparece depois da abertura e some quando outro botão principal está à vista
+  var cf = document.createElement("a");
+  cf.className = "cta-fixa"; cf.href = "/app/criar-conta"; cf.textContent = "Quero meu tempo de volta";
+  cf.tabIndex = -1; cf.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cf);
+  var celular = window.matchMedia("(max-width: 899px)");
+  var abre = document.getElementById("acoes-abertura"), fecho = document.getElementById("cartao-fecho");
+  var alvos = document.querySelectorAll("[data-cta-principal]"), pedido = false;
+  var olhaBarra = function () {
+    pedido = false;
+    var h = window.innerHeight, on = celular.matches && !!abre && abre.getBoundingClientRect().bottom < 0;
+    if (on && fecho && fecho.getBoundingClientRect().top < h) on = false;
+    if (on) for (var i = 0; i < alvos.length; i++) { var r = alvos[i].getBoundingClientRect(); if (r.height && r.top < h && r.bottom > 0) { on = false; break; } }
+    cf.classList.toggle("mostra", on); document.body.classList.toggle("cta-fixa-on", on);
+    cf.tabIndex = on ? 0 : -1; if (on) cf.removeAttribute("aria-hidden"); else cf.setAttribute("aria-hidden", "true");
+  };
+  var pedeBarra = function () { if (!pedido) { pedido = true; requestAnimationFrame(olhaBarra); } };
+  window.addEventListener("scroll", pedeBarra, { passive: true }); window.addEventListener("resize", pedeBarra); olhaBarra();
   // feixe de luz: só carrega quando o fecho chega perto da tela
   var f = document.querySelector("[data-feixe]");
   if (!f || !("IntersectionObserver" in window)) return;
