@@ -1,1 +1,0 @@
-import{Y as e,ft as t,v as n,vt as r}from"./index-COIvOO8U.js";var i=r(t(),1),a=e();function o(){return(0,i.useEffect)(()=>{window.location.replace(`/painel/`+window.location.search)},[]),(0,a.jsx)(n,{})}export{o as default};
