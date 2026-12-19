@@ -1,5 +1,5 @@
 // Calculadora de tempo: a tela. Um componente só para as três páginas.
-//   <div data-calculadora="geral">      → página inicial (Testar 14 dias grátis, Ver como funciona)
+//   <div data-calculadora="geral">      → página inicial (Quero meu tempo de volta, Ver como funciona)
 //   <div data-calculadora="secretaria"> → /secretarias/ (Mostrar resultado ao médico, Conhecer o Docpede)
 //   <div data-calculadora="clinica">    → /para-clinicas/ (Testar 14 dias grátis, Agendar demonstração)
 // O que estiver dentro do <div> (o exemplo em texto) fica para quem não tem JavaScript e é trocado aqui.
@@ -70,9 +70,9 @@ export function montarCalculadora(raiz) {
          <button type="button" class="btn" data-calc="compartilhar">Mostrar resultado ao médico</button>
          <a class="btn claro" href="/" data-calc="conhecer">Conhecer o Docpede</a>
        </div>`
-    : `<p class="calc-chamada">Veja como o Docpede pode simplificar essa rotina.</p>
+    : `<p class="calc-chamada">Esse tempo pode voltar para você. Só o CRM e o WhatsApp, pronto em 2 minutos.</p>
        <div class="calc-acoes">
-         <a class="btn" href="/app/criar-conta" data-calc="teste">Testar 14 dias grátis</a>
+         <a class="btn" href="/app/criar-conta" data-calc="teste">Quero meu tempo de volta</a>
          <a class="btn claro" href="#como-funciona" data-calc="como">Ver como funciona</a>
        </div>
        <button type="button" class="calc-link" data-calc="compartilhar">${icone("M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5")}Compartilhar o resultado</button>`;
