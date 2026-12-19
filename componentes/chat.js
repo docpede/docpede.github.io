@@ -126,6 +126,10 @@
     ".dpc-balao-x{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:transparent;color:#5B6B63;font-size:22px;line-height:1;cursor:pointer}.dpc-balao-x:hover{background:rgba(14,26,20,.06)}" +
     "@keyframes dpc-sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}" +
     "@media (prefers-reduced-motion:reduce){.dpc-balao{animation:none}}" +
+    // quem da equipe escreveu ("Felipe | Comercial", com a foto) e as fotos de quem está online, no topo
+    ".dpc-quem{align-self:flex-start;display:flex;align-items:center;gap:6px;margin:8px 0 -4px 2px;font-size:12.5px;font-weight:600;color:#0E1A14}.dpc-quem span{font-weight:500;color:#5B6B63}" +
+    ".dpc-av{box-sizing:border-box;width:22px;height:22px;flex:none;border-radius:50%;object-fit:cover;background:#E8F8F0;color:#05603A;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 'Manrope',system-ui,sans-serif}" +
+    ".dpc-fotos[hidden]{display:none}.dpc-fotos{display:flex;flex:none}.dpc-fotos .dpc-av{width:36px;height:36px;font-size:15px;border:2px solid #fff}.dpc-fotos .dpc-av+.dpc-av{margin-left:-12px}" +
     "@media print{.dpc-painel,.dpc-balao{display:none!important}}";
   var estilo = document.createElement("style");
   estilo.textContent = css;
@@ -140,7 +144,7 @@
   painel.setAttribute("role", "dialog");
   painel.setAttribute("aria-label", "Chat com o Docpede");
   painel.innerHTML =
-    '<div class="dpc-topo"><div><b>Fale com o Docpede</b><small><span class="dpc-ponto"></span><span class="dpc-status">Respondemos em poucos minutos</span></small></div>' +
+    '<div class="dpc-topo"><div class="dpc-fotos" hidden></div><div><b>Fale com o Docpede</b><small><span class="dpc-ponto"></span><span class="dpc-status">Respondemos em poucos minutos</span></small></div>' +
     '<button type="button" class="dpc-fechar" aria-label="Fechar o chat">×</button></div>' +
     '<div class="dpc-lista" aria-live="polite"></div>' +
     '<p class="dpc-erro" hidden></p>' +
@@ -156,6 +160,37 @@
   var botaoEnviar = form.querySelector(".dpc-enviar");
   var status = painel.querySelector(".dpc-status");
   var ponto = painel.querySelector(".dpc-ponto");
+  var fotos = painel.querySelector(".dpc-fotos");
+
+  // a foto de quem atende fica numa pasta pública do Docpede; sem foto, a inicial do nome
+  function avatar(a) {
+    if (a && a.foto) {
+      var img = document.createElement("img");
+      img.className = "dpc-av";
+      img.alt = "";
+      img.src = URL_SUPABASE + "/storage/v1/object/public/atendentes/" + a.foto;
+      return img;
+    }
+    return el("span", "dpc-av", ((a && a.nome) || "D").charAt(0).toUpperCase());
+  }
+  // "Felipe | Comercial" em cima da primeira mensagem de cada pessoa da equipe
+  function nomeDeQuem(a) {
+    var q = el("div", "dpc-quem");
+    q.appendChild(avatar(a));
+    q.appendChild(document.createTextNode(a.nome));
+    q.appendChild(el("span", null, "| " + a.cargo));
+    return q;
+  }
+  var fotosVistas = "";
+  function mostrarEquipe(lista) {
+    var chave = JSON.stringify(lista || []);
+    if (chave === fotosVistas) return;
+    fotosVistas = chave;
+    fotos.innerHTML = "";
+    (lista || []).forEach(function (a) { fotos.appendChild(avatar(a)); });
+    fotos.hidden = !(lista && lista.length);
+    if (lista && lista.length) fotos.setAttribute("aria-label", "Online agora: " + lista.map(function (a) { return a.nome; }).join(", "));
+  }
 
   // balão: a mensagem da equipe aparece ao lado do botão quando o chat está fechado (equipe abordou ou respondeu)
   var balao = document.createElement("div");
@@ -165,6 +200,7 @@
   balao.innerHTML = '<button type="button" class="dpc-balao-texto"><b>Docpede</b><span></span></button><button type="button" class="dpc-balao-x" aria-label="Fechar a mensagem">×</button>';
   document.body.appendChild(balao);
   var balaoTexto = balao.querySelector(".dpc-balao-texto span");
+  var balaoQuem = balao.querySelector(".dpc-balao-texto b");
   var balaoVisto = null;
 
   var botao = document.getElementById("chat-bt");
@@ -313,19 +349,25 @@
     var ids = estado.mensagens.map(function (m) { return m.id; });
     var mesmoComeco = desenhadas.length <= ids.length && desenhadas.every(function (d, i) { return d.id === ids[i]; });
     if (!mesmoComeco) {
-      desenhadas.forEach(function (d) { d.no.remove(); });
+      desenhadas.forEach(function (d) { d.no.remove(); if (d.quem) d.quem.remove(); });
       desenhadas = [];
       mudou = true;
     }
     estado.mensagens.slice(desenhadas.length).forEach(function (m) {
       var no = m.de === "sistema" ? el("p", "dpc-s", m.texto) : el("div", "dpc-m " + (m.de === "visitante" ? "dpc-eu" : "dpc-equipe"), m.texto);
+      var antes = estado.mensagens[desenhadas.length - 1] || null; // a mensagem logo antes desta
+      var quem = null;
+      if (m.de === "equipe" && m.autor && !(antes && antes.de === "equipe" && antes.autor && antes.autor.nome === m.autor.nome)) {
+        quem = nomeDeQuem(m.autor);
+        lista.insertBefore(quem, ficha);
+      }
       var tique = null;
       if (m.de === "visitante") {
         tique = el("span", "dpc-tq");
         no.appendChild(tique);
       }
       lista.insertBefore(no, ficha);
-      desenhadas.push({ id: m.id, no: no, m: m, tique: tique });
+      desenhadas.push({ id: m.id, no: no, m: m, tique: tique, quem: quem });
       mudou = true;
     });
 
@@ -378,6 +420,7 @@
     if (!r || !Array.isArray(r.mensagens)) return;
     estado.online = Boolean(r.online);
     if (r.recibos) estado.recibos = r.recibos;
+    if (Array.isArray(r.equipe_online)) mostrarEquipe(r.equipe_online);
     estado.identificado = Boolean(r.identificado);
     if (typeof r.espera_segundos === "number") estado.espera = r.espera_segundos;
     var novas = tudo ? r.mensagens : r.mensagens.filter(function (m) { return !estado.mensagens.some(function (a) { return a.id === m.id; }); });
@@ -397,6 +440,7 @@
       var ultimaDaEquipe = daEquipe[daEquipe.length - 1];
       if (ultimaDaEquipe.id !== balaoVisto) {
         balaoTexto.textContent = ultimaDaEquipe.texto;
+        balaoQuem.textContent = ultimaDaEquipe.autor ? ultimaDaEquipe.autor.nome + " | " + ultimaDaEquipe.autor.cargo : "Docpede";
         balao.hidden = false;
       }
     }
