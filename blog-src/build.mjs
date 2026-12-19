@@ -73,7 +73,7 @@ const cabecalho = (atual) => `<header class="topo">
     </nav>
     <div class="topo-acoes">
       <a class="botao texto pequeno" href="/app/entrar">Entrar</a>
-      <a class="botao pequeno so-computador" href="/app/criar-conta">Testar 14 dias grátis</a>
+      <a class="botao pequeno so-computador" href="/app/criar-conta">Quero meu tempo de volta</a>
     </div>
   </div>
 </header>`;
@@ -149,6 +149,7 @@ const pagina = ({ titulo, descricao, url, og, atual, json, corpo }) => `<!DOCTYP
   <script type="application/ld+json">
 ${jsonld(json)}
   </script>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -219,8 +220,8 @@ ${faq.map((q) => `          <details><summary>${esc(q.p)}</summary><p>${esc(q.r)
         </section>
 ` : ""}        <section class="convite">
           <h2>Tire os pedidos dos pacientes do seu WhatsApp</h2>
-          <p>Receita, atestado, laudo e exame chegam num quadro só seu. 14 dias grátis, sem cartão.</p>
-          <a class="botao" href="/app/criar-conta">Testar 14 dias grátis</a>
+          <p>Receita, atestado, laudo e exame chegam num quadro só seu. Só o CRM e o WhatsApp, pronto em 2 minutos. 14 dias sem custo.</p>
+          <a class="botao" href="/app/criar-conta">Quero meu tempo de volta</a>
         </section>
 ${outros.length ? `        <section class="leia-tambem">
           <h2>Leia também</h2>
@@ -300,8 +301,8 @@ ${faq.map((q) => `          <details><summary>${esc(q.p)}</summary><p>${esc(q.r)
         </section>
 ` : ""}        <section class="convite">
           <h2>Teste o Docpede no seu consultório</h2>
-          <p>Receita, atestado, laudo e exame chegam num quadro só seu. 14 dias grátis, sem cartão. Depois, a partir de R$ 97 por mês, sem fidelidade.</p>
-          <a class="botao" href="/app/criar-conta">Testar 14 dias grátis</a>
+          <p>Receita, atestado, laudo e exame chegam num quadro só seu. Só o CRM e o WhatsApp, pronto em 2 minutos. 14 dias sem custo. Depois, a partir de R$ 97 por mês, sem fidelidade.</p>
+          <a class="botao" href="/app/criar-conta">Quero meu tempo de volta</a>
         </section>
         <section class="leia-tambem">
           <h2>Para outras especialidades</h2>
