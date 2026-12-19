@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://docpede.com.br/img/compartilhar.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Quadro de pedidos do Docpede com receitas, atestados e laudos organizados por etapa" />
+  <meta property="og:image:alt" content="Quadro de pedidos do Docpede organizados por etapa" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://docpede.com.br/" />
   <link rel="alternate" type="application/rss+xml" title="Blog Docpede" href="https://docpede.com.br/blog/feed.xml" />
@@ -49,7 +49,7 @@
         "applicationSubCategory": "Gestão de consultório médico",
         "operatingSystem": "Web, Android, iOS",
         "inLanguage": "pt-BR",
-        "description": "Sistema para médicos e secretárias receberem pedidos de renovação de receita, atestado, laudo e exame pelo celular do paciente, num app para o médico e outro para o paciente, com a marca do consultório.",
+        "description": "Sistema para médicos e secretárias receberem os pedidos dos pacientes pelo celular, num app para o médico e outro para o paciente, com a marca do consultório.",
         "image": "https://docpede.com.br/img/compartilhar.jpg",
         "publisher": { "@id": "https://docpede.com.br/#organizacao" },
         "offers": [
@@ -1460,7 +1460,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
           <a href="/"><b>Para médicos</b><span>O consultório de um médico, com a sua marca</span></a>
           <a href="/para-clinicas/"><b>Para clínicas</b><span>Vários médicos, uma clínica, um painel</span></a>
           <a href="/secretarias/"><b>Para secretárias</b><span>Os pedidos organizados ao lado do médico</span></a>
-          <a href="#especialidades"><b>Especialidades</b><span>Psiquiatria, endocrinologia, cardiologia e mais</span></a>
+          <a href="#especialidades"><b>Especialidades</b><span>Páginas por área de atuação</span></a>
         </div>
       </details>
       <a href="#como-funciona">Como funciona</a>
@@ -1498,7 +1498,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
     <div class="fone um" aria-hidden="true"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-inicio.webp" alt="" fetchpriority="high" width="640" height="1385"></div>
     <div class="fone dois" aria-hidden="true"><i class="ilha"></i><b class="bl"></b><b class="br"></b><img src="/img/paciente-pedido.webp" alt="" width="480" height="1039"></div>
     <div class="texto">
-      <a class="chip" href="#acompanhamento" data-vidro><b>Novo</b> Calendário de acompanhamento terapêutico →</a>
+      <a class="chip" href="#acompanhamento" data-vidro><b>Novo</b> Calendário de retornos →</a>
       <h1>Toda a burocracia do consultório médico dominada. <span>Sua vida facilitada.</span></h1>
       <p class="sub">O app do seu consultório: os pedidos chegam organizados e saem em poucos cliques, sem depender do WhatsApp. Seu paciente merece você inteiro.</p>
       <div class="acoes" id="acoes-abertura">
@@ -1514,7 +1514,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
     <div class="cine-palco">
       <div class="cine-textos">
         <div class="cine-fala cine-abre">
-          <h2 id="cine-titulo">O WhatsApp do consultório virou balcão de receitas.</h2>
+          <h2 id="cine-titulo">O WhatsApp do consultório virou balcão de pedidos.</h2>
           <p>E quem paga a conta é o seu tempo, a sua secretária e o seu descanso.</p>
           <a href="/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/">O que o CFM diz sobre o WhatsApp no consultório</a>
         </div>
@@ -1524,9 +1524,9 @@ header.topo.no-escuro.no-topo::before{background:transparent}
       </div>
       <ul class="sr">
         <li>Pedido perdido no meio de áudios e figurinhas</li>
-        <li>Foto da caixa do remédio às 23h</li>
+        <li>Foto de um papel às 23h</li>
         <li>Secretária copiando pedido de um lugar para outro</li>
-        <li>Paciente perguntando "e a minha receita?"</li>
+        <li>Paciente perguntando "e o meu pedido?"</li>
         <li>Documento mandado para o número errado</li>
       </ul>
       <div class="cine-camera" aria-hidden="true">
@@ -1535,24 +1535,24 @@ header.topo.no-escuro.no-topo::before{background:transparent}
             <div class="cine-ilha"></div>
             <div class="cine-hora" id="cine-hora">23:47</div>
             <div class="cine-pilha">
-            <div class="cine-nota" data-t="0.03"><i>P</i><p><b>Paciente</b><span>Doutor, acabou meu remédio</span></p><time>07:12</time></div>
-            <div class="cine-nota" data-t="0.14"><i>P</i><p><b>Paciente</b><span>Bom dia, consegue a receita?</span></p><time>07:20</time></div>
+            <div class="cine-nota" data-t="0.03"><i>P</i><p><b>Paciente</b><span>Doutor, preciso de um pedido</span></p><time>07:12</time></div>
+            <div class="cine-nota" data-t="0.14"><i>P</i><p><b>Paciente</b><span>Bom dia, consegue ver meu pedido?</span></p><time>07:20</time></div>
             <div class="cine-nota" data-t="0.19"><i>P</i><p><b>Paciente</b><span>Áudio · 2:47</span></p><time>07:58</time></div>
-            <div class="cine-nota" data-t="0.23"><i>P</i><p><b>Paciente</b><span>Preciso do atestado pra hoje</span></p><time>08:31</time></div>
-            <div class="cine-nota" data-t="0.27"><i>P</i><p><b>Paciente</b><span>E a minha receita?</span></p><time>09:02</time></div>
+            <div class="cine-nota" data-t="0.23"><i>P</i><p><b>Paciente</b><span>Preciso do documento pra hoje</span></p><time>08:31</time></div>
+            <div class="cine-nota" data-t="0.27"><i>P</i><p><b>Paciente</b><span>E o meu pedido?</span></p><time>09:02</time></div>
             <div class="cine-nota" data-t="0.31"><i>S</i><p><b>Secretária</b><span>Qual paciente é esse número?</span></p><time>11:18</time></div>
-            <div class="cine-nota" data-t="0.34"><i>P</i><p><b>Paciente</b><span>exame_final_v2.pdf</span></p><time>12:55</time></div>
+            <div class="cine-nota" data-t="0.34"><i>P</i><p><b>Paciente</b><span>documento_final_v2.pdf</span></p><time>12:55</time></div>
             <div class="cine-nota" data-t="0.37"><i>P</i><p><b>Paciente</b><span>Mandaram o documento de outra pessoa</span></p><time>14:40</time></div>
             <div class="cine-nota" data-t="0.4"><i>S</i><p><b>Secretária</b><span>Copiei esse pedido na agenda?</span></p><time>14:52</time></div>
             <div class="cine-nota" data-t="0.43"><i>P</i><p><b>Paciente</b><span>Chamada perdida (3)</span></p><time>16:21</time></div>
-            <div class="cine-nota" data-t="0.46"><i>P</i><p><b>Paciente</b><span>O laudo ficou pronto?</span></p><time>17:44</time></div>
-            <div class="cine-nota" data-t="0.485"><i>P</i><p><b>Paciente</b><span>É a receita azul ou a branca?</span></p><time>18:09</time></div>
+            <div class="cine-nota" data-t="0.46"><i>P</i><p><b>Paciente</b><span>O documento ficou pronto?</span></p><time>17:44</time></div>
+            <div class="cine-nota" data-t="0.485"><i>P</i><p><b>Paciente</b><span>É esse documento ou o outro?</span></p><time>18:09</time></div>
             <div class="cine-nota" data-t="0.505"><i>P</i><p><b>Paciente</b><span>Oi??</span></p><time>19:30</time></div>
             <div class="cine-nota" data-t="0.522"><i>P</i><p><b>Paciente</b><span>Já pedi 3 vezes</span></p><time>20:12</time></div>
             <div class="cine-nota" data-t="0.537"><i>P</i><p><b>Paciente</b><span>Vou viajar amanhã cedo</span></p><time>21:33</time></div>
             <div class="cine-nota" data-t="0.55"><i>P</i><p><b>Paciente</b><span>Áudio · 4:12</span></p><time>22:05</time></div>
             <div class="cine-nota" data-t="0.562"><i>P</i><p><b>Paciente</b><span>Doutor, é urgente</span></p><time>22:48</time></div>
-            <div class="cine-nota" data-t="0.574"><i>P</i><p><b>Paciente</b><span>Foto da caixa do remédio</span></p><time>23:04</time></div>
+            <div class="cine-nota" data-t="0.574"><i>P</i><p><b>Paciente</b><span>Foto de um papel</span></p><time>23:04</time></div>
             <div class="cine-nota" data-t="0.586"><i>P</i><p><b>Paciente</b><span>Pode mandar de novo?</span></p><time>23:19</time></div>
             <div class="cine-nota" data-t="0.597"><i>P</i><p><b>Paciente</b><span>?????</span></p><time>23:31</time></div>
             <div class="cine-nota" data-t="0.608"><i>P</i><p><b>Paciente</b><span>Chamada perdida (7)</span></p><time>23:40</time></div>
@@ -1562,14 +1562,14 @@ header.topo.no-escuro.no-topo::before{background:transparent}
         </div>
       </div>
       <div class="cine-enxame" aria-hidden="true">
-        <div class="cine-voa" data-x="-0.46" data-y="-0.3" data-t="0.440"><i>P</i><p><b>Paciente</b><span>O laudo ficou pronto?</span></p><time>17:44</time></div>
+        <div class="cine-voa" data-x="-0.46" data-y="-0.3" data-t="0.440"><i>P</i><p><b>Paciente</b><span>O documento ficou pronto?</span></p><time>17:44</time></div>
         <div class="cine-voa" data-x="0.34" data-y="-0.36" data-t="0.461"><i>P</i><p><b>Paciente</b><span>Mandaram o documento de outra pessoa</span></p><time>14:40</time></div>
         <div class="cine-voa" data-x="-0.3" data-y="0.3" data-t="0.482"><i>P</i><p><b>Paciente</b><span>Vou viajar amanhã cedo</span></p><time>21:33</time></div>
-        <div class="cine-voa" data-x="0.44" data-y="0.18" data-t="0.503"><i>P</i><p><b>Paciente</b><span>Foto da caixa do remédio</span></p><time>23:04</time></div>
+        <div class="cine-voa" data-x="0.44" data-y="0.18" data-t="0.503"><i>P</i><p><b>Paciente</b><span>Foto de um papel</span></p><time>23:04</time></div>
         <div class="cine-voa" data-x="-0.52" data-y="0.04" data-t="0.524"><i>P</i><p><b>Paciente</b><span>Áudio · 2:47</span></p><time>07:58</time></div>
-        <div class="cine-voa" data-x="0.22" data-y="0.38" data-t="0.545"><i>P</i><p><b>Paciente</b><span>exame_final_v2.pdf</span></p><time>12:55</time></div>
+        <div class="cine-voa" data-x="0.22" data-y="0.38" data-t="0.545"><i>P</i><p><b>Paciente</b><span>documento_final_v2.pdf</span></p><time>12:55</time></div>
         <div class="cine-voa" data-x="-0.18" data-y="-0.42" data-t="0.566"><i>P</i><p><b>Paciente</b><span>?????</span></p><time>23:31</time></div>
-        <div class="cine-voa" data-x="0.5" data-y="-0.1" data-t="0.587"><i>P</i><p><b>Paciente</b><span>Preciso do atestado pra hoje</span></p><time>08:31</time></div>
+        <div class="cine-voa" data-x="0.5" data-y="-0.1" data-t="0.587"><i>P</i><p><b>Paciente</b><span>Preciso do documento pra hoje</span></p><time>08:31</time></div>
         <div class="cine-voa" data-x="-0.42" data-y="0.4" data-t="0.608"><i>P</i><p><b>Paciente</b><span>Oi??</span></p><time>19:30</time></div>
         <div class="cine-voa" data-x="0.12" data-y="-0.3" data-t="0.629"><i>P</i><p><b>Paciente</b><span>Chamada perdida (7)</span></p><time>23:40</time></div>
       </div>
@@ -1594,13 +1594,13 @@ header.topo.no-escuro.no-topo::before{background:transparent}
     <ol class="nz-passos">
       <li><div class="nz-passo-img"><span class="nz-passo-selo" data-vidro data-vidro-claro data-vidro-fosco="1.5">Passo 1</span><img src="/img/paciente-inicio.webp" alt="O app do consultório no celular do paciente" loading="lazy" width="640" height="1385"></div>
         <h3>O paciente pede</h3>
-        <p>Pelo seu link, no celular. Receita, atestado, laudo ou pedido de exame. Sem baixar app e sem senha.</p></li>
+        <p>Pelo seu link, no celular. Os pedidos do dia a dia do consultório. Sem baixar app e sem senha.</p></li>
       <li><div class="nz-passo-img nz-largo"><span class="nz-passo-selo" data-vidro data-vidro-claro data-vidro-fosco="1.5">Passo 2</span><img src="/img/quadro.webp" alt="O quadro de pedidos do consultório" loading="lazy" width="1440" height="740"></div>
         <h3>Você decide</h3>
         <p>Tudo chega num quadro. A secretária organiza o que pode. Prescrever e decidir ficam com você, pelo Memed ou anexando o documento.</p></li>
       <li><div class="nz-passo-img"><span class="nz-passo-selo" data-vidro data-vidro-claro data-vidro-fosco="1.5">Passo 3</span><img src="/img/paciente-pedido.webp" alt="O pedido pronto no celular do paciente" loading="lazy" width="480" height="1039"></div>
         <h3>Ele recebe</h3>
-        <p>O documento chega no celular dele com segurança. O aviso só diz que o pedido foi atualizado, nunca o remédio.</p></li>
+        <p>O documento chega no celular dele com segurança. O aviso só diz que o pedido foi atualizado, nunca o conteúdo.</p></li>
     </ol>
   </div>
 </section>
@@ -1613,9 +1613,9 @@ header.topo.no-escuro.no-topo::before{background:transparent}
     </div>
     <div class="nz-sanfona">
       <ul class="nz-sf-lista">
-        <li class="ativo"><button type="button" id="sf-b-receita" aria-expanded="true" aria-controls="sf-p-receita" data-alvo="receita"><span>Receita pelo Memed</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-receita" role="region" aria-labelledby="sf-b-receita"><p>Você prescreve com o seu CRM, e o documento fica guardado no pedido. Cada médico tem o próprio cadastro no Memed, e a receita sai com o endereço do seu local de atendimento. Se preferir, anexe um documento pronto.</p><a class="nz-sf-link" href="/blog/receita-digital-controlada-azul-amarela-rdc-1000-2025/">Receita digital controlada: o que muda <span aria-hidden="true">›</span></a></div></li>
+        <li class="ativo"><button type="button" id="sf-b-receita" aria-expanded="true" aria-controls="sf-p-receita" data-alvo="receita"><span>Prescrição pelo Memed</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-receita" role="region" aria-labelledby="sf-b-receita"><p>Você prescreve com o seu CRM, e o documento fica guardado no pedido. Cada médico tem o próprio cadastro no Memed, e a receita sai com o endereço do seu local de atendimento. Se preferir, anexe um documento pronto.</p><a class="nz-sf-link" href="/blog/receita-digital-controlada-azul-amarela-rdc-1000-2025/">Receita digital controlada: o que muda <span aria-hidden="true">›</span></a></div></li>
         <li><button type="button" id="sf-b-documento" aria-expanded="false" aria-controls="sf-p-documento" data-alvo="documento"><span>Documento entregue com segurança</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-documento" role="region" aria-labelledby="sf-b-documento" hidden><p>O paciente abre no celular dele, sem código no WhatsApp. Em outro aparelho, abre com protocolo, CPF e data de nascimento, e errou 5 vezes, trava. Na farmácia, a receita abre com um toque no aparelho em que ele pediu.</p><a class="nz-sf-link" href="/privacidade/">Como protegemos os dados <span aria-hidden="true">›</span></a></div></li>
-        <li><button type="button" id="sf-b-anamnese" aria-expanded="false" aria-controls="sf-p-anamnese" data-alvo="anamnese"><span>Anamnese antes da consulta</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-anamnese" role="region" aria-labelledby="sf-b-anamnese" hidden><p>O paciente chega com a história já contada. Você monta as perguntas uma vez e as respostas caem na ficha. Há modelos prontos de Psiquiatria, Clínica geral, Psicologia e Endocrinologia, e só o médico lê as respostas.</p></div></li>
+        <li><button type="button" id="sf-b-anamnese" aria-expanded="false" aria-controls="sf-p-anamnese" data-alvo="anamnese"><span>Anamnese antes da consulta</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-anamnese" role="region" aria-labelledby="sf-b-anamnese" hidden><p>O paciente chega com a história já contada. Você monta as perguntas uma vez e as respostas caem na ficha. Há modelos prontos para começar, e só o médico lê as respostas.</p></div></li>
         <li><button type="button" id="sf-b-evolucao" aria-expanded="false" aria-controls="sf-p-evolucao" data-alvo="evolucao"><span>Evolução pronta no fim da consulta</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-evolucao" role="region" aria-labelledby="sf-b-evolucao" hidden><p>Grave a consulta, com o sim do paciente, e revise a evolução. Reconhece quem fala: médico, paciente e acompanhante. A transcrição é feita no seu aparelho, o som não sai dele, e não há custo por minuto.</p></div></li>
         <li><button type="button" id="sf-b-marca" aria-expanded="false" aria-controls="sf-p-marca" data-alvo="marca"><span>Sua marca e seu link <span class="nz-selo">Personalizado</span></span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-marca" role="region" aria-labelledby="sf-b-marca" hidden><p>O paciente vê o seu consultório, não o nosso. Logo, foto, cor e capa do seu jeito, e uma página de link na bio para o Instagram.</p><a class="nz-sf-link" href="#planos">Ver o plano Personalizado <span aria-hidden="true">›</span></a></div></li>
         <li><button type="button" id="sf-b-cobranca" aria-expanded="false" aria-controls="sf-p-cobranca" data-alvo="cobranca"><span>Cobrança do pedido</span><i aria-hidden="true"></i></button><div class="nz-sf-corpo" id="sf-p-cobranca" role="region" aria-labelledby="sf-b-cobranca" hidden><p>Defina o preço de cada pedido. O paciente paga por Pix ou cartão e o dinheiro cai na sua conta, com taxa de 5% por pagamento e sem mensalidade a mais. Cada pedido continua passando pela sua avaliação.</p></div></li>
@@ -1626,12 +1626,12 @@ header.topo.no-escuro.no-topo::before{background:transparent}
         <div class="nz-sf-quadro" data-quadro="anamnese"><img class="nz-fone" src="/img/anamnese.webp" alt="A anamnese no celular do paciente" loading="lazy" width="480" height="1039"></div>
         <div class="nz-sf-quadro" data-quadro="evolucao"><img class="nz-fone" src="/img/evolucao.webp" alt="A consulta em balões de conversa. A paciente da imagem é de exemplo" loading="lazy" width="480" height="1039"></div>
         <div class="nz-sf-quadro" data-quadro="marca"><img class="nz-fone" src="/img/paciente-cor.webp" alt="O app do paciente com a cor e a foto do consultório" loading="lazy" width="480" height="1039"></div>
-        <div class="nz-sf-quadro" data-quadro="cobranca"><div class="nz-cobrar" role="img" aria-label="Exemplos de pedidos pagos pelo app"><p>Exemplos</p><div><b>Renovação de receita<small>Você define o valor</small></b><span>R$ 60<small>Pix · Pago</small></span></div><div><b>Laudos e relatórios<small>Avaliação antes de liberar</small></b><span>R$ 120<small>Cartão · Pago</small></span></div><div><b>Atestados e exames<small>Cai direto na sua conta</small></b><span>R$ 50<small>Pix · Pago</small></span></div></div></div>
-        <span class="nz-sf-legenda" data-vidro data-vidro-claro data-vidro-fosco="2"><i></i><b>Receita pelo Memed</b></span>
+        <div class="nz-sf-quadro" data-quadro="cobranca"><div class="nz-cobrar" role="img" aria-label="Exemplos de pedidos pagos pelo app"><p>Exemplos</p><div><b>Renovação<small>Você define o valor</small></b><span>R$ 60<small>Pix · Pago</small></span></div><div><b>Relatórios<small>Avaliação antes de liberar</small></b><span>R$ 120<small>Cartão · Pago</small></span></div><div><b>Documentos<small>Cai direto na sua conta</small></b><span>R$ 50<small>Pix · Pago</small></span></div></div></div>
+        <span class="nz-sf-legenda" data-vidro data-vidro-claro data-vidro-fosco="2"><i></i><b>Prescrição pelo Memed</b></span>
       </div>
     </div>
     <p class="nz-chips-titulo">E também vem junto</p>
-    <ul class="nz-chips"><li>Preço máximo do remédio</li><li>Grátis na Farmácia Popular</li><li>Selo de controlado</li><li>Triagem de um toque</li><li>CID-10</li><li>Avisos no celular</li><li>Exportação dos dados</li></ul>
+    <ul class="nz-chips"><li>Consulta de preço tabelado</li><li>Selo de atenção</li><li>Triagem de um toque</li><li>Codificação padrão</li><li>Avisos no celular</li><li>Exportação dos dados</li></ul>
   </div>
 </section>
 </div>
@@ -1701,15 +1701,15 @@ header.topo.no-escuro.no-topo::before{background:transparent}
 <section class="nz" id="acompanhamento" aria-labelledby="nz-acomp">
   <div class="w">
     <div class="nz-cabeca">
-      <div><p class="nz-marcador"><i></i>Calendário de acompanhamento terapêutico · novo</p>
+      <div><p class="nz-marcador"><i></i>Calendário de retornos · novo</p>
         <h2 class="nz-titulo" id="nz-acomp">Agenda todo mundo tem. <span>Controlar quem volta, quase ninguém.</span></h2></div>
       <a class="nz-explorar" href="/app/criar-conta">Conhecer o calendário →</a>
     </div>
     <div class="nz-lado">
       <ul class="nz-pontos">
-        <li class="ativo"><button type="button" aria-expanded="true"><b>Quem não renovou sobe para o topo</b><p>Receita, laudo e atestado marcam o dia do retorno, sem ninguém precisar lembrar.</p></button></li>
+        <li class="ativo"><button type="button" aria-expanded="true"><b>Quem não renovou sobe para o topo</b><p>Cada documento emitido marca o dia do retorno, sem ninguém precisar lembrar.</p></button></li>
         <li><button type="button" aria-expanded="false"><b>A secretária agenda com um toque</b><p>O paciente confirma o convite e escolhe um dos seus horários livres.</p></button></li>
-        <li><button type="button" aria-expanded="false"><b>Convite automático, se você quiser</b><p>Dá para ligar o convite quando a receita está acabando.</p></button></li>
+        <li><button type="button" aria-expanded="false"><b>Convite automático, se você quiser</b><p>Dá para ligar o convite quando o documento está perto de vencer.</p></button></li>
         <li><button type="button" aria-expanded="false"><b>Convive com a sua agenda</b><p>Ela cuida do horário. O Docpede cuida do retorno.</p></button></li>
       </ul>
       <div class="nz-moldura"><img src="/img/secretarias/acompanhamento.webp" alt="Tela de acompanhamento: quem precisa renovar aparece primeiro" loading="lazy" width="1600" height="1000"></div>
@@ -1845,7 +1845,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
 
 <section class="nz nz-esp" id="especialidades" aria-labelledby="nz-esp">
   <div class="w">
-    <p class="nz-marcador"><i></i>Para quem renova receita todo mês</p>
+    <p class="nz-marcador"><i></i>Para quem atende retorno todo mês</p>
     <h2 class="nz-titulo" id="nz-esp">Feito para a sua especialidade.</h2>
     <ul class="nz-esp-lista">
       <li><a href="/para-psiquiatras/">Psiquiatria <span>→</span></a></li>
@@ -1882,7 +1882,7 @@ header.topo.no-escuro.no-topo::before{background:transparent}
       <nav aria-label="Para quem"><p class="t">Para quem</p><ul>
         <li><a href="/para-clinicas/">Docpede Clínicas</a></li><li><a href="/secretarias/">Para secretárias</a></li><li><a href="/para-psiquiatras/">Psiquiatras</a></li><li><a href="/para-endocrinologistas/">Endocrinologistas</a></li><li><a href="/para-cardiologistas/">Cardiologistas</a></li><li><a href="/para-clinica-medica/">Clínica médica</a></li><li><a href="/para-neurologistas/">Neurologistas</a></li></ul></nav>
       <nav aria-label="Conteúdo e conta"><p class="t">Conteúdo e conta</p><ul>
-        <li><a href="/blog/">Blog</a></li><li><a href="/blog/atestado-medico-regras-cfm-2382-2024/">Atestado médico: regras do CFM</a></li><li><a href="/blog/receita-digital-controlada-azul-amarela-rdc-1000-2025/">Receita digital de controlados</a></li><li><a href="/privacidade/">Política de Privacidade</a></li><li><a href="/termos/">Termos de Uso</a></li><li><a href="/app/entrar">Entrar</a></li><li><a href="/app/criar-conta">Criar conta</a></li><li><a href="https://wa.me/5543988253158" rel="noopener" target="_blank" data-chat>Fale com a gente</a></li></ul></nav>
+        <li><a href="/blog/">Blog</a></li><li><a href="/blog/whatsapp-no-consultorio-o-que-o-cfm-diz/">WhatsApp no consultório: o que o CFM diz</a></li><li><a href="/blog/como-escolher-sistema-para-consultorio-medico/">Como escolher um sistema para consultório</a></li><li><a href="/privacidade/">Política de Privacidade</a></li><li><a href="/termos/">Termos de Uso</a></li><li><a href="/app/entrar">Entrar</a></li><li><a href="/app/criar-conta">Criar conta</a></li><li><a href="https://wa.me/5543988253158" rel="noopener" target="_blank" data-chat>Fale com a gente</a></li></ul></nav>
     </div>
     <div class="fim">© 2026 Docpede · Modelos 3D <a href="https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec" rel="noopener" target="_blank">“iPhone 17 Pro”</a> e <a href="https://sketchfab.com/3d-models/macbook-pro-proled-xdr-3e67c4dc4c124d94a33489f844584d08" rel="noopener" target="_blank">“MacBook Pro PROLED XDR”</a> de <a href="https://sketchfab.com/Ranguel" rel="noopener" target="_blank">Ranguel</a>, adaptados, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener" target="_blank">CC BY 4.0</a></div>
   </div>
