@@ -1,1 +1,0 @@
-import{r as e}from"./erros-d5En2dC_.js";function t(){try{e().functions.invoke(`conta`,{body:{acao:`cpf`}}).catch(()=>void 0)}catch{}}export{t};
