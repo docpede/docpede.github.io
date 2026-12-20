@@ -1,1 +1,0 @@
-import{t as e}from"./supabase-CvExNMmX.js";function t(){try{e().functions.invoke(`conta`,{body:{acao:`medir_cadastro`}}).catch(()=>void 0)}catch{}}export{t};
