@@ -58,14 +58,14 @@
 <main>
   <div class="envoltorio">
     <h1>Política de Privacidade</h1>
-    <p class="data">Atualizada em 18 de dezembro de 2026.</p>
+    <p class="data">Atualizada em 20 de dezembro de 2026.</p>
 
     <section class="resumo" aria-labelledby="resumo">
       <h2 id="resumo">Em poucas palavras</h2>
       <ul>
         <li>O Docpede é a ferramenta que o seu médico usa para receber pedidos de receita, atestado, laudo e exame. <strong>Quem decide sobre os seus dados é o seu médico</strong>; o Docpede guarda e organiza esses dados para ele.</li>
         <li>Cada consultório só vê os próprios pacientes.</li>
-        <li>O documento só abre com um código de 6 números mandado ao WhatsApp do pedido, e o link vale poucos minutos.</li>
+        <li>O documento só abre com o protocolo do pedido, o CPF e a data de nascimento de quem pediu, conferidos juntos. No aparelho que fez o pedido ele abre direto, e o link do arquivo vale pouco tempo.</li>
         <li>Avisos no celular e no WhatsApp nunca dizem remédio, tipo de documento, especialidade nem nome do médico.</li>
         <li>Não vendemos dados e não mostramos anúncios. Nas páginas de venda, só medimos as visitas com o Google Analytics se você aceitar (veja a seção 8).</li>
       </ul>
@@ -103,7 +103,7 @@
     <ul>
       <li><strong>Supabase</strong>: onde o Docpede guarda os dados e os arquivos, com servidores no Brasil (São Paulo).</li>
       <li><strong>Memed</strong>: a plataforma de prescrição que o médico usa. Recebe o nome, a data de nascimento e o CPF do paciente para a receita, e os dados profissionais do médico.</li>
-      <li><strong>WhatsApp (Meta)</strong>: recebe o número do pedido e uma mensagem neutra com o código ou o aviso de atualização.</li>
+      <li><strong>WhatsApp (Meta)</strong>: recebe o número do pedido e uma mensagem neutra com o aviso de atualização e o protocolo.</li>
       <li><strong>Google</strong>: só para quem escolhe entrar com a conta Google.</li>
       <li><strong>ViaCEP</strong>: recebe apenas o CEP do consultório, para completar o endereço. Nenhum dado de paciente.</li>
       <li><strong>Consultar.IO</strong>: confere o cadastro do médico. Recebe o número do CRM e, se o médico informar, o CPF e a data de nascimento dele. Nenhum dado de paciente.</li>
@@ -113,7 +113,7 @@
     <h2>5. Como protegemos</h2>
     <ul>
       <li>Cada consultório fica separado dos outros no banco de dados.</li>
-      <li>O documento só abre com o código de 6 números ligado àquele pedido. Protocolo e data de nascimento sozinhos mostram só a situação.</li>
+      <li>O documento só abre com o protocolo, o CPF e a data de nascimento ligados àquele pedido, conferidos no servidor. Depois de 5 erros seguidos, aquele pedido trava por um tempo.</li>
       <li>Os links dos arquivos expiram em minutos.</li>
       <li>As chaves de acesso dos serviços ficam só no servidor, nunca no navegador.</li>
       <li>O aparelho do paciente guarda só a lista de protocolos, nunca documentos nem dados de saúde.</li>
