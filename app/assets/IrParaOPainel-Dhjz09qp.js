@@ -1,0 +1,1 @@
+import{$ as e,St as t,gt as n,v as r}from"./index-B59-HL6f.js";var i=t(n(),1),a=e();function o(){return(0,i.useEffect)(()=>{window.location.replace(`/painel/`+window.location.search)},[]),(0,a.jsx)(r,{})}export{o as default};
