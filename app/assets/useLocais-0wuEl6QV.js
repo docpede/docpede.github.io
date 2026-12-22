@@ -1,1 +1,0 @@
-import{Bt as e,Pt as t}from"./index-DpdHE-Bw.js";import{i as n}from"./dados-CTLux_Ac.js";var r=e(t(),1);function i(e,{todos:t=!1,ligado:i=!0}={}){let[a,o]=(0,r.useState)([]);return(0,r.useEffect)(()=>{if(!i||!e)return;let r=!0;return n(e,t).then(e=>r&&o(e),()=>r&&o([])),()=>{r=!1}},[e,t,i]),a}export{i as t};
