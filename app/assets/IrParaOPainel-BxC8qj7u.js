@@ -1,0 +1,1 @@
+import{Bt as e,Pt as t,_ as n,gt as r}from"./index-DP--Do1S.js";var i=e(t(),1),a=r();function o(){return(0,i.useEffect)(()=>{window.location.replace(`/painel/`+window.location.search)},[]),(0,a.jsx)(n,{})}export{o as default};
