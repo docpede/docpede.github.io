@@ -1,0 +1,1 @@
+var e=`/app/assets/lipetto-estetoscopio-loop-ClFTNfqO.webp`,t=`/app/assets/lipetto-estetoscopio-CdU-yMAG.webp`;export{e as n,t};
