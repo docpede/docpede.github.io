@@ -1,0 +1,1 @@
+import{Tt as e}from"./index-Diz7Xywh.js";function t(){try{e().functions.invoke(`conta`,{body:{acao:`cpf`}}).catch(()=>void 0)}catch{}}export{t};
