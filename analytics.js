@@ -9,7 +9,7 @@
   - Quem aceitou antes, quando a faixa ainda não citava a Meta, vê a faixa de novo:
     o aceite antigo vale só para o Google (campo m da escolha).
   - Conta a visita (PageView), chegar na seção de planos (ViewContent), o clique em "Criar conta" (CriarContaClique) e,
-    no chat, abrir (Contact) e deixar nome e WhatsApp (Lead). O pixel nunca recebe o que a pessoa digita: só o fato de o
+    no chat, abrir (Contact). O Lead sai só do servidor, quando o médico confirma o CRM no Testar grátis. O pixel nunca recebe o que a pessoa digita: só o fato de o
     evento ter ocorrido. Conta criada, teste e assinatura saem pelo servidor (função meta-capi).
   - Este arquivo só está nas páginas de venda: nunca no /app, /c ou /painel.
   - A Meta só é carregada nas páginas de venda (home e secretárias). No blog e nas páginas por especialidade só roda o
@@ -69,10 +69,10 @@
     var a = e.target.closest && e.target.closest('a[href*="/app/criar-conta"]');
     if (a && metaLigada && window.fbq) window.fbq("trackCustom", "CriarContaClique");
   }, true);
-  // Para o chat: window.docpedeMeta("Contact" | "Lead", id) só dispara com a Meta ligada (aceite dado).
+  // Para o chat: window.docpedeMeta("Contact", id) só dispara com a Meta ligada (aceite dado).
   // O id evita contar duas vezes o mesmo evento se ele também chegar pelo servidor.
   window.docpedeMeta = function (nome, id) {
-    if (!metaLigada || !window.fbq || !/^(Contact|Lead)$/.test(nome)) return false;
+    if (!metaLigada || !window.fbq || !/^Contact$/.test(nome)) return false;
     window.fbq("track", nome, {}, id ? { eventID: String(id) } : undefined);
     return true;
   };

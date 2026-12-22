@@ -9,6 +9,9 @@
 //   equipe aparece num balão ao lado do botão (toque abre o chat; × fecha).
 // - No aparelho fica só uma chave aleatória (localStorage "docpede:chat"); no servidor ela vira hash.
 //   Nada de IP, nada de cookie. As mensagens não ficam guardadas no aparelho.
+// - Dentro do sistema (window.docpedeChatNoSistema, src/testar/chatDoMedico.ts), só carrega para o médico que
+//   confirmou o CRM: a conversa já nasce com "Dra. Mariana" e a primeira mensagem. Fora das telas do
+//   Testar grátis ele fica parado.
 // Servidor: funções publico_chat_* do Supabase (docpede/app, src/aovivo/README.md).
 (function () {
   "use strict";
@@ -70,7 +73,11 @@
   }
 
   var K = chave();
+  var NO_SISTEMA = window.docpedeChatNoSistema === true;
   var PAGINA = location.pathname + (location.hash && location.hash.length < 40 ? location.hash : "");
+  // no sistema, a tela muda sem recarregar: vale só enquanto é o Testar grátis
+  function aqui() { return !NO_SISTEMA || /^\/app\/testar-gratis(\/|$)/.test(location.pathname); }
+  function pagina() { return NO_SISTEMA ? location.pathname : PAGINA; }
   var estado = {
     aberto: false,
     contatoMedido: false,
@@ -80,6 +87,7 @@
     online: false,
     espera: 120,
     temConversa: false,
+    nome: null,
     pediuContato: false,
     dispensouDepoisDe: null,
     interesse: false,
@@ -198,6 +206,11 @@
   balao.hidden = true;
   balao.setAttribute("role", "status");
   balao.innerHTML = '<button type="button" class="dpc-balao-texto"><b>Docpede</b><span></span></button><button type="button" class="dpc-balao-x" aria-label="Fechar a mensagem">×</button>';
+  // no sistema, embaixo fica o botão principal de cada pergunta: o balão da equipe desce do topo
+  if (NO_SISTEMA) {
+    balao.style.bottom = "auto";
+    balao.style.top = "calc(76px + env(safe-area-inset-top))";
+  }
   document.body.appendChild(balao);
   var balaoTexto = balao.querySelector(".dpc-balao-texto span");
   var balaoQuem = balao.querySelector(".dpc-balao-texto b");
@@ -246,6 +259,12 @@
     nome.setAttribute("aria-label", "Seu nome");
     nome.setAttribute("enterkeyhint", "next");
     nome.required = true;
+    // quem confirmou o CRM já tem nome na conversa: só falta o WhatsApp
+    if (estado.nome) {
+      nome.value = estado.nome;
+      nome.hidden = true;
+      nome.style.display = "none";
+    }
     var zap = el("input");
     zap.name = "whatsapp";
     zap.type = "tel";
@@ -285,7 +304,6 @@
       rpc("publico_chat_identificar", { _chave: K, _nome: nome.value, _whatsapp: zap.value })
         .then(function (r) {
           mostrarErro("");
-          if (!estado.pediuContato) medir("Lead");
           estado.pediuContato = true;
           if (document.activeElement && f.contains(document.activeElement)) document.activeElement.blur();
           receber(r, true);
@@ -341,7 +359,9 @@
   function desenhar() {
 
     var mudou = false;
-    if (!boasVindas) {
+    // a conversa que já começou com mensagem nossa não precisa do "Oi!" de sempre
+    if (boasVindas && boasVindas.parentNode && !desenhadas.length && estado.mensagens.length && estado.mensagens[0].de === "equipe") boasVindas.remove();
+    if (!boasVindas && !(estado.mensagens.length && estado.mensagens[0].de === "equipe")) {
       boasVindas = el("div", "dpc-m dpc-equipe", "Oi! Aqui é do time do Docpede. Como podemos te ajudar?");
       lista.insertBefore(boasVindas, ficha);
       mudou = true;
@@ -385,7 +405,7 @@
       if (esperando && estado.dispensouDepoisDe !== ultimaMinha.id)
         explica = "Nossa equipe está um pouco ocupada. Deixe seu WhatsApp que respondemos por lá, sem você precisar ficar aqui.";
       else if (!estado.pediuContato && estado.mensagens.filter(function (m) { return m.de === "visitante"; }).length >= 2)
-        explica = "Para não perder a conversa, qual o seu nome e WhatsApp?";
+        explica = estado.nome ? "Para não perder a conversa, qual o seu WhatsApp?" : "Para não perder a conversa, qual o seu nome e WhatsApp?";
     }
     // Quem está digitando no quadro não perde o quadro, nem quando a equipe responde no meio.
     var digitando = ficha && ficha.contains(document.activeElement);
@@ -423,6 +443,7 @@
     if (Array.isArray(r.equipe_online)) mostrarEquipe(r.equipe_online);
     estado.identificado = Boolean(r.identificado);
     if (typeof r.espera_segundos === "number") estado.espera = r.espera_segundos;
+    if (typeof r.nome === "string" && r.nome) estado.nome = r.nome;
     var novas = tudo ? r.mensagens : r.mensagens.filter(function (m) { return !estado.mensagens.some(function (a) { return a.id === m.id; }); });
     if (tudo) estado.mensagens = [];
     novas.forEach(function (m) {
@@ -435,7 +456,8 @@
     }
     selo.hidden = !estado.naoLidas;
     selo.textContent = String(estado.naoLidas);
-    var daEquipe = novas.filter(function (m) { return m.de === "equipe"; });
+    // no sistema, a primeira mensagem (automática, sem autor) já aparece no cartão da tela, não no balão
+    var daEquipe = novas.filter(function (m) { return m.de === "equipe" && !(NO_SISTEMA && !m.autor); });
     if (!estado.aberto && !tudo && daEquipe.length) {
       var ultimaDaEquipe = daEquipe[daEquipe.length - 1];
       if (ultimaDaEquipe.id !== balaoVisto) {
@@ -449,6 +471,7 @@
   }
 
   function ler(tudo) {
+    if (!aqui()) { balao.hidden = true; return Promise.resolve(); }
     // com o chat aberto na tela, a equipe vê os dois tiques azuis nas mensagens dela
     return rpc("publico_chat_ler", { _chave: K, _depois: tudo ? null : estado.ultima, _aberto: estado.aberto && document.visibilityState === "visible" })
       .then(function (r) { receber(r, tudo); })
@@ -457,8 +480,8 @@
 
   // ── Presença ──────────────────────────────────────────────────────────────────────
   function presenca() {
-    if (document.visibilityState !== "visible") return;
-    rpc("publico_chat_presenca", { _chave: K, _pagina: PAGINA, _origem: origem(), _interesse: estado.interesse })
+    if (document.visibilityState !== "visible" || !aqui()) return;
+    rpc("publico_chat_presenca", { _chave: K, _pagina: pagina(), _origem: origem(), _interesse: estado.interesse })
       .then(function (r) {
         estado.online = Boolean(r && r.online);
         mostrarOnline();
@@ -582,7 +605,7 @@
     // dois toques (ou Enter duas vezes) não mandam a mesma mensagem duas vezes
     if (!t || botaoEnviar.disabled) return;
     botaoEnviar.disabled = true;
-    rpc("publico_chat_enviar", { _chave: K, _texto: t, _pagina: PAGINA, _origem: origem() })
+    rpc("publico_chat_enviar", { _chave: K, _texto: t, _pagina: pagina(), _origem: origem() })
       .then(function (r) {
         caixa.value = "";
         caixa.style.height = "";
@@ -614,6 +637,7 @@
   }
   if (botao) ligar(botao);
   document.querySelectorAll("[data-chat]").forEach(ligar);
+  window.docpedeChatAbrir = function (texto) { abrir(typeof texto === "string" ? texto : ""); };
 
   // quem já conversou: confere se a equipe respondeu enquanto estava fora
   ler(true).then(function () {
