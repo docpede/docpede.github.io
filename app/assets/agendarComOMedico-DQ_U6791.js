@@ -1,0 +1,1 @@
+import{s as e}from"./regras-do-pedido-WIHldnkS.js";function t(e,t){return`/${e}/cadastro?medico=${encodeURIComponent(t)}`}function n(t){let n={},r=e(t.get(`medico`)),i=e(t.get(`unidade`));return r&&(n.medico=r),i&&(n.unidade=i),n}export{t as n,n as t};
