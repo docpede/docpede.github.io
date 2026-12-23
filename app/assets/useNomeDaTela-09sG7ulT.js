@@ -1,1 +1,0 @@
-import{mt as e}from"./index-CvEntdXW.js";function t(t,n){let{nomesDoMenu:r}=e();return r?.[t]??n}export{t};

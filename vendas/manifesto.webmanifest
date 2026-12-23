@@ -35,8 +35,8 @@
       ]
     },
     {
-      "name": "Mandar mensagem",
-      "url": "/vendas/?ir=vender",
+      "name": "O meu dinheiro",
+      "url": "/vendas/?ir=receber",
       "icons": [
         {
           "src": "/app/icone-192.png",
