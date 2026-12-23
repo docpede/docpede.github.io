@@ -15,6 +15,20 @@
   - A Meta só é carregada nas páginas de venda (home e secretárias). No blog e nas páginas por especialidade só roda o
     Google Analytics, para o endereço e o título dessas páginas não irem para a Meta (assunto clínico).
 */
+// Indicação de parceiro (?parceiro=ANA): fica só neste aparelho, por 30 dias, até o médico entrar. Não é medição e não
+// vai para o Google nem para a Meta. Mesma regra de src/vendas/indicacao.ts do sistema: vale o último link aberto, e o
+// código digitado no cadastro não é trocado.
+(function () {
+  try {
+    var c = (new URL(location.href).searchParams.get("parceiro") || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20);
+    if (c.length < 3) return;
+    var g = null;
+    try { g = JSON.parse(localStorage.getItem("docpede:parceiro") || "null"); } catch (e) {}
+    if (g && g.por === "codigo" && Date.now() - g.t < 30 * 864e5) return;
+    localStorage.setItem("docpede:parceiro", JSON.stringify({ codigo: c, por: "link", t: Date.now() }));
+  } catch (e) {}
+})();
+
 (function () {
   "use strict";
   var ID = "G-2M2GNW5CG2";

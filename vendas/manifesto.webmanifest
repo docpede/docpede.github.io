@@ -1,0 +1,60 @@
+{
+  "name": "Docpede Parceiros",
+  "short_name": "Parceiros",
+  "description": "Indique o Docpede, acompanhe os seus médicos e receba por Pix.",
+  "lang": "pt-BR",
+  "id": "/vendas/",
+  "start_url": "/vendas/",
+  "scope": "/vendas/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAFCFB",
+  "theme_color": "#FAFCFB",
+  "icons": [
+    {
+      "src": "/app/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mostrar o meu QR code",
+      "url": "/vendas/?tela=qr",
+      "icons": [
+        {
+          "src": "/app/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mandar mensagem",
+      "url": "/vendas/?ir=vender",
+      "icons": [
+        {
+          "src": "/app/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Meus médicos",
+      "url": "/vendas/?ir=medicos",
+      "icons": [
+        {
+          "src": "/app/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
