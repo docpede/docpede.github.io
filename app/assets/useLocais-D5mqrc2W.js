@@ -1,1 +1,0 @@
-import{Ht as e,Jt as t}from"./index-Diz7Xywh.js";import{i as n}from"./dados-Cu5ATOVq.js";var r=t(e(),1);function i(e,{todos:t=!1,ligado:i=!0}={}){let[a,o]=(0,r.useState)([]);return(0,r.useEffect)(()=>{if(!i||!e)return;let r=!0;return n(e,t).then(e=>r&&o(e),()=>r&&o([])),()=>{r=!1}},[e,t,i]),a}export{i as t};
