@@ -1,10 +1,11 @@
 ---
-titulo: "Sistema para clínica médica: pedidos de receita, atestado, laudo e exame num quadro só"
-titulo_seo: "Sistema para clínica médica e clínico geral · Docpede"
-descricao: "Como o Docpede ajuda o consultório de clínica médica a organizar receita, atestado, laudo, exame, anamnese e agenda, com a secretária no lugar certo."
+titulo: "Sistema para clínicos gerais: pedidos de receita, atestado, laudo e exame num quadro só"
+titulo_seo: "Sistema para médicos clínicos gerais · Docpede"
+descricao: "Como o Docpede ajuda o clínico geral a organizar receita, atestado, laudo, exame, anamnese e agenda, com a secretária no lugar certo."
 slug: para-clinica-medica
-rotulo: Clínica médica
+rotulo: Clínicos gerais
 data: 2026-12-12
+atualizado: 2026-12-24
 resumo: "O clínico recebe de tudo: receita, atestado, laudo e exame. O Docpede junta esses pedidos num quadro, deixa a secretária organizar o que pode e reserva para você a decisão, a prescrição e a leitura da anamnese."
 faq:
   - p: "O que a secretária pode fazer no Docpede?"

@@ -45,9 +45,8 @@ const posts = fs.readdirSync(pastaPosts).filter((f) => f.endsWith(".md")).map((f
   return { ...data, corpo: content, html: marked.parse(content) };
 }).sort((a, b) => (a.data < b.data ? 1 : -1));
 
-// ---------- ler as páginas por especialidade ----------
-const pastaEsp = path.join(AQUI, "especialidades");
-const especialidades = fs.existsSync(pastaEsp) ? fs.readdirSync(pastaEsp).filter((f) => f.endsWith(".md")).map((f) => {
+// ---------- ler as páginas por especialidade e as páginas do produto (planos, como funciona) ----------
+const lerPaginas = (pastaEsp) => fs.existsSync(pastaEsp) ? fs.readdirSync(pastaEsp).filter((f) => f.endsWith(".md")).map((f) => {
   const { data, content } = matter(fs.readFileSync(path.join(pastaEsp, f), "utf8"));
   for (const campo of ["titulo", "descricao", "slug", "data", "resumo", "rotulo"]) {
     if (!data[campo]) throw new Error(`${f}: falta "${campo}" no cabeçalho`);
@@ -57,6 +56,8 @@ const especialidades = fs.existsSync(pastaEsp) ? fs.readdirSync(pastaEsp).filter
   data.atualizado = data.atualizado || data.data;
   return { ...data, html: marked.parse(content) };
 }).sort((a, b) => (a.rotulo > b.rotulo ? 1 : -1)) : [];
+const especialidades = lerPaginas(path.join(AQUI, "especialidades"));
+const paginas = lerPaginas(path.join(AQUI, "paginas"));
 
 // ---------- peças comuns ----------
 const cabecalho = (atual) => `<header class="topo">
@@ -66,8 +67,8 @@ const cabecalho = (atual) => `<header class="topo">
       docpede
     </a>
     <nav class="links" aria-label="Seções">
-      <a href="/#como-funciona">Como funciona</a>
-      <a href="/#planos">Planos</a>
+      <a href="/como-funciona/">Como funciona</a>
+      <a href="/planos/">Planos e preços</a>
       <a href="/#perguntas">Perguntas</a>
       <a href="/blog/"${atual === "blog" ? ' aria-current="page"' : ""}>Blog</a>
     </nav>
@@ -88,12 +89,12 @@ const rodape = `<footer>
     <nav aria-label="Produto">
       <p class="rodape-titulo">Produto</p>
       <ul>
-        <li><a href="/#como-funciona">Como funciona</a></li>
-        <li><a href="/#agenda">Calendário de acompanhamento</a></li>
-        <li><a href="/#evolucao">Evolução da consulta</a></li>
+        <li><a href="/como-funciona/">Como funciona</a></li>
+        <li><a href="/#acompanhamento">Calendário de acompanhamento</a></li>
+        <li><a href="/#tudo">Evolução da consulta</a></li>
         <li><a href="/#seguranca">Segurança</a></li>
         <li><a href="/#calculadora">Calculadora de tempo</a></li>
-        <li><a href="/#planos">Planos</a></li>
+        <li><a href="/planos/">Planos e preços</a></li>
         <li><a href="/#perguntas">Perguntas</a></li>
       </ul>
     </nav>
@@ -247,8 +248,9 @@ ${outros.map((o) => `            <li><a href="/blog/${o.slug}/">${esc(o.titulo)}
   }));
 }
 
-// ---------- páginas por especialidade ----------
-for (const e of especialidades) {
+// ---------- páginas por especialidade e do produto ----------
+for (const e of [...especialidades, ...paginas]) {
+  const migalha = paginas.includes(e) ? e.rotulo : `Para ${e.rotulo.toLowerCase()}`;
   const url = `${SITE}/${e.slug}/`;
   const faq = e.faq || [];
   const outras = especialidades.filter((x) => x.slug !== e.slug);
@@ -270,7 +272,7 @@ for (const e of especialidades) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Docpede", item: `${SITE}/` },
-        { "@type": "ListItem", position: 2, name: `Para ${e.rotulo.toLowerCase()}`, item: url },
+        { "@type": "ListItem", position: 2, name: migalha, item: url },
       ],
     },
   ];
@@ -284,7 +286,7 @@ for (const e of especialidades) {
   <div class="envoltorio">
     <div class="estreito">
       <nav class="migalhas" aria-label="Você está em">
-        <a href="/">Docpede</a><span aria-hidden="true">›</span><span aria-current="page">Para ${esc(e.rotulo.toLowerCase())}</span>
+        <a href="/">Docpede</a><span aria-hidden="true">›</span><span aria-current="page">${esc(migalha)}</span>
       </nav>
       <article>
         <h1>${esc(e.titulo)}</h1>
@@ -305,7 +307,7 @@ ${faq.map((q) => `          <details><summary>${esc(q.p)}</summary><p>${esc(q.r)
           <a class="botao" href="/app/criar-conta">Quero meu tempo de volta</a>
         </section>
         <section class="leia-tambem">
-          <h2>Para outras especialidades</h2>
+          <h2>${paginas.includes(e) ? "Para cada especialidade" : "Para outras especialidades"}</h2>
           <ul>
 ${outras.map((o) => `            <li><a href="/${o.slug}/">Sistema para ${esc(o.rotulo.toLowerCase())}</a></li>`).join("\n")}
             <li><a href="/para-clinicas/">Docpede Clínicas, para clínicas com vários médicos</a></li>
@@ -386,14 +388,14 @@ ${posts.map((p) => `    <item>
 
 // ---------- sitemap ----------
 const ultimoPost = posts.reduce((m, p) => (p.atualizado > m ? p.atualizado : m), "2000-01-01");
-const ultimo = especialidades.reduce((m, e) => (e.atualizado > m ? e.atualizado : m), ultimoPost);
+const ultimo = [...especialidades, ...paginas].reduce((m, e) => (e.atualizado > m ? e.atualizado : m), ultimoPost);
 const fixas = [
   { loc: `${SITE}/`, lastmod: ultimo > "2026-12-15" ? ultimo : "2026-12-15" },
   { loc: `${SITE}/privacidade/`, lastmod: "2026-12-07" },
   { loc: `${SITE}/termos/`, lastmod: "2026-12-12" },
   { loc: `${SITE}/secretarias/`, lastmod: "2026-12-15" },
   { loc: `${SITE}/para-clinicas/`, lastmod: "2026-12-15" },
-  ...especialidades.map((e) => ({ loc: `${SITE}/${e.slug}/`, lastmod: e.atualizado })),
+  ...[...paginas, ...especialidades].map((e) => ({ loc: `${SITE}/${e.slug}/`, lastmod: e.atualizado })),
   { loc: urlBlog, lastmod: ultimoPost },
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: p.atualizado })),
 ];
@@ -412,6 +414,7 @@ fs.writeFileSync(path.join(RAIZ, "llms.txt"), `# Docpede
 > Sistema para médicos e secretárias: o paciente pede renovação de receita, atestado, laudo e exame pelo celular, e o consultório organiza tudo num quadro, com a sua marca e um calendário de acompanhamento terapêutico (controle de quem precisa voltar depois de receita, laudo ou atestado, que não é uma agenda de horários). Site em português do Brasil. Não confundir com o DocPad (editor de texto e gerador de sites).
 
 ## Páginas principais
+${paginas.map((e) => `- [${e.titulo}](${SITE}/${e.slug}/): ${e.descricao}`).join("\n")}
 - [Página inicial](${SITE}/): o que o Docpede faz, recursos, segurança, planos e perguntas frequentes
 - [Política de Privacidade](${SITE}/privacidade/): como os dados são tratados
 - [Termos de Uso](${SITE}/termos/): regras de uso, planos e responsabilidades

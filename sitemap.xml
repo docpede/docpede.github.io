@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://docpede.com.br/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://docpede.com.br/privacidade/</loc>
@@ -21,12 +21,20 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
+    <loc>https://docpede.com.br/como-funciona/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://docpede.com.br/planos/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://docpede.com.br/para-cardiologistas/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://docpede.com.br/para-clinica-medica/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://docpede.com.br/para-endocrinologistas/</loc>

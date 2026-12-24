@@ -151,3 +151,18 @@ footer .rodape-fim { margin-top: 36px; padding-top: 20px; border-top: 1px solid 
   footer .rodape-grade { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
   footer .rodape-marca { grid-column: auto; }
 }
+
+/* Fotos nas páginas do produto (Como funciona) */
+.texto img { display: block; width: 100%; height: auto; margin: 0 0 24px; border-radius: 20px; border: 1px solid var(--linha); }
+.texto img.foto-celular { max-width: 260px; margin-inline: auto; }
+
+/* Planos e preços: um cartão por plano, um embaixo do outro */
+.planos-lista { display: grid; gap: 16px; margin: 0 0 24px; }
+.plano-cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 28px; padding: 24px; }
+.plano-cartao h3 { margin: 0 0 4px; font-size: 22px; }
+.plano-cartao p { margin: 0 0 8px; font-size: 16px; }
+.plano-cartao .plano-preco { font-size: 32px; font-weight: 700; line-height: 1.2; margin: 14px 0 4px; }
+.plano-preco small { font-size: 16px; font-weight: 500; }
+.plano-cartao ul { margin: 12px 0 20px; }
+.plano-cartao li { font-size: 16px; margin: 0 0 4px; }
+.texto .plano-cartao .botao { color: #fff; width: 100%; }
