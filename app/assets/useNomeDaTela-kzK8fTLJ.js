@@ -1,1 +1,0 @@
-import{mt as e}from"./index-BC-rMKd6.js";function t(t,n){let{nomesDoMenu:r}=e();return r?.[t]??n}export{t};
