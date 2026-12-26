@@ -1,0 +1,1 @@
+import{xt as e}from"./index-Bo9Q7aQL.js";function t(t,n){let{nomesDoMenu:r}=e();return r?.[t]??n}export{t};

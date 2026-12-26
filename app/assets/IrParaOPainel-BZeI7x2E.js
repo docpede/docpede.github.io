@@ -1,0 +1,1 @@
+import{Ct as e,Yt as t,_ as n,tn as r}from"./index-Bo9Q7aQL.js";var i=r(t(),1),a=e();function o(){return(0,i.useEffect)(()=>{window.location.replace(`/painel/`+window.location.search)},[]),(0,a.jsx)(n,{})}export{o as default};

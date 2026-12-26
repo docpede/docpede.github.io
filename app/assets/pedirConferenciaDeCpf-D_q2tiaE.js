@@ -1,0 +1,1 @@
+import{Mt as e}from"./index-Bo9Q7aQL.js";function t(){try{e().functions.invoke(`conta`,{body:{acao:`cpf`}}).catch(()=>void 0)}catch{}}export{t};
