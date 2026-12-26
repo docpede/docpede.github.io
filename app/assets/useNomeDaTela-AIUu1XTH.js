@@ -1,1 +1,0 @@
-import{yt as e}from"./index-CKupmlUK.js";function t(t,n){let{nomesDoMenu:r}=e();return r?.[t]??n}export{t};
