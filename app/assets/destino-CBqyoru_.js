@@ -1,0 +1,1 @@
+function e(e){return!e||!e.startsWith(`/`)||e.startsWith(`//`)||e.includes(`\\`)||/[\s<>"']/.test(e)?null:e}function t(e){return e?`?depois=${encodeURIComponent(e)}`:``}export{e as n,t};

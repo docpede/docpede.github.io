@@ -1,1 +1,0 @@
-import{At as e}from"./index-BpXlLhAV.js";function t(){try{e().functions.invoke(`conta`,{body:{acao:`cpf`}}).catch(()=>void 0)}catch{}}export{t};

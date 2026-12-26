@@ -1,0 +1,1 @@
+import{yt as e}from"./index-B_n31c8O.js";function t(t,n){let{nomesDoMenu:r}=e();return r?.[t]??n}export{t};
