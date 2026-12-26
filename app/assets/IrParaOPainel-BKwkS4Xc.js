@@ -1,0 +1,1 @@
+import{$t as e,_ as t,qt as n,xt as r}from"./index-CTrBNtSJ.js";var i=e(n(),1),a=r();function o(){return(0,i.useEffect)(()=>{window.location.replace(`/painel/`+window.location.search)},[]),(0,a.jsx)(t,{})}export{o as default};
