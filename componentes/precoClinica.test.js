@@ -56,5 +56,5 @@ test("links: teste grátis e demonstração", () => {
   assert.equal(linkDoTeste(10, "anual"), "/app/criar-conta?modalidade=clinica&medicos=10&periodo=anual");
   assert.equal(medicosPorExtenso(1), "1 médico");
   assert.equal(mensagemDeDemonstracao(10), "Olá! Vim pela página do Docpede Clínicas. Somos uma clínica com 10 médicos e gostaria de agendar uma demonstração.");
-  assert.ok(linkDaDemonstracao(10).startsWith("https://wa.me/5543988253158?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina"));
+  assert.ok(linkDaDemonstracao(10).startsWith("https://wa.me/5541997470922?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina"));
 });

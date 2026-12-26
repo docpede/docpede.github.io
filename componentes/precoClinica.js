@@ -14,7 +14,7 @@ export const MESES_PAGOS_NO_ANUAL = 10;
 export const MIN_MEDICOS = 1;
 export const MAX_MEDICOS = 200;
 export const INICIAL = 5;
-export const WHATSAPP = "5543988253158";
+export const WHATSAPP = "5541997470922";
 
 /** Número de médicos válido (inteiro de 1 a 200) ou null. Aceita texto ("10", " 7 "). */
 export function lerMedicos(v) {
