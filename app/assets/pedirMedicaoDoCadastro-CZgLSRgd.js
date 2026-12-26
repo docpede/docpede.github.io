@@ -1,0 +1,1 @@
+import{At as e}from"./index-Ddw_SeyQ.js";function t(){try{e().functions.invoke(`conta`,{body:{acao:`medir_cadastro`}}).catch(()=>void 0)}catch{}}export{t};
