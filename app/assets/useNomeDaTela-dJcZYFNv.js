@@ -1,0 +1,1 @@
+import{St as e}from"./index-7F201u9o.js";function t(t,n){let{nomesDoMenu:r}=e();return r?.[t]??n}export{t};
