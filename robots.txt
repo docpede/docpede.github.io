@@ -1,8 +1,25 @@
+# Buscadores (Google, Bing) e buscas com IA (ChatGPT, Claude, Perplexity) podem ler as páginas de venda e o blog.
 User-agent: *
 Allow: /
 Disallow: /app/
 Disallow: /sus/
 Disallow: /blog-src/
 Disallow: /docs/
+
+# Robôs que copiam o site para treinar IA ou para revender o conteúdo ficam de fora.
+# Não muda a posição no Google nem a presença nas respostas do ChatGPT (quem cuida disso é o OAI-SearchBot).
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: ImagesiftBot
+Disallow: /
 
 Sitemap: https://docpede.com.br/sitemap.xml
